@@ -4,75 +4,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AYOFY — Connect Everything</title>
+<title>AYOFY | Connect Everything</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#080d0c;--panel:#101817;--panel2:#17211e;
---green:#20d69a;--green2:#0ca879;--text:#f1f7f4;
---muted:#82918a;--border:#24312c;
+--bg:#080e0c;--panel:#101916;--panel2:#18231e;
+--green:#20d69a;--text:#f2f8f4;--muted:#87958d;--border:#26352d
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-button,input,textarea{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial}
+button,input{font:inherit}
 button{cursor:pointer}
-.app{display:grid;grid-template-columns:76px 350px 1fr;height:100dvh;overflow:hidden}
-.rail{background:#0c1311;border-right:1px solid var(--border);display:flex;align-items:center;flex-direction:column;padding:20px 10px;gap:15px}
-.logo{width:46px;height:46px;border-radius:15px;background:var(--green);color:#06251b;display:grid;place-items:center;font-size:23px;font-weight:900;margin-bottom:25px}
-.nav{border:0;background:transparent;color:var(--muted);width:48px;height:48px;border-radius:15px;font-size:21px}
+.app{display:grid;grid-template-columns:70px 330px 1fr;height:100dvh;overflow:hidden}
+.rail{background:#0c1410;border-right:1px solid var(--border);display:flex;align-items:center;flex-direction:column;padding:18px 9px;gap:13px}
+.logo{width:45px;height:45px;border-radius:14px;background:var(--green);color:#05251a;display:grid;place-items:center;font-weight:900;font-size:23px;margin-bottom:23px}
+.nav{width:47px;height:47px;border:0;background:transparent;color:var(--muted);border-radius:14px;font-size:21px}
 .nav.active,.nav:hover{background:#18382c;color:var(--green)}
 .rail-bottom{margin-top:auto}
 .sidebar{background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;min-width:0}
-.side-head{padding:24px 20px 15px;display:flex;align-items:center;justify-content:space-between}
+.side-head{padding:22px 18px 15px;display:flex;align-items:center;justify-content:space-between}
 .brand{font-size:23px;font-weight:800;letter-spacing:-1px}
 .brand span{color:var(--green)}
-.icon-btn{background:var(--panel2);color:var(--text);border:1px solid var(--border);width:38px;height:38px;border-radius:12px}
-.search{padding:0 17px 15px}
-.search input{width:100%;background:var(--panel2);border:1px solid var(--border);padding:13px 15px;border-radius:12px;color:white;outline:none}
-.tabs{display:flex;padding:0 17px 12px;gap:7px}
+.icon-btn{background:var(--panel2);color:white;border:1px solid var(--border);width:38px;height:38px;border-radius:12px}
+.search{padding:0 15px 14px}
+.search input{width:100%;background:var(--panel2);border:1px solid var(--border);padding:13px;border-radius:12px;color:white;outline:none}
+.tabs{display:flex;padding:0 14px 12px;gap:7px}
 .tab{flex:1;background:transparent;border:1px solid var(--border);color:var(--muted);padding:9px 4px;border-radius:10px;font-size:12px}
 .tab.active{background:#153b2d;color:var(--green);border-color:#245d46}
 .list{overflow:auto;flex:1}
-.person{display:flex;align-items:center;gap:12px;padding:13px 17px;border-bottom:1px solid #1d2924;cursor:pointer}
+.person{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid #1d2924;cursor:pointer}
 .person:hover,.person.selected{background:#192923}
-.avatar{width:48px;height:48px;flex-shrink:0;border-radius:50%;background:linear-gradient(140deg,#20d69a,#14614a);display:grid;place-items:center;color:#06251b;font-weight:800;font-size:17px;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar{width:47px;height:47px;flex-shrink:0;border-radius:50%;background:linear-gradient(140deg,#20d69a,#14614a);display:grid;place-items:center;color:#05251a;font-weight:800;overflow:hidden}
 .person-info{min-width:0;flex:1}
 .person-name{font-weight:600;font-size:14px}
-.person-last{color:var(--muted);font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.person-time{font-size:10px;color:var(--green)}
+.person-last{color:var(--muted);font-size:12px;margin-top:6px}
 .main{display:flex;flex-direction:column;min-width:0;background:#0b1210}
-.main-head{height:75px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:13px}
-.main-title{font-weight:700;font-size:16px}
+.main-head{height:73px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 22px;gap:12px}
+.main-title{font-weight:700;font-size:15px}
 .main-sub{font-size:11px;color:var(--green);margin-top:5px}
 .main-actions{margin-left:auto;display:flex;gap:8px}
-.content{flex:1;overflow:auto;padding:25px}
+.content{flex:1;overflow:auto;padding:24px}
 .welcome{height:100%;display:grid;place-content:center;text-align:center;color:var(--muted)}
-.welcome-mark{font-size:65px;color:var(--green);margin-bottom:15px}
+.welcome-mark{font-size:65px;color:var(--green)}
 .welcome h2{color:white}
 .messages{display:flex;flex-direction:column;gap:10px}
-.bubble{max-width:min(75%,520px);padding:12px 15px;border-radius:15px;background:#192521;align-self:flex-start;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.bubble{max-width:min(75%,520px);padding:11px 14px;border-radius:15px;background:#192521;align-self:flex-start;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 .bubble.mine{background:#075e46;align-self:flex-end}
 .bubble small{display:block;text-align:right;color:#b2d4c6;font-size:10px;margin-top:5px}
-.composer{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center}
-.composer input{flex:1;min-width:0;background:#17221e;border:1px solid var(--border);border-radius:25px;padding:14px 17px;color:white;outline:none}
-.send{background:var(--green);border:0;color:#05251a;font-weight:800;padding:13px 19px;border-radius:25px}
+.read-ticks{color:#9fd7ff!important;font-size:12px}
+.composer{padding:13px 18px;border-top:1px solid var(--border);display:flex;gap:9px;align-items:center}
+.composer input{flex:1;min-width:0;background:#17221e;border:1px solid var(--border);border-radius:25px;padding:13px 16px;color:white;outline:none}
+.send{background:var(--green);border:0;color:#05251a;font-weight:800;padding:13px 18px;border-radius:25px}
 .attach{background:transparent;color:var(--muted);border:0;font-size:22px}
 .section-title{font-size:24px;font-weight:800;margin:0 0 8px}
-.section-desc{color:var(--muted);font-size:13px;margin-bottom:24px}
+.section-desc{color:var(--muted);font-size:13px;margin-bottom:22px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:20px}
-.card-icon{font-size:28px;margin-bottom:13px}
-.card h3{font-size:15px;margin:0 0 7px}
+.card h3{font-size:15px}
 .card p{font-size:12px;color:var(--muted);line-height:1.6}
 .primary{border:0;background:var(--green);color:#05251a;padding:12px 17px;border-radius:11px;font-weight:700}
 .secondary{border:1px solid var(--border);background:var(--panel2);color:white;padding:11px 15px;border-radius:11px}
 .field{width:100%;padding:13px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;color:white;margin:8px 0 14px}
 .modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:5}
 .modal-box{background:var(--panel);border:1px solid var(--border);padding:25px;border-radius:18px;width:min(420px,100%)}
-.modal-box h2{margin-top:0}
 .status-row{display:flex;gap:14px;overflow:auto;margin:20px 0}
 .story{min-width:76px;text-align:center;font-size:11px;color:var(--muted)}
 .story .avatar{margin:0 auto 8px;border:2px solid var(--green)}
@@ -82,14 +77,14 @@ button{cursor:pointer}
 .video-card p{padding:10px;font-size:12px}
 .auth{position:fixed;inset:0;background:#080d0c;display:grid;place-items:center;padding:20px;z-index:10}
 .auth-box{width:min(410px,100%);background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:30px}
-.auth-box .brand{font-size:31px;margin-bottom:10px}
+.auth-box .brand{font-size:31px}
 .auth-box p{color:var(--muted);font-size:13px;line-height:1.6}
 .auth-box input{width:100%;padding:14px;margin:8px 0;background:var(--panel2);border:1px solid var(--border);border-radius:11px;color:white}
 .auth-box button{width:100%;padding:14px;margin-top:12px}
 .hidden{display:none!important}
 .mobile-head{display:none}
 @media(max-width:850px){
-.app{grid-template-columns:58px 1fr}
+.app{grid-template-columns:55px 1fr}
 .rail{grid-column:1;grid-row:1}
 .sidebar{grid-column:2;grid-row:1}
 .main{position:fixed;inset:0;z-index:3;display:none}
@@ -97,11 +92,10 @@ button{cursor:pointer}
 .mobile-head{display:block}
 }
 @media(max-width:480px){
-.side-head{padding:17px 13px}
-.search{padding:0 12px 12px}
-.tabs{padding:0 10px 10px}
-.person{padding:12px}
-.content{padding:17px}
+.side-head{padding:16px 12px}
+.search{padding:0 11px 12px}
+.person{padding:11px}
+.content{padding:16px}
 .composer{padding:10px}
 }
 </style>
@@ -111,10 +105,8 @@ button{cursor:pointer}
 <div class="auth" id="auth">
  <div class="auth-box">
   <div class="brand">AYO<span>FY</span></div>
-  <p>Ungana na marafiki, shiriki mawazo na video zako.</p>
-  <div id="signupFields">
-   <input id="username" placeholder="Username mfano barakaayo">
-  </div>
+  <p>Ungana na marafiki na shiriki maisha yako.</p>
+  <div id="signupFields"><input id="username" placeholder="Username mfano barakaayo"></div>
   <input id="email" type="email" placeholder="Barua pepe">
   <input id="password" type="password" placeholder="Password">
   <button class="primary" id="authButton" onclick="authenticate()">Fungua akaunti</button>
@@ -126,46 +118,35 @@ button{cursor:pointer}
 <div class="app hidden" id="app">
  <aside class="rail">
   <div class="logo">A</div>
-  <button class="nav active" title="Chats" onclick="showSection('chats',this)">▤</button>
-  <button class="nav" title="Status" onclick="showSection('status',this)">◉</button>
-  <button class="nav" title="Shorts" onclick="showSection('shorts',this)">▷</button>
-  <button class="nav" title="Groups" onclick="showSection('groups',this)">♧</button>
-  <button class="nav" title="Profile" onclick="showSection('profile',this)">♙</button>
-  <button class="nav rail-bottom" title="Settings" onclick="showSection('settings',this)">⚙</button>
+  <button class="nav active" onclick="showSection('chats',this)">▤</button>
+  <button class="nav" onclick="showSection('status',this)">◉</button>
+  <button class="nav" onclick="showSection('shorts',this)">▷</button>
+  <button class="nav" onclick="showSection('groups',this)">♧</button>
+  <button class="nav" onclick="showSection('profile',this)">♙</button>
+  <button class="nav rail-bottom" onclick="showSection('settings',this)">⚙</button>
  </aside>
-
  <aside class="sidebar">
-  <div class="side-head">
-   <div class="brand">AYO<span>FY</span></div>
-   <button class="icon-btn" onclick="newChat()">＋</button>
-  </div>
+  <div class="side-head"><div class="brand">AYO<span>FY</span></div><button class="icon-btn" onclick="newChat()">＋</button></div>
   <div class="search"><input id="search" placeholder="Tafuta mazungumzo..." oninput="filterChats()"></div>
   <div class="tabs">
    <button class="tab active" onclick="showSection('chats',null)">Chats</button>
    <button class="tab" onclick="showSection('groups',null)">Groups</button>
    <button class="tab" onclick="showSection('status',null)">Status</button>
   </div>
-  <div class="list" id="chatList">
-   <div class="welcome"><p>Ingia ili kuona mazungumzo</p></div>
-  </div>
+  <div class="list" id="chatList"></div>
  </aside>
-
  <main class="main" id="main">
   <div class="main-head">
    <button class="icon-btn mobile-head" onclick="closeMobile()">‹</button>
    <div class="avatar" id="activeAvatar">A</div>
    <div><div class="main-title" id="mainTitle">Karibu AYOFY</div><div class="main-sub" id="mainSub">Connect everything</div></div>
    <div class="main-actions">
-    <button class="icon-btn" onclick="alert('Voice calls zinahitaji WebRTC na signaling server.')">☎</button>
-    <button class="icon-btn" onclick="alert('Video calls zinahitaji WebRTC na signaling server.')">▣</button>
+    <button class="icon-btn" onclick="alert('Voice calls zinahitaji WebRTC server.')">☎</button>
+    <button class="icon-btn" onclick="alert('Video calls zinahitaji WebRTC server.')">▣</button>
    </div>
   </div>
   <div class="content" id="content">
-   <div class="welcome">
-    <div class="welcome-mark">✳</div>
-    <h2>Karibu AYOFY</h2>
-    <p>Chagua mazungumzo au huduma upande wa kushoto.</p>
-   </div>
+   <div class="welcome"><div class="welcome-mark">✳</div><h2>Karibu AYOFY</h2><p>Chagua mazungumzo au huduma.</p></div>
   </div>
   <div class="composer hidden" id="composer">
    <button class="attach" onclick="document.getElementById('chatFile').click()">＋</button>
@@ -176,16 +157,14 @@ button{cursor:pointer}
  </main>
 </div>
 
-<div class="modal" id="modal">
- <div class="modal-box" id="modalBox"></div>
-</div>
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
 
 <script>
 const SUPABASE_URL="https://zxgmkgmbutnkjtzbgdne.supabase.co";
 const SUPABASE_KEY="sb_publishable_r_4SKNBbaA9eYx1zS7qGmg_QgrhJ_zd";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let user=null, currentChat=null, chats=[], authMode="signup", realtime=null;
+let user=null,currentChat=null,chats=[],realtime=null,authMode="signup";
 
 function toggleAuth(){
  authMode=authMode==="signup"?"login":"signup";
@@ -198,33 +177,23 @@ async function authenticate(){
  const username=document.getElementById("username").value.trim().toLowerCase();
  const msg=document.getElementById("authMessage");
  if(!email||!password){msg.textContent="Jaza email na password.";return}
- if(authMode==="signup"&&!/^[a-z0-9_]{3,20}$/.test(username)){
-  msg.textContent="Username iwe herufi/namba 3 hadi 20.";return;
- }
+ if(authMode==="signup"&&!/^[a-z0-9_]{3,20}$/.test(username)){msg.textContent="Username iwe herufi/namba 3 hadi 20.";return}
  msg.textContent="Tafadhali subiri...";
  let result;
  if(authMode==="signup"){
-  result=await db.auth.signUp({
-   email,password,
-   options:{data:{username},emailRedirectTo:location.origin}
-  });
+  result=await db.auth.signUp({email,password,options:{data:{username},emailRedirectTo:location.origin}});
  }else{
   result=await db.auth.signInWithPassword({email,password});
  }
  if(result.error){msg.textContent=result.error.message;return}
- if(!result.data.session){
-  msg.textContent="Angalia email yako kuthibitisha akaunti, kisha ingia.";
-  return;
- }
+ if(!result.data.session){msg.textContent="Angalia email yako kuthibitisha akaunti, kisha ingia.";return}
  user=result.data.user;
  await setupProfile(username);
  enterApp();
 }
 async function setupProfile(username){
  const name=username||user.user_metadata?.username||user.email.split("@")[0];
- const {error}=await db.from("profiles").upsert({
-  id:user.id,username:name,display_name:name
- });
+ const {error}=await db.from("profiles").upsert({id:user.id,username:name,display_name:name});
  if(error)console.error(error);
 }
 function enterApp(){
@@ -234,10 +203,7 @@ function enterApp(){
 }
 async function boot(){
  const {data}=await db.auth.getSession();
- if(data.session){
-  user=data.session.user;
-  enterApp();
- }
+ if(data.session){user=data.session.user;enterApp()}
  db.auth.onAuthStateChange((_event,session)=>{
   if(session&&!user){user=session.user;enterApp()}
   if(!session&&user){user=null;location.reload()}
@@ -257,10 +223,9 @@ function renderChats(){
  chats.forEach(c=>{
   const el=document.createElement("div");
   el.className="person"+(currentChat?.id===c.id?" selected":"");
-  el.innerHTML=`<div class="avatar">${c.type==="group"?"♧":"A"}</div>
-   <div class="person-info"><div class="person-name"></div>
-   <div class="person-last">${c.type==="group"?"Group conversation":"Fungua mazungumzo"}</div></div>`;
+  el.innerHTML='<div class="avatar">A</div><div class="person-info"><div class="person-name"></div><div class="person-last"></div></div>';
   el.querySelector(".person-name").textContent=c.name||"AYOFY Chat";
+  el.querySelector(".person-last").textContent=c.type==="group"?"Group conversation":"Mazungumzo";
   el.onclick=()=>openChat(c);
   list.appendChild(el);
  });
@@ -268,24 +233,21 @@ function renderChats(){
 }
 function filterChats(){
  const q=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll(".person").forEach(p=>{
-  p.style.display=p.textContent.toLowerCase().includes(q)?"flex":"none";
- });
+ document.querySelectorAll(".person").forEach(p=>p.style.display=p.textContent.toLowerCase().includes(q)?"flex":"none");
 }
 async function openChat(chat){
  currentChat=chat;
  document.getElementById("mainTitle").textContent=chat.name||"AYOFY Chat";
  document.getElementById("mainSub").textContent=chat.type==="group"?"Group":"Mazungumzo";
- document.getElementById("activeAvatar").textContent=chat.type==="group"?"♧":"A";
  document.getElementById("composer").classList.remove("hidden");
  document.getElementById("content").innerHTML='<div class="messages" id="messages"></div>';
  document.getElementById("main").classList.add("mobile-open");
  await loadMessages();
- if(realtime)db.removeChannel(realtime);
+ if(realtime)await db.removeChannel(realtime);
  realtime=db.channel("messages-"+chat.id)
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+chat.id},payload=>{
-  addMessage(payload.new);
- }).subscribe();
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+chat.id},payload=>addMessage(payload.new))
+ .subscribe();
+ await markMessagesRead();
 }
 async function loadMessages(){
  const {data,error}=await db.from("messages").select("*")
@@ -293,7 +255,10 @@ async function loadMessages(){
  if(error){console.error(error);return}
  const box=document.getElementById("messages");
  box.innerHTML="";
- (data||[]).forEach(addMessage);
+ for(const m of (data||[])){
+  addMessage(m);
+  if(m.sender_id!==user.id)markOneRead(m.id);
+ }
 }
 function addMessage(m){
  const box=document.getElementById("messages");
@@ -309,19 +274,35 @@ function addMessage(m){
   }
  }
  if(m.body){const p=document.createElement("div");p.textContent=m.body;el.appendChild(p)}
- const small=document.createElement("small");small.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});el.appendChild(small);
- box.appendChild(el);
- box.scrollTop=box.scrollHeight;
+ const small=document.createElement("small");
+ small.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+ if(m.sender_id===user.id){
+  const ticks=document.createElement("span");
+  ticks.className="read-ticks";
+  ticks.textContent=" ✓";
+  ticks.title="Ujumbe umetumwa";
+  small.appendChild(ticks);
+ }
+ el.appendChild(small);box.appendChild(el);box.scrollTop=box.scrollHeight;
 }
 async function sendMessage(){
  if(!currentChat)return;
  const input=document.getElementById("messageInput");
  const body=input.value.trim();if(!body)return;
  input.value="";
- const {error}=await db.from("messages").insert({
-  conversation_id:currentChat.id,sender_id:user.id,body
- });
+ const {error}=await db.from("messages").insert({conversation_id:currentChat.id,sender_id:user.id,body});
  if(error){alert(error.message);input.value=body}
+}
+async function markOneRead(messageId){
+ const {error}=await db.from("message_reads").upsert({message_id:messageId,user_id:user.id},{onConflict:"message_id,user_id",ignoreDuplicates:true});
+ if(error)console.error("Read receipt:",error.message);
+}
+async function markMessagesRead(){
+ if(!currentChat)return;
+ const {data,error}=await db.from("messages").select("id")
+ .eq("conversation_id",currentChat.id).neq("sender_id",user.id);
+ if(error){console.error(error);return}
+ for(const m of data||[])await markOneRead(m.id);
 }
 async function uploadChatMedia(input){
  const file=input.files[0];if(!file||!currentChat)return;
@@ -329,19 +310,12 @@ async function uploadChatMedia(input){
  const {error:upError}=await db.storage.from("chat-media").upload(path,file);
  if(upError){alert("Upload imeshindikana: "+upError.message);return}
  const {data}=db.storage.from("chat-media").getPublicUrl(path);
- const {error}=await db.from("messages").insert({
-  conversation_id:currentChat.id,sender_id:user.id,
-  body:file.name,media_url:data.publicUrl
- });
+ const {error}=await db.from("messages").insert({conversation_id:currentChat.id,sender_id:user.id,body:file.name,media_url:data.publicUrl});
  if(error)alert(error.message);
  input.value="";
 }
 function newChat(){
- showModal(`<h2>Anza mazungumzo</h2>
- <p>Tafuta username ya mtu unayetaka kuzungumza naye.</p>
- <input class="field" id="targetUser" placeholder="Username mfano rafiki">
- <button class="primary" onclick="findUser()">Tafuta mtumiaji</button>
- <button class="secondary" onclick="closeModal()">Funga</button>`);
+ showModal('<h2>Anza mazungumzo</h2><p>Tafuta username ya mtu.</p><input class="field" id="targetUser" placeholder="Username"><button class="primary" onclick="findUser()">Tafuta</button><button class="secondary" onclick="closeModal()">Funga</button>');
 }
 async function findUser(){
  const name=document.getElementById("targetUser").value.trim().replace("@","");
@@ -349,10 +323,10 @@ async function findUser(){
  const {data,error}=await db.from("profiles").select("*").eq("username",name).maybeSingle();
  if(error||!data){alert("Mtumiaji hajapatikana.");return}
  if(data.id===user.id){alert("Huwezi kuanzisha chat na wewe mwenyewe.");return}
- const {data:rpc,error:rpcError}=await db.rpc("start_direct_chat",{target_user:data.id});
- if(rpcError){alert("Direct chat bado haijaunganishwa. Kazi ya SQL RPC start_direct_chat inahitajika.");return}
+ const {data:chatId,error:rpcError}=await db.rpc("start_direct_chat",{target_user:data.id});
+ if(rpcError){alert("Tatizo la kuanzisha chat: "+rpcError.message);return}
  closeModal();await loadChats();
- const found=chats.find(c=>c.id===rpc);
+ const found=chats.find(c=>c.id===chatId);
  if(found)openChat(found);
 }
 function showSection(section,button){
@@ -364,10 +338,7 @@ function showSection(section,button){
  const content=document.getElementById("content");
  document.getElementById("mainTitle").textContent=section.toUpperCase();
  document.getElementById("mainSub").textContent="AYOFY";
- if(section==="chats"){
-  content.innerHTML='<div class="welcome"><div class="welcome-mark">✳</div><h2>AYOFY Chats</h2><p>Chagua mazungumzo kuendelea.</p></div>';
-  loadChats();
- }
+ if(section==="chats"){content.innerHTML='<div class="welcome"><div class="welcome-mark">✳</div><h2>AYOFY Chats</h2><p>Chagua mazungumzo kuendelea.</p></div>';loadChats()}
  if(section==="status")renderStatus(content);
  if(section==="shorts")renderShorts(content);
  if(section==="groups")renderGroups(content);
@@ -375,11 +346,7 @@ function showSection(section,button){
  if(section==="settings")renderSettings(content);
 }
 function renderStatus(el){
- el.innerHTML=`<h2 class="section-title">Status</h2>
- <p class="section-desc">Shiriki kinachoendelea na marafiki zako.</p>
- <button class="primary" onclick="uploadStatus()">＋ Weka status</button>
- <div class="status-row"><div class="story"><div class="avatar">A</div>My status</div></div>
- <p class="section-desc">Status feed itaonekana hapa baada ya kuunganishwa na jedwali la statuses.</p>`;
+ el.innerHTML='<h2 class="section-title">Status</h2><p class="section-desc">Shiriki kinachoendelea.</p><button class="primary" onclick="uploadStatus()">＋ Weka status</button><div class="status-row"><div class="story"><div class="avatar">A</div>My status</div></div>';
 }
 function uploadStatus(){
  const input=document.createElement("input");input.type="file";input.accept="image/*,video/*";
@@ -395,10 +362,7 @@ function uploadStatus(){
  input.click();
 }
 function renderShorts(el){
- el.innerHTML=`<h2 class="section-title">AYOFY Shorts</h2>
- <p class="section-desc">Video fupi kutoka kwa jamii ya AYOFY.</p>
- <button class="primary" onclick="uploadShort()">＋ Pakia video</button>
- <div class="video-grid" id="videoGrid" style="margin-top:20px"></div>`;
+ el.innerHTML='<h2 class="section-title">AYOFY Shorts</h2><p class="section-desc">Video fupi za jamii ya AYOFY.</p><button class="primary" onclick="uploadShort()">＋ Pakia video</button><div class="video-grid" id="videoGrid" style="margin-top:20px"></div>';
  loadShorts();
 }
 async function uploadShort(){
@@ -409,10 +373,9 @@ async function uploadShort(){
   const {error}=await db.storage.from("shorts").upload(path,f);
   if(error){alert(error.message);return}
   const {data}=db.storage.from("shorts").getPublicUrl(path);
-  const caption=prompt("Andika maelezo ya video:")||"";
+  const caption=prompt("Maelezo ya video:")||"";
   const {error:dbError}=await db.from("shorts").insert({user_id:user.id,video_url:data.publicUrl,caption});
-  alert(dbError?dbError.message:"Video imepakiwa.");
-  loadShorts();
+  alert(dbError?dbError.message:"Video imepakiwa.");loadShorts();
  };
  input.click();
 }
@@ -429,19 +392,10 @@ async function loadShorts(){
  });
 }
 function renderGroups(el){
- el.innerHTML=`<h2 class="section-title">Groups</h2>
- <p class="section-desc">Tengeneza jumuiya yako.</p>
- <button class="primary" onclick="createGroup()">＋ Tengeneza group</button>
- <div class="cards" style="margin-top:22px">
- <div class="card"><div class="card-icon">♧</div><h3>Group chats</h3><p>Ongea na marafiki wengi sehemu moja.</p></div>
- <div class="card"><div class="card-icon">◎</div><h3>Communities</h3><p>Unganisha watu wenye maslahi yanayofanana.</p></div>
- </div>`;
+ el.innerHTML='<h2 class="section-title">Groups</h2><p class="section-desc">Tengeneza jumuiya yako.</p><button class="primary" onclick="createGroup()">＋ Tengeneza group</button><div class="cards" style="margin-top:22px"><div class="card"><h3>Group chats</h3><p>Ongea na marafiki wengi sehemu moja.</p></div><div class="card"><h3>Communities</h3><p>Unganisha watu wenye maslahi yanayofanana.</p></div></div>';
 }
 function createGroup(){
- showModal(`<h2>Tengeneza group</h2>
- <input class="field" id="groupName" placeholder="Jina la group">
- <button class="primary" onclick="saveGroup()">Tengeneza</button>
- <button class="secondary" onclick="closeModal()">Funga</button>`);
+ showModal('<h2>Tengeneza group</h2><input class="field" id="groupName" placeholder="Jina la group"><button class="primary" onclick="saveGroup()">Tengeneza</button><button class="secondary" onclick="closeModal()">Funga</button>');
 }
 async function saveGroup(){
  const name=document.getElementById("groupName").value.trim();if(!name)return;
@@ -452,24 +406,11 @@ async function saveGroup(){
  closeModal();await loadChats();openChat(data);
 }
 function renderProfile(el){
- el.innerHTML=`<h2 class="section-title">Profile</h2>
- <p class="section-desc">Akaunti yako ya AYOFY.</p>
- <div class="card" style="max-width:500px">
- <div class="avatar" style="width:75px;height:75px;font-size:25px">A</div>
- <h3>${escapeHtml(user.user_metadata?.username||"AYOFY User")}</h3>
- <p>${escapeHtml(user.email)}</p>
- <p class="section-desc">Badilisha taarifa zako kupitia mipangilio ya profile.</p>
- </div>`;
+ const name=user.user_metadata?.username||"AYOFY User";
+ el.innerHTML='<h2 class="section-title">Profile</h2><p class="section-desc">Akaunti yako ya AYOFY.</p><div class="card" style="max-width:500px"><div class="avatar" style="width:75px;height:75px">A</div><h3>'+escapeHtml(name)+'</h3><p>'+escapeHtml(user.email)+'</p></div>';
 }
 function renderSettings(el){
- el.innerHTML=`<h2 class="section-title">Settings</h2>
- <p class="section-desc">Mipangilio ya akaunti yako.</p>
- <div class="cards">
- <div class="card"><div class="card-icon">🔒</div><h3>Privacy</h3><p>Linda taarifa zako na akaunti yako.</p></div>
- <div class="card"><div class="card-icon">🔔</div><h3>Notifications</h3><p>Mipangilio ya arifa.</p></div>
- <div class="card"><div class="card-icon">🎨</div><h3>Appearance</h3><p>Muonekano wa AYOFY.</p></div>
- </div>
- <button class="secondary" style="margin-top:20px" onclick="logout()">Toka kwenye akaunti</button>`;
+ el.innerHTML='<h2 class="section-title">Settings</h2><p class="section-desc">Mipangilio ya akaunti yako.</p><div class="cards"><div class="card"><h3>Privacy</h3><p>Linda taarifa zako.</p></div><div class="card"><h3>Notifications</h3><p>Mipangilio ya arifa.</p></div><div class="card"><h3>Appearance</h3><p>Muonekano wa AYOFY.</p></div></div><button class="secondary" style="margin-top:20px" onclick="logout()">Toka kwenye akaunti</button>';
 }
 async function logout(){await db.auth.signOut()}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
