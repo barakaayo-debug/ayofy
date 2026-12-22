@@ -19,9 +19,11 @@ button,input{font:inherit}button{cursor:pointer}
 .nav{display:flex;gap:6px;flex:1;overflow:auto}
 .nav button{border:0;background:transparent;color:var(--muted);padding:11px 13px;border-radius:10px;white-space:nowrap}
 .nav button.active,.nav button:hover{background:#18382c;color:var(--green)}
-.actions{display:flex;gap:10px}
+.actions{display:flex;gap:10px;align-items:center}
 .icon{width:42px;height:42px;border:1px solid var(--border);background:var(--panel2);color:white;border-radius:12px;position:relative}
 .badge-count{position:absolute;top:-6px;right:-6px;background:#ed476c;color:white;border:2px solid #0c1410;border-radius:20px;padding:2px 5px;font-size:10px}
+.top-profile-avatar{width:42px;height:42px;border:2px solid var(--green);border-radius:50%;padding:0;overflow:hidden;background:var(--panel2);color:var(--green);font-weight:800}
+.top-profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .sidebar{background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
 .sidehead{padding:20px;font-weight:800;font-size:19px}
 .search{padding:0 14px 14px}
@@ -33,8 +35,10 @@ button,input{font:inherit}button{cursor:pointer}
 .person{padding:13px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #202b25;cursor:pointer}
 .person:hover,.person.selected{background:#192923}
 .avatar{width:46px;height:46px;border-radius:50%;background:#17543c;display:grid;place-items:center;flex-shrink:0;color:var(--green);font-weight:800;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.person-info{min-width:0}.person-name{font-size:14px;font-weight:600}.person-last{font-size:11px;color:var(--muted);margin-top:5px}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.person-info{min-width:0;flex:1}
+.person-name{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.person-last{font-size:11px;color:var(--muted);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .main{display:flex;flex-direction:column;min-width:0;background:#0b1210}
 .mainhead{height:70px;display:flex;align-items:center;padding:0 20px;gap:12px;border-bottom:1px solid var(--border)}
 .main-title{font-weight:700;font-size:15px}.main-sub{font-size:11px;color:var(--green);margin-top:5px}
@@ -110,7 +114,8 @@ button,input{font:inherit}button{cursor:pointer}
    <button onclick="showSection('settings',this)">Settings</button>
   </nav>
   <div class="actions">
-   <button class="icon" onclick="toggleNotifications()">♧<span id="notificationCount" class="badge-count hidden">0</span></button>
+   <button class="top-profile-avatar" id="myTopAvatar" onclick="showSection('profile')" title="Profile">A</button>
+   <button class="icon" onclick="toggleNotifications()">🔔<span id="notificationCount" class="badge-count hidden">0</span></button>
    <button class="icon" onclick="newChat()">＋</button>
   </div>
   <div class="notification-panel" id="notificationPanel">
@@ -153,7 +158,7 @@ button,input{font:inherit}button{cursor:pointer}
 <script>
 const SUPABASE_URL="https://zxgmkgmbutnkjtzbgdne.supabase.co";
 
-// WEKA SUPABASE PUBLISHABLE KEY YAKO HAPA.
+// Weka Publishable Key halisi ya Supabase hapa.
 // Usitumie service_role au secret key.
 const SUPABASE_KEY="sb_publishable_r_4SKNBbaA9eYx1zS7qGmg_QgrhJ_zd";
 
@@ -181,7 +186,7 @@ async function authenticate(){
  if(!result.data.session){msg.textContent="Angalia email yako kuthibitisha akaunti, kisha ingia.";return}
  user=result.data.user;
  await setupProfile(username);
- enterApp();
+ await enterApp();
 }
 
 async function setupProfile(username){
@@ -194,6 +199,7 @@ async function enterApp(){
  document.getElementById("auth").classList.add("hidden");
  document.getElementById("app").classList.remove("hidden");
  await loadProfile();
+ updateMyAvatar();
  await loadChats();
  await loadNotifications();
  setupNotificationRealtime();
@@ -205,6 +211,39 @@ async function loadProfile(){
  profile=data||{};
 }
 
+function makeAvatar(url,name,sizeClass="avatar"){
+ const el=document.createElement("div");
+ el.className=sizeClass;
+ const initial=(name||"A").trim().charAt(0).toUpperCase()||"A";
+ if(url){
+  const img=document.createElement("img");
+  img.src=url;
+  img.alt=name||"Profile picture";
+  img.onerror=()=>{el.textContent=initial};
+  el.appendChild(img);
+ }else{
+  el.textContent=initial;
+ }
+ return el;
+}
+
+function updateMyAvatar(){
+ const btn=document.getElementById("myTopAvatar");
+ if(!btn)return;
+ btn.innerHTML="";
+ const name=profile?.display_name||profile?.username||"A";
+ const url=profile?.avatar_url;
+ if(url){
+  const img=document.createElement("img");
+  img.src=url;
+  img.alt="Picha yangu";
+  img.onerror=()=>{btn.textContent=name.charAt(0).toUpperCase()};
+  btn.appendChild(img);
+ }else{
+  btn.textContent=name.charAt(0).toUpperCase();
+ }
+}
+
 async function boot(){
  const {data}=await db.auth.getSession();
  if(data.session){user=data.session.user;await enterApp()}
@@ -214,82 +253,196 @@ async function boot(){
  });
 }
 
+/* LOAD CHATS AND OTHER USERS' PROFILES */
 async function loadChats(){
- const {data,error}=await db.from("conversation_members").select("conversation_id,conversations(id,name,type,created_at)").eq("user_id",user.id);
+ const {data,error}=await db.from("conversation_members")
+  .select("conversation_id,user_id,conversations(id,name,type,created_at)")
+  .eq("user_id",user.id);
+
  if(error){console.error(error);return}
- chats=(data||[]).map(x=>x.conversations).filter(Boolean);
+
+ const memberships=(data||[]).filter(x=>x.conversations);
+ const conversationIds=memberships.map(x=>x.conversation_id);
+ const conversationMap=new Map();
+
+ memberships.forEach(x=>{
+  const c=x.conversations;
+  if(c)conversationMap.set(c.id,{...c,otherProfile:null});
+ });
+
+ if(conversationIds.length){
+  const {data:allMembers,error:memberError}=await db.from("conversation_members")
+   .select("conversation_id,user_id")
+   .in("conversation_id",conversationIds);
+
+  if(memberError)console.error("Members:",memberError.message);
+
+  const otherIds=[...new Set((allMembers||[])
+   .filter(m=>m.user_id!==user.id)
+   .map(m=>m.user_id))];
+
+  if(otherIds.length){
+   const {data:profiles,error:profileError}=await db.from("profiles")
+    .select("id,username,display_name,avatar_url")
+    .in("id",otherIds);
+
+   if(profileError)console.error("Chat profiles:",profileError.message);
+
+   const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
+
+   (allMembers||[]).forEach(m=>{
+    if(m.user_id!==user.id){
+     const c=conversationMap.get(m.conversation_id);
+     if(c&&!c.otherProfile)c.otherProfile=profileMap.get(m.user_id)||null;
+    }
+   });
+  }
+ }
+
+ chats=[...conversationMap.values()];
  renderChats();
 }
 
+function chatDisplayName(c){
+ if(c.type==="group")return c.name||"AYOFY Group";
+ return c.otherProfile?.display_name||c.otherProfile?.username||c.name||"AYOFY User";
+}
+
 function renderChats(){
- const list=document.getElementById("chatList");list.innerHTML="";
+ const list=document.getElementById("chatList");
+ list.innerHTML="";
+
  chats.forEach(c=>{
-  const el=document.createElement("div");el.className="person";
-  el.innerHTML='<div class="avatar">A</div><div class="person-info"><div class="person-name"></div><div class="person-last"></div></div>';
-  el.querySelector(".person-name").textContent=c.name||"AYOFY Chat";
-  el.querySelector(".person-last").textContent=c.type==="group"?"Group conversation":"Mazungumzo";
-  el.onclick=()=>openChat(c);list.appendChild(el);
+  const el=document.createElement("div");
+  el.className="person"+(currentChat?.id===c.id?" selected":"");
+
+  const name=chatDisplayName(c);
+  const picture=c.type==="group"?"":c.otherProfile?.avatar_url||"";
+
+  el.appendChild(makeAvatar(picture,name));
+
+  const info=document.createElement("div");
+  info.className="person-info";
+
+  const title=document.createElement("div");
+  title.className="person-name";
+  title.textContent=name;
+
+  const last=document.createElement("div");
+  last.className="person-last";
+  last.textContent=c.type==="group"?"Group conversation":"Mazungumzo";
+
+  info.append(title,last);
+  el.appendChild(info);
+  el.onclick=()=>openChat(c);
+  list.appendChild(el);
  });
- if(!chats.length)list.innerHTML='<div class="empty">Hakuna mazungumzo. Bonyeza + kuanza.</div>';
+
+ if(!chats.length){
+  list.innerHTML='<div class="empty">Hakuna mazungumzo. Bonyeza + kuanza.</div>';
+ }
 }
 
 function filterChats(){
  const q=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll(".person").forEach(p=>p.style.display=p.textContent.toLowerCase().includes(q)?"flex":"none");
+ document.querySelectorAll(".person").forEach(p=>{
+  p.style.display=p.textContent.toLowerCase().includes(q)?"flex":"none";
+ });
 }
 
 async function openChat(chat){
  currentChat=chat;
  document.getElementById("main").classList.add("mobile-open");
- document.getElementById("mainTitle").textContent=chat.name||"AYOFY Chat";
- document.getElementById("mainSub").textContent=chat.type;
+
+ const name=chatDisplayName(chat);
+ document.getElementById("mainTitle").textContent=name;
+ document.getElementById("mainSub").textContent=chat.type==="group"?"Group":"Online conversation";
+
+ const active=document.getElementById("activeAvatar");
+ active.innerHTML="";
+ const avatar=makeAvatar(chat.type==="group"?"":chat.otherProfile?.avatar_url||"",name);
+ active.replaceWith(avatar);
+ avatar.id="activeAvatar";
+
  document.getElementById("composer").classList.remove("hidden");
  document.getElementById("content").innerHTML='<div class="messages" id="messages"></div>';
+
+ renderChats();
  await loadMessages();
+
  if(messageChannel)await db.removeChannel(messageChannel);
- messageChannel=db.channel("messages-"+chat.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+chat.id},p=>{
-  addMessage(p.new);
-  if(p.new.sender_id!==user.id)markOneRead(p.new.id);
- }).subscribe();
+
+ messageChannel=db.channel("messages-"+chat.id)
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+chat.id},p=>{
+   addMessage(p.new);
+   if(p.new.sender_id!==user.id)markOneRead(p.new.id);
+  }).subscribe();
+
  await markMessagesRead();
 }
 
 async function loadMessages(){
- const {data,error}=await db.from("messages").select("*").eq("conversation_id",currentChat.id).order("created_at",{ascending:true}).limit(100);
+ const {data,error}=await db.from("messages").select("*")
+  .eq("conversation_id",currentChat.id)
+  .order("created_at",{ascending:true}).limit(100);
+
  if(error){console.error(error);return}
  document.getElementById("messages").innerHTML="";
- for(const m of data||[]){addMessage(m);if(m.sender_id!==user.id)markOneRead(m.id)}
+ for(const m of data||[]){
+  addMessage(m);
+  if(m.sender_id!==user.id)markOneRead(m.id);
+ }
 }
 
 function addMessage(m){
  const box=document.getElementById("messages");
  if(!box||document.querySelector('[data-mid="'+m.id+'"]'))return;
- const el=document.createElement("div");el.className="bubble"+(m.sender_id===user.id?" mine":"");el.dataset.mid=m.id;
+
+ const el=document.createElement("div");
+ el.className="bubble"+(m.sender_id===user.id?" mine":"");
+ el.dataset.mid=m.id;
+
  if(m.media_url){
-  if(/\.(mp4|webm|mov)(\?|$)/i.test(m.media_url)){const v=document.createElement("video");v.src=m.media_url;v.controls=true;el.appendChild(v)}
-  else{const im=document.createElement("img");im.src=m.media_url;el.appendChild(im)}
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(m.media_url)){
+   const v=document.createElement("video");v.src=m.media_url;v.controls=true;el.appendChild(v);
+  }else{
+   const im=document.createElement("img");im.src=m.media_url;el.appendChild(im);
+  }
  }
- if(m.body){const p=document.createElement("div");p.textContent=m.body;el.appendChild(p)}
- const small=document.createElement("small");small.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
- if(m.sender_id===user.id){const ticks=document.createElement("span");ticks.className="read-ticks";ticks.textContent=" ✓";small.appendChild(ticks)}
+ if(m.body){
+  const p=document.createElement("div");p.textContent=m.body;el.appendChild(p);
+ }
+ const small=document.createElement("small");
+ small.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+ if(m.sender_id===user.id){
+  const ticks=document.createElement("span");ticks.className="read-ticks";ticks.textContent=" ✓";small.appendChild(ticks);
+ }
  el.appendChild(small);box.appendChild(el);box.scrollTop=box.scrollHeight;
 }
 
 async function sendMessage(){
  if(!currentChat)return;
- const input=document.getElementById("messageInput"),body=input.value.trim();if(!body)return;
+ const input=document.getElementById("messageInput");
+ const body=input.value.trim();
+ if(!body)return;
  input.value="";
- const {error}=await db.from("messages").insert({conversation_id:currentChat.id,sender_id:user.id,body});
+ const {error}=await db.from("messages").insert({
+  conversation_id:currentChat.id,sender_id:user.id,body
+ });
  if(error){alert(error.message);input.value=body}
 }
 
 async function markOneRead(id){
- const {error}=await db.from("message_reads").upsert({message_id:id,user_id:user.id},{onConflict:"message_id,user_id",ignoreDuplicates:true});
+ const {error}=await db.from("message_reads").upsert(
+  {message_id:id,user_id:user.id},
+  {onConflict:"message_id,user_id",ignoreDuplicates:true}
+ );
  if(error)console.error(error);
 }
 
 async function markMessagesRead(){
- const {data,error}=await db.from("messages").select("id").eq("conversation_id",currentChat.id).neq("sender_id",user.id);
+ const {data,error}=await db.from("messages").select("id")
+  .eq("conversation_id",currentChat.id).neq("sender_id",user.id);
  if(error)return;
  for(const m of data||[])await markOneRead(m.id);
 }
@@ -300,21 +453,27 @@ async function uploadChatMedia(input){
  const {error}=await db.storage.from("chat-media").upload(path,file);
  if(error){alert(error.message);return}
  const {data}=db.storage.from("chat-media").getPublicUrl(path);
- const result=await db.from("messages").insert({conversation_id:currentChat.id,sender_id:user.id,body:file.name,media_url:data.publicUrl});
+ const result=await db.from("messages").insert({
+  conversation_id:currentChat.id,sender_id:user.id,body:file.name,media_url:data.publicUrl
+ });
  if(result.error)alert(result.error.message);
  input.value="";
 }
 
-/* PROFILE PICTURE */
+/* PROFILE */
 async function renderProfile(el){
  await loadProfile();
+ updateMyAvatar();
+
  const name=profile?.display_name||profile?.username||"AYOFY User";
  const picture=profile?.avatar_url||"";
+
  el.innerHTML=`
   <h2 class="section-title">My Profile</h2>
   <p class="section-desc">Simamia akaunti yako ya AYOFY.</p>
   <div class="profile-card">
-   <img id="profileImage" class="profile-picture" src="${picture?escapeHtml(picture):'https://placehold.co/125x125/17231d/20d69a?text=AYO'}">
+   <img id="profileImage" class="profile-picture"
+    src="${picture?escapeHtml(picture):'https://placehold.co/125x125/17231d/20d69a?text=AYO'}">
    <h3>${escapeHtml(name)}</h3>
    <p>${escapeHtml(user.email)}</p>
    <label class="upload-label">Badilisha picha
@@ -327,63 +486,92 @@ async function renderProfile(el){
 async function uploadProfilePicture(input){
  const file=input.files[0];if(!file)return;
  const msg=document.getElementById("pictureMessage");
+
  if(!file.type.startsWith("image/")){msg.textContent="Chagua picha pekee.";return}
  if(file.size>5*1024*1024){msg.textContent="Picha iwe chini ya 5MB.";return}
+
  msg.textContent="Inapakia picha...";
+
  const extension=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");
  const path=user.id+"/"+crypto.randomUUID()+"."+extension;
+
  const {error:uploadError}=await db.storage.from("avatars").upload(path,file);
  if(uploadError){msg.textContent=uploadError.message;return}
+
  const {data}=db.storage.from("avatars").getPublicUrl(path);
- const {error:updateError}=await db.from("profiles").update({avatar_url:data.publicUrl}).eq("id",user.id);
+
+ const {error:updateError}=await db.from("profiles")
+  .update({avatar_url:data.publicUrl}).eq("id",user.id);
+
  if(updateError){msg.textContent=updateError.message;return}
+
  profile.avatar_url=data.publicUrl;
+ updateMyAvatar();
+ renderChats();
+
  const img=document.getElementById("profileImage");
  if(img)img.src=data.publicUrl;
+
  msg.textContent="Picha imehifadhiwa vizuri!";
  input.value="";
 }
 
 /* NOTIFICATIONS */
 async function loadNotifications(){
- const {data,error}=await db.from("notifications").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(50);
+ const {data,error}=await db.from("notifications").select("*")
+  .eq("user_id",user.id).order("created_at",{ascending:false}).limit(50);
  if(error){console.error("Notifications:",error.message);return}
- notifications=data||[];renderNotifications();
+ notifications=data||[];
+ renderNotifications();
 }
 
 function renderNotifications(){
- const list=document.getElementById("notificationList"),badge=document.getElementById("notificationCount");
+ const list=document.getElementById("notificationList");
+ const badge=document.getElementById("notificationCount");
  const unread=notifications.filter(n=>!n.is_read).length;
- badge.textContent=unread>99?"99+":unread;badge.classList.toggle("hidden",unread===0);
+
+ badge.textContent=unread>99?"99+":unread;
+ badge.classList.toggle("hidden",unread===0);
  list.innerHTML="";
- if(!notifications.length){list.innerHTML='<div class="empty">Huna taarifa mpya.</div>';return}
+
+ if(!notifications.length){
+  list.innerHTML='<div class="empty">Huna taarifa mpya.</div>';return;
+ }
+
  notifications.forEach(n=>{
-  const row=document.createElement("div");row.className="notification-item"+(!n.is_read?" unread":"");
+  const row=document.createElement("div");
+  row.className="notification-item"+(!n.is_read?" unread":"");
   const info=document.createElement("div");info.style.flex="1";
   const p=document.createElement("p");p.textContent=n.body||"Umetumiwa ujumbe mpya";
   const small=document.createElement("small");small.textContent=new Date(n.created_at).toLocaleString();
-  info.append(p,small);row.append(info);row.onclick=()=>openNotification(n);list.append(row);
+  info.append(p,small);row.append(info);
+  row.onclick=()=>openNotification(n);
+  list.append(row);
  });
 }
 
 function toggleNotifications(){
- const p=document.getElementById("notificationPanel");p.classList.toggle("open");
+ const p=document.getElementById("notificationPanel");
+ p.classList.toggle("open");
  if(p.classList.contains("open"))loadNotifications();
 }
 
 async function markAllRead(){
- const {error}=await db.from("notifications").update({is_read:true}).eq("user_id",user.id).eq("is_read",false);
+ const {error}=await db.from("notifications").update({is_read:true})
+  .eq("user_id",user.id).eq("is_read",false);
  if(error){alert(error.message);return}
  await loadNotifications();
 }
 
 async function openNotification(n){
  if(!n.is_read){
-  const {error}=await db.from("notifications").update({is_read:true}).eq("id",n.id).eq("user_id",user.id);
+  const {error}=await db.from("notifications").update({is_read:true})
+   .eq("id",n.id).eq("user_id",user.id);
   if(error)console.error(error);
  }
  document.getElementById("notificationPanel").classList.remove("open");
  await loadNotifications();
+
  let chat=chats.find(c=>c.id===n.conversation_id);
  if(!chat){await loadChats();chat=chats.find(c=>c.id===n.conversation_id)}
  if(chat)openChat(chat);
@@ -391,7 +579,9 @@ async function openNotification(n){
 
 function setupNotificationRealtime(){
  if(notificationChannel)db.removeChannel(notificationChannel);
- notificationChannel=db.channel("notifications-"+user.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:"user_id=eq."+user.id},loadNotifications).subscribe();
+ notificationChannel=db.channel("notifications-"+user.id)
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:"user_id=eq."+user.id},loadNotifications)
+  .subscribe();
 }
 
 /* NEW CHAT */
@@ -404,21 +594,33 @@ async function findUser(){
  const {data,error}=await db.from("profiles").select("*").eq("username",name).maybeSingle();
  if(error||!data){alert("Mtumiaji hajapatikana.");return}
  if(data.id===user.id){alert("Huwezi kuanzisha chat na wewe mwenyewe.");return}
+
  const {data:chatId,error:rpcError}=await db.rpc("start_direct_chat",{target_user:data.id});
  if(rpcError){alert(rpcError.message);return}
- closeModal();await loadChats();
- const chat=chats.find(c=>c.id===chatId);if(chat)openChat(chat);
+
+ closeModal();
+ await loadChats();
+ const chat=chats.find(c=>c.id===chatId);
+ if(chat)openChat(chat);
 }
 
 /* NAVIGATION */
 function showSection(section,button){
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
+
  document.getElementById("main").classList.add("mobile-open");
- document.getElementById("composer").classList.add("hidden");currentChat=null;
+ document.getElementById("composer").classList.add("hidden");
+ currentChat=null;
+
  const el=document.getElementById("content");
  document.getElementById("mainTitle").textContent=section.toUpperCase();
  document.getElementById("mainSub").textContent="AYOFY";
+
+ const active=document.getElementById("activeAvatar");
+ active.textContent="A";
+ active.innerHTML="A";
+
  if(section==="chats")el.innerHTML='<div class="welcome"><strong>✳</strong><h2>AYOFY Chats</h2><p>Chagua mazungumzo.</p></div>';
  if(section==="profile")renderProfile(el);
  if(section==="groups")el.innerHTML='<h2 class="section-title">Groups</h2><p class="section-desc">Jumuiya zako.</p><button class="primary" onclick="createGroup()">＋ Tengeneza group</button>';
@@ -429,6 +631,7 @@ function showSection(section,button){
 function createGroup(){
  showModal('<h2>Tengeneza group</h2><input id="groupName" class="field" placeholder="Jina la group"><button class="primary" onclick="saveGroup()">Tengeneza</button>');
 }
+
 async function saveGroup(){
  const name=document.getElementById("groupName").value.trim();if(!name)return;
  const {data,error}=await db.from("conversations").insert({name,type:"group",created_by:user.id}).select().single();
@@ -448,13 +651,19 @@ function uploadStatus(){
   const {data}=db.storage.from("status-media").getPublicUrl(path);
   const result=await db.from("statuses").insert({user_id:user.id,media_url:data.publicUrl});
   alert(result.error?result.error.message:"Status imewekwa.");
- };input.click();
+ };
+ input.click();
 }
 
-function showModal(html){document.getElementById("modalBox").innerHTML=html;document.getElementById("modal").style.display="grid"}
+function showModal(html){
+ document.getElementById("modalBox").innerHTML=html;
+ document.getElementById("modal").style.display="grid";
+}
 function closeModal(){document.getElementById("modal").style.display="none"}
 function closeMobile(){document.getElementById("main").classList.remove("mobile-open")}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 async function logout(){await db.auth.signOut()}
 
 document.addEventListener("click",e=>{
