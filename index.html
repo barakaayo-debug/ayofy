@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYOFY | Social Platform</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial;background:#08110f;color:#eef7f3;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+:root{--green:#00c987;--panel:#101d19;--muted:#91a49b}
+header{height:70px;background:#101d19;border-bottom:1px solid #20342b;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:800;color:var(--green);letter-spacing:1px}
+.logo span{color:white}
+.userbox{display:flex;align-items:center;gap:12px;font-size:13px}
+button.primary{background:var(--green);color:#062219;border:0;border-radius:9px;padding:12px 18px;font-weight:700}
+button.secondary{background:#20342b;color:white;border:1px solid #345344;border-radius:9px;padding:10px 15px}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1150px;margin:30px auto;padding:0 18px}
+.auth{max-width:430px;margin:65px auto;background:var(--panel);border:1px solid #263c31;padding:30px;border-radius:18px}
+h1{font-size:27px;margin-bottom:8px}
+.sub{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:23px}
+.field{margin:14px 0}
+label{display:block;font-size:13px;color:#b5c9bf;margin-bottom:7px}
+input{width:100%;background:#081510;border:1px solid #30483b;border-radius:9px;padding:13px;color:white;outline:none}
+input:focus{border-color:var(--green)}
+.full{width:100%;margin-top:12px}
+.switch{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+.switch a{color:var(--green);cursor:pointer}
+#app{display:none}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:22px}
+nav,.content{background:var(--panel);border:1px solid #20382d;border-radius:15px;padding:18px}
+nav button{display:block;width:100%;text-align:left;padding:14px;margin:4px 0;background:transparent;color:#b5c9bf;border:0;border-radius:9px}
+nav button.active,nav button:hover{background:#18372b;color:var(--green)}
+.section-title{font-size:22px;font-weight:800;margin-bottom:8px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.card{background:#0b1712;border:1px solid #263c31;border-radius:12px;padding:17px;margin-top:16px}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:15px;margin-top:20px}
+.video-card{background:#09130f;border:1px solid #263c31;border-radius:12px;overflow:hidden}
+.video-card video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.video-card p{padding:10px;font-size:13px}
+.notice{padding:12px;border-radius:9px;background:#173326;color:#b8f5d8;margin:14px 0;font-size:13px;display:none}
+.danger{background:#40201e;color:#ffbdb6}
+.profile-avatar{width:65px;height:65px;border-radius:50%;background:#164b35;display:grid;place-items:center;font-size:25px;color:var(--green);font-weight:800}
+.empty{text-align:center;padding:40px 10px;color:var(--muted)}
+footer{text-align:center;color:#64786e;font-size:12px;padding:30px}
+@media(max-width:700px){
+ header{padding:0 15px}
+ .layout{grid-template-columns:1fr}
+ nav{display:flex;overflow-x:auto;padding:8px}
+ nav button{min-width:max-content;text-align:center;padding:12px}
+ main{margin:15px auto}
+ .auth{margin:35px auto;padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">AYO<span>FY</span></div>
+ <div class="userbox">
+  <span id="headerUser">Social Platform</span>
+  <button id="logoutBtn" class="secondary" style="display:none" onclick="logout()">Logout</button>
+ </div>
+</header>
+
+<main>
+
+<section id="authSection" class="auth">
+ <h1 id="authTitle">Karibu AYOFY</h1>
+ <p class="sub" id="authSubtitle">Jiunge na jamii mpya. Wasiliana na watu na shiriki video zako.</p>
+ <div id="authNotice" class="notice"></div>
+
+ <div id="registerFields">
+  <div class="field">
+   <label>Username</label>
+   <input id="username" placeholder="@barakaayo" maxlength="24">
+  </div>
+ </div>
+
+ <div class="field">
+  <label>Email</label>
+  <input id="email" type="email" placeholder="you@example.com">
+ </div>
+ <div class="field">
+  <label>Password</label>
+  <input id="password" type="password" placeholder="Password yako" minlength="8">
+ </div>
+
+ <button class="primary full" id="authButton" onclick="submitAuth()">Tengeneza akaunti</button>
+ <p class="switch" id="switchText">Una akaunti tayari?
+  <a onclick="toggleAuth()">Ingia hapa</a>
+ </p>
+</section>
+
+<section id="app">
+ <div class="layout">
+  <nav>
+   <button class="active" onclick="showPage('home',this)">⌂ &nbsp; Nyumbani</button>
+   <button onclick="showPage('shorts',this)">▶ &nbsp; Shorts</button>
+   <button onclick="showPage('profile',this)">◉ &nbsp; Profile</button>
+   <button onclick="showPage('chats',this)">▤ &nbsp; Chats</button>
+   <button onclick="showPage('groups',this)">◎ &nbsp; Groups</button>
+   <button onclick="showPage('status',this)">◌ &nbsp; Status</button>
+   <button onclick="showPage('settings',this)">⚙ &nbsp; Settings</button>
+  </nav>
+
+  <div class="content">
+   <div id="appNotice" class="notice"></div>
+
+   <section id="homePage">
+    <div class="section-title">Karibu AYOFY 👋</div>
+    <p class="muted">Jukwaa lako la kuwasiliana, kushiriki na kugundua vitu vipya.</p>
+    <div class="card">
+     <h3>AYOFY Shorts</h3>
+     <p class="muted">Tazama video fupi kutoka kwa watumiaji wa AYOFY.</p>
+     <button class="primary" style="margin-top:14px" onclick="showPage('shorts')">Fungua Shorts</button>
+    </div>
+    <div class="card">
+     <h3>Jumuiya ya AYOFY</h3>
+     <p class="muted">Huduma nyingine zinaendelea kuunganishwa.</p>
+    </div>
+   </section>
+
+   <section id="shortsPage" style="display:none">
+    <div class="section-title">AYOFY Shorts</div>
+    <p class="muted">Shiriki video fupi na jamii ya AYOFY.</p>
+    <div class="card">
+     <label>Chagua video yako</label>
+     <input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
+     <div class="field">
+      <label>Maelezo ya video</label>
+      <input id="videoCaption" maxlength="300" placeholder="Andika maelezo ya video...">
+     </div>
+     <button class="primary" id="uploadBtn" onclick="uploadShort()">Pakia video</button>
+     <p class="muted" style="margin-top:10px">Video zitahifadhiwa kwenye AYOFY Storage.</p>
+    </div>
+    <div id="videoFeed" class="video-grid"></div>
+   </section>
+
+   <section id="profilePage" style="display:none">
+    <div class="section-title">Profile yangu</div>
+    <div class="card">
+     <div class="profile-avatar" id="avatarLetter">A</div>
+     <h3 id="profileName" style="margin-top:12px">Mtumiaji</h3>
+     <p class="muted" id="profileEmail"></p>
+     <p class="muted" id="profileUsername"></p>
+    </div>
+   </section>
+
+   <section id="chatsPage" style="display:none">
+    <div class="section-title">Chats</div>
+    <p class="muted">Mfumo wa ujumbe wa moja kwa moja unaandaliwa.</p>
+   </section>
+
+   <section id="groupsPage" style="display:none">
+    <div class="section-title">Groups</div>
+    <p class="muted">Vikundi vya AYOFY vitaunganishwa katika hatua inayofuata.</p>
+   </section>
+
+   <section id="statusPage" style="display:none">
+    <div class="section-title">Status</div>
+    <p class="muted">Status za picha na video zinaandaliwa.</p>
+   </section>
+
+   <section id="settingsPage" style="display:none">
+    <div class="section-title">Settings</div>
+    <p class="muted">Mipangilio ya akaunti yako.</p>
+    <button class="secondary" style="margin-top:15px" onclick="logout()">Toka kwenye akaunti</button>
+   </section>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer>AYOFY © 2026 — Connect. Share. Discover.</footer>
+
+<script>
+// WEKA PROJECT URL NA PUBLISHABLE KEY YAKO HAPA
+const SUPABASE_URL = "https://zxgmkgmbutnkjtzbgdne.supabase.co";
+const SUPABASE_KEY = "WEKA_PUBLISHABLE_KEY_YAKO_HAPA";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let isLogin = false;
+let currentUser = null;
+
+function notice(id,message,error=false){
+ const el=document.getElementById(id);
+ el.textContent=message;
+ el.className=error?"notice danger":"notice";
+ el.style.display="block";
+}
+
+function toggleAuth(){
+ isLogin=!isLogin;
+ document.getElementById("authTitle").textContent=isLogin?"Karibu tena!":"Karibu AYOFY";
+ document.getElementById("authSubtitle").textContent=isLogin?"Ingia kwenye akaunti yako.":"Jiunge na jamii ya AYOFY.";
+ document.getElementById("registerFields").style.display=isLogin?"none":"block";
+ document.getElementById("authButton").textContent=isLogin?"Ingia":"Tengeneza akaunti";
+ document.getElementById("switchText").innerHTML=isLogin?
+ 'Huna akaunti? <a onclick="toggleAuth()">Jisajili hapa</a>':
+ 'Una akaunti tayari? <a onclick="toggleAuth()">Ingia hapa</a>';
+ document.getElementById("authNotice").style.display="none";
+}
+
+async function submitAuth(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const username=document.getElementById("username").value.trim().replace(/^@/,"").toLowerCase();
+ const btn=document.getElementById("authButton");
+
+ if(!email||!password){notice("authNotice","Jaza email na password.",true);return}
+ if(password.length<8){notice("authNotice","Password iwe na angalau herufi 8.",true);return}
+ if(!isLogin&&!/^[a-z0-9_]{3,24}$/.test(username)){
+  notice("authNotice","Username iwe herufi ndogo, namba au underscore; herufi 3 hadi 24.",true);return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="Subiri...";
+
+ try{
+  if(isLogin){
+   const {data,error}=await db.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   await enterApp(data.user);
+  }else{
+   const {data,error}=await db.auth.signUp({
+    email,password,
+    options:{data:{username,display_name:username}}
+   });
+   if(error)throw error;
+
+   if(data.session){
+    await enterApp(data.user);
+   }else{
+    notice("authNotice","Usajili umefanyika! Angalia email yako uthibitishe akaunti, kisha ingia.");
+   }
+  }
+ }catch(e){
+  notice("authNotice",e.message,true);
+ }finally{
+  btn.disabled=false;
+  btn.textContent=isLogin?"Ingia":"Tengeneza akaunti";
+ }
+}
+
+async function enterApp(user){
+ currentUser=user;
+ const username=user.user_metadata?.username || user.email.split("@")[0];
+
+ const {error}=await db.from("profiles").upsert({
+  id:user.id,
+  username:username,
+  display_name:user.user_metadata?.display_name || username
+ },{onConflict:"id"});
+
+ if(error)console.warn("Profile:",error.message);
+
+ document.getElementById("authSection").style.display="none";
+ document.getElementById("app").style.display="block";
+ document.getElementById("logoutBtn").style.display="block";
+ document.getElementById("headerUser").textContent="@"+username;
+ document.getElementById("profileName").textContent=username;
+ document.getElementById("profileEmail").textContent=user.email;
+ document.getElementById("profileUsername").textContent="@"+username;
+ document.getElementById("avatarLetter").textContent=username[0].toUpperCase();
+
+ showPage("home");
+ loadShorts();
+}
+
+function showPage(page,button){
+ document.querySelectorAll("#app .content section").forEach(s=>s.style.display="none");
+ const target=document.getElementById(page+"Page");
+ if(target)target.style.display="block";
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+}
+
+async function uploadShort(){
+ const file=document.getElementById("videoFile").files[0];
+ const caption=document.getElementById("videoCaption").value.trim();
+ const btn=document.getElementById("uploadBtn");
+
+ if(!currentUser){notice("appNotice","Ingia kwanza.",true);return}
+ if(!file){notice("appNotice","Chagua video kwanza.",true);return}
+ if(!file.type.startsWith("video/")){notice("appNotice","Chagua faili la video.",true);return}
+ if(file.size>50*1024*1024){notice("appNotice","Video hii imezidi 50MB. Chagua video ndogo.",true);return}
+
+ btn.disabled=true;
+ btn.textContent="Inapakia...";
+
+ try{
+  const ext=(file.name.split(".").pop()||"mp4").toLowerCase();
+  const path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;
+
+  const {error:uploadError}=await db.storage.from("shorts").upload(path,file,{
+   contentType:file.type,
+   upsert:false
+  });
+  if(uploadError)throw uploadError;
+
+  const {data:urlData}=db.storage.from("shorts").getPublicUrl(path);
+
+  const {error:insertError}=await db.from("shorts").insert({
+   user_id:currentUser.id,
+   video_url:urlData.publicUrl,
+   caption:caption
+  });
+  if(insertError)throw insertError;
+
+  notice("appNotice","Video yako imepakiwa kikamilifu!");
+  document.getElementById("videoFile").value="";
+  document.getElementById("videoCaption").value="";
+  loadShorts();
+ }catch(e){
+  notice("appNotice","Upload haikufanikiwa: "+e.message,true);
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Pakia video";
+ }
+}
+
+async function loadShorts(){
+ const feed=document.getElementById("videoFeed");
+ feed.innerHTML='<p class="muted">Inatafuta video...</p>';
+
+ const {data,error}=await db.from("shorts")
+  .select("id,user_id,video_url,caption,created_at")
+  .order("created_at",{ascending:false})
+  .limit(30);
+
+ if(error){
+  feed.innerHTML='<p class="muted">Imeshindikana kupakia video: '+error.message+'</p>';
+  return;
+ }
+ if(!data.length){
+  feed.innerHTML='<div class="empty">Bado hakuna Shorts. Kuwa wa kwanza kupakia video!</div>';
+  return;
+ }
+
+ feed.innerHTML="";
+ data.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="video-card";
+  const video=document.createElement("video");
+  video.src=item.video_url;
+  video.controls=true;
+  video.playsInline=true;
+  video.preload="metadata";
+  const caption=document.createElement("p");
+  caption.textContent=item.caption||"AYOFY Short";
+  const owner=document.createElement("p");
+  owner.textContent="Mtumiaji: "+item.user_id.slice(0,8);
+  card.append(video,caption,owner);
+  feed.appendChild(card);
+ });
+}
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ document.getElementById("app").style.display="none";
+ document.getElementById("authSection").style.display="block";
+ document.getElementById("logoutBtn").style.display="none";
+}
+
+async function start(){
+ const {data}=await db.auth.getSession();
+ if(data.session)await enterApp(data.session.user);
+}
+start();
+</script>
+</body>
+</html>
