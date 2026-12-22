@@ -4,149 +4,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AYOFY | Connect. Share. Discover.</title>
+<title>AYOFY — Connect Everything</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#07110c;--panel:#101b14;--panel2:#17251c;
- --green:#20d878;--text:#f3f8f4;--muted:#91a397;
- --border:#25372b;--bubble:#075e43;
+--bg:#080d0c;--panel:#101817;--panel2:#17211e;
+--green:#20d69a;--green2:#0ca879;--text:#f1f7f4;
+--muted:#82918a;--border:#24312c;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
+.app{display:grid;grid-template-columns:76px 350px 1fr;height:100dvh;overflow:hidden}
+.rail{background:#0c1311;border-right:1px solid var(--border);display:flex;align-items:center;flex-direction:column;padding:20px 10px;gap:15px}
+.logo{width:46px;height:46px;border-radius:15px;background:var(--green);color:#06251b;display:grid;place-items:center;font-size:23px;font-weight:900;margin-bottom:25px}
+.nav{border:0;background:transparent;color:var(--muted);width:48px;height:48px;border-radius:15px;font-size:21px}
+.nav.active,.nav:hover{background:#18382c;color:var(--green)}
+.rail-bottom{margin-top:auto}
+.sidebar{background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;min-width:0}
+.side-head{padding:24px 20px 15px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px}
+.brand span{color:var(--green)}
+.icon-btn{background:var(--panel2);color:var(--text);border:1px solid var(--border);width:38px;height:38px;border-radius:12px}
+.search{padding:0 17px 15px}
+.search input{width:100%;background:var(--panel2);border:1px solid var(--border);padding:13px 15px;border-radius:12px;color:white;outline:none}
+.tabs{display:flex;padding:0 17px 12px;gap:7px}
+.tab{flex:1;background:transparent;border:1px solid var(--border);color:var(--muted);padding:9px 4px;border-radius:10px;font-size:12px}
+.tab.active{background:#153b2d;color:var(--green);border-color:#245d46}
+.list{overflow:auto;flex:1}
+.person{display:flex;align-items:center;gap:12px;padding:13px 17px;border-bottom:1px solid #1d2924;cursor:pointer}
+.person:hover,.person.selected{background:#192923}
+.avatar{width:48px;height:48px;flex-shrink:0;border-radius:50%;background:linear-gradient(140deg,#20d69a,#14614a);display:grid;place-items:center;color:#06251b;font-weight:800;font-size:17px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.person-info{min-width:0;flex:1}
+.person-name{font-weight:600;font-size:14px}
+.person-last{color:var(--muted);font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.person-time{font-size:10px;color:var(--green)}
+.main{display:flex;flex-direction:column;min-width:0;background:#0b1210}
+.main-head{height:75px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:13px}
+.main-title{font-weight:700;font-size:16px}
+.main-sub{font-size:11px;color:var(--green);margin-top:5px}
+.main-actions{margin-left:auto;display:flex;gap:8px}
+.content{flex:1;overflow:auto;padding:25px}
+.welcome{height:100%;display:grid;place-content:center;text-align:center;color:var(--muted)}
+.welcome-mark{font-size:65px;color:var(--green);margin-bottom:15px}
+.welcome h2{color:white}
+.messages{display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:min(75%,520px);padding:12px 15px;border-radius:15px;background:#192521;align-self:flex-start;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.bubble.mine{background:#075e46;align-self:flex-end}
+.bubble small{display:block;text-align:right;color:#b2d4c6;font-size:10px;margin-top:5px}
+.composer{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center}
+.composer input{flex:1;min-width:0;background:#17221e;border:1px solid var(--border);border-radius:25px;padding:14px 17px;color:white;outline:none}
+.send{background:var(--green);border:0;color:#05251a;font-weight:800;padding:13px 19px;border-radius:25px}
+.attach{background:transparent;color:var(--muted);border:0;font-size:22px}
+.section-title{font-size:24px;font-weight:800;margin:0 0 8px}
+.section-desc{color:var(--muted);font-size:13px;margin-bottom:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:20px}
+.card-icon{font-size:28px;margin-bottom:13px}
+.card h3{font-size:15px;margin:0 0 7px}
+.card p{font-size:12px;color:var(--muted);line-height:1.6}
+.primary{border:0;background:var(--green);color:#05251a;padding:12px 17px;border-radius:11px;font-weight:700}
+.secondary{border:1px solid var(--border);background:var(--panel2);color:white;padding:11px 15px;border-radius:11px}
+.field{width:100%;padding:13px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;color:white;margin:8px 0 14px}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:5}
+.modal-box{background:var(--panel);border:1px solid var(--border);padding:25px;border-radius:18px;width:min(420px,100%)}
+.modal-box h2{margin-top:0}
+.status-row{display:flex;gap:14px;overflow:auto;margin:20px 0}
+.story{min-width:76px;text-align:center;font-size:11px;color:var(--muted)}
+.story .avatar{margin:0 auto 8px;border:2px solid var(--green)}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:13px}
+.video-card{background:var(--panel);border-radius:15px;overflow:hidden;border:1px solid var(--border)}
+.video-card video{width:100%;aspect-ratio:9/14;object-fit:cover;background:#000}
+.video-card p{padding:10px;font-size:12px}
+.auth{position:fixed;inset:0;background:#080d0c;display:grid;place-items:center;padding:20px;z-index:10}
+.auth-box{width:min(410px,100%);background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:30px}
+.auth-box .brand{font-size:31px;margin-bottom:10px}
+.auth-box p{color:var(--muted);font-size:13px;line-height:1.6}
+.auth-box input{width:100%;padding:14px;margin:8px 0;background:var(--panel2);border:1px solid var(--border);border-radius:11px;color:white}
+.auth-box button{width:100%;padding:14px;margin-top:12px}
 .hidden{display:none!important}
-#auth{min-height:100vh;display:grid;place-items:center;padding:20px}
-.authbox{width:100%;max-width:390px;background:var(--panel);padding:28px;border:1px solid var(--border);border-radius:22px}
-.logo{font-size:35px;font-weight:800;letter-spacing:-2px}
-.logo span{color:var(--green)}
-.field{width:100%;padding:13px;margin:7px 0;background:#09140d;border:1px solid var(--border);border-radius:11px;color:white;outline:none}
-.field:focus{border-color:var(--green)}
-.primary{background:var(--green);color:#052012;border:0;border-radius:11px;padding:13px 17px;font-weight:800}
-.full{width:100%;margin-top:10px}
-.notice{padding:11px;background:#183322;color:#b7f4cc;border-radius:10px;font-size:12px;margin:10px 0;overflow-wrap:anywhere}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-#app{height:100dvh;display:flex;flex-direction:column}
-.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#0d1811;border-bottom:1px solid var(--border)}
-.topright{display:flex;align-items:center;gap:12px}
-.user-tag{font-size:12px;color:var(--green);background:#183322;padding:8px 12px;border-radius:30px}
-.logout{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 12px;border-radius:10px}
-.workspace{display:grid;grid-template-columns:72px 340px 1fr;flex:1;min-height:0}
-.rail{background:#0b150e;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:15px 7px;gap:9px}
-.navbtn{width:49px;height:47px;border:0;border-radius:13px;background:transparent;color:var(--muted);font-size:20px}
-.navbtn.active,.navbtn:hover{background:#193b27;color:var(--green)}
-.panel{background:var(--panel);border-right:1px solid var(--border);min-height:0;display:flex;flex-direction:column}
-.panelhead{padding:18px;display:flex;justify-content:space-between;align-items:center}
-.panelhead h2{margin:0;font-size:21px}
-.iconbtn{background:#1a2a20;border:1px solid var(--border);color:var(--green);width:38px;height:38px;border-radius:11px;font-size:19px}
-.search{margin:0 13px 12px;width:calc(100% - 26px);background:#09140d;color:white;border:1px solid var(--border);padding:12px;border-radius:11px;outline:none}
-.list{overflow-y:auto;flex:1}
-.person{padding:13px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #1b2b20;cursor:pointer}
-.person:hover,.person.selected{background:#1a3021}
-.avatar{width:45px;height:45px;flex-shrink:0;border-radius:50%;background:#205c3a;color:#b4ffce;display:grid;place-items:center;font-weight:800}
-.personinfo{min-width:0;flex:1}
-.personinfo strong{font-size:13px}
-.personinfo p{font-size:11px;color:var(--muted);margin:5px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chatarea{background:#09130d;display:flex;flex-direction:column;min-width:0;min-height:0}
-.welcome{flex:1;display:grid;place-items:center;text-align:center;padding:25px}
-.welcomeicon{font-size:60px;color:var(--green)}
-.chatheader{padding:12px 17px;background:#111e15;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
-.chatheader .avatar{width:42px;height:42px}
-.chatheader strong{font-size:14px}
-.chatheader p{font-size:11px;color:var(--muted);margin:4px 0}
-.messages{flex:1;min-height:0;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background-image:radial-gradient(#1b3021 .7px,transparent .7px);background-size:22px 22px}
-.msg{max-width:75%;padding:10px 12px;background:#18271e;border:1px solid #293c2e;border-radius:13px;align-self:flex-start;overflow-wrap:anywhere}
-.msg.mine{align-self:flex-end;background:#075e43;border-color:#167b56}
-.msg p{font-size:13px;white-space:pre-wrap;line-height:1.5;margin:0 0 5px}
-.msg time{font-size:9px;display:block;text-align:right;color:#c3d9ca}
-.msg img,.msg video{max-width:100%;max-height:300px;border-radius:9px;display:block;margin:5px 0;background:#000}
-.composer{display:flex;align-items:flex-end;gap:8px;padding:11px;background:#111e15;border-top:1px solid var(--border)}
-.composer textarea{flex:1;min-height:43px;max-height:110px;resize:none;background:#09140d;color:white;border:1px solid var(--border);border-radius:12px;padding:12px;outline:none}
-.attach,.send{height:43px;width:44px;border-radius:12px;border:0;font-size:20px}
-.attach{background:#203428;color:var(--green)}
-.send{background:var(--green);color:#062112}
-.page{display:none;flex:1;min-height:0;overflow:auto;padding:22px}
-.page.active{display:block}
-.page h2{margin:0 0 8px}
-.card{background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:16px;margin:12px 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
-.shortgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
-.shortcard{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden}
-.shortcard video{width:100%;height:330px;object-fit:cover;background:#000}
-.shortcard p{padding:0 11px;font-size:12px;color:var(--muted)}
-.mobiletabs{display:none}
-footer{text-align:center;padding:8px;font-size:10px;color:#52665a}
-@media(max-width:850px){.workspace{grid-template-columns:58px 275px 1fr}.navbtn{width:43px}}
-@media(max-width:650px){
- .topbar{height:56px;padding:0 12px}
- .workspace{display:block;position:relative;overflow:hidden}
- .rail{display:none}
- .panel{position:absolute;inset:0;border:0}
- .chatarea{position:absolute;inset:0;display:none}
- .workspace.chatopen .panel{display:none}
- .workspace.chatopen .chatarea{display:flex}
- .mobiletabs{height:59px;background:#0d1911;border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center}
- .mobiletabs button{border:0;background:none;color:var(--muted);font-size:10px;display:grid;justify-items:center;gap:3px}
- .mobiletabs button span{font-size:19px}
- .mobiletabs button.active{color:var(--green)}
- .msg{max-width:88%}
- .page{padding:16px}
+.mobile-head{display:none}
+@media(max-width:850px){
+.app{grid-template-columns:58px 1fr}
+.rail{grid-column:1;grid-row:1}
+.sidebar{grid-column:2;grid-row:1}
+.main{position:fixed;inset:0;z-index:3;display:none}
+.main.mobile-open{display:flex}
+.mobile-head{display:block}
+}
+@media(max-width:480px){
+.side-head{padding:17px 13px}
+.search{padding:0 12px 12px}
+.tabs{padding:0 10px 10px}
+.person{padding:12px}
+.content{padding:17px}
+.composer{padding:10px}
 }
 </style>
 </head>
 <body>
 
-<section id="auth">
- <div class="authbox">
-  <div class="logo">AYO<span>FY</span></div>
-  <p class="muted">Connect. Share. Discover.</p>
-  <div id="authNotice" class="notice hidden"></div>
-  <input id="username" class="field hidden" placeholder="Username mfano barakaayo">
-  <input id="email" class="field" type="email" placeholder="Email">
-  <input id="password" class="field" type="password" placeholder="Password">
-  <button class="primary full" id="authButton" onclick="authenticate()">Ingia</button>
-  <button onclick="toggleAuth()" id="switchAuth" style="background:none;border:0;color:var(--green);padding:14px">Huna akaunti? Jisajili</button>
+<div class="auth" id="auth">
+ <div class="auth-box">
+  <div class="brand">AYO<span>FY</span></div>
+  <p>Ungana na marafiki, shiriki mawazo na video zako.</p>
+  <div id="signupFields">
+   <input id="username" placeholder="Username mfano barakaayo">
+  </div>
+  <input id="email" type="email" placeholder="Barua pepe">
+  <input id="password" type="password" placeholder="Password">
+  <button class="primary" id="authButton" onclick="authenticate()">Fungua akaunti</button>
+  <p id="authMessage"></p>
+  <button class="secondary" onclick="toggleAuth()">Tayari nina akaunti? Ingia</button>
  </div>
-</section>
+</div>
 
-<div id="app" class="hidden">
- <header class="topbar">
-  <div class="logo" style="font-size:25px">AYO<span>FY</span></div>
-  <div class="topright"><span id="userTag" class="user-tag"></span><button class="logout" onclick="logout()">Toka</button></div>
- </header>
+<div class="app hidden" id="app">
+ <aside class="rail">
+  <div class="logo">A</div>
+  <button class="nav active" title="Chats" onclick="showSection('chats',this)">▤</button>
+  <button class="nav" title="Status" onclick="showSection('status',this)">◉</button>
+  <button class="nav" title="Shorts" onclick="showSection('shorts',this)">▷</button>
+  <button class="nav" title="Groups" onclick="showSection('groups',this)">♧</button>
+  <button class="nav" title="Profile" onclick="showSection('profile',this)">♙</button>
+  <button class="nav rail-bottom" title="Settings" onclick="showSection('settings',this)">⚙</button>
+ </aside>
 
- <div class="workspace" id="workspace">
-  <nav class="rail" id="rail"></nav>
-  <aside class="panel">
-   <div id="chatListView">
-    <div class="panelhead"><h2 id="panelTitle">Chats</h2><button class="iconbtn" onclick="newChat()">＋</button></div>
-    <input class="search" id="search" placeholder="Tafuta mazungumzo..." oninput="filterChats()">
-    <div class="list" id="conversationList"></div>
+ <aside class="sidebar">
+  <div class="side-head">
+   <div class="brand">AYO<span>FY</span></div>
+   <button class="icon-btn" onclick="newChat()">＋</button>
+  </div>
+  <div class="search"><input id="search" placeholder="Tafuta mazungumzo..." oninput="filterChats()"></div>
+  <div class="tabs">
+   <button class="tab active" onclick="showSection('chats',null)">Chats</button>
+   <button class="tab" onclick="showSection('groups',null)">Groups</button>
+   <button class="tab" onclick="showSection('status',null)">Status</button>
+  </div>
+  <div class="list" id="chatList">
+   <div class="welcome"><p>Ingia ili kuona mazungumzo</p></div>
+  </div>
+ </aside>
+
+ <main class="main" id="main">
+  <div class="main-head">
+   <button class="icon-btn mobile-head" onclick="closeMobile()">‹</button>
+   <div class="avatar" id="activeAvatar">A</div>
+   <div><div class="main-title" id="mainTitle">Karibu AYOFY</div><div class="main-sub" id="mainSub">Connect everything</div></div>
+   <div class="main-actions">
+    <button class="icon-btn" onclick="alert('Voice calls zinahitaji WebRTC na signaling server.')">☎</button>
+    <button class="icon-btn" onclick="alert('Video calls zinahitaji WebRTC na signaling server.')">▣</button>
    </div>
-   <section id="page" class="page"><h2 id="pageTitle"></h2><div id="pageContent"></div></section>
-  </aside>
-  <main class="chatarea" id="chatArea">
-   <div id="welcome" class="welcome"><div><div class="welcomeicon">◉</div><h2>AYOFY Messages</h2><p class="muted">Chagua mazungumzo au bonyeza + kuanza Chat.</p></div></div>
-   <div id="activeChat" class="hidden" style="flex:1;min-height:0;flex-direction:column">
-    <header class="chatheader">
-     <button class="iconbtn" onclick="backChats()">‹</button>
-     <div class="avatar" id="chatAvatar">A</div>
-     <div><strong id="chatName">Chat</strong><p>AYOFY messages</p></div>
-    </header>
-    <div class="messages" id="messages"></div>
-    <div class="composer">
-     <input id="media" type="file" accept="image/*,video/*" hidden onchange="sendMedia()">
-     <button class="attach" onclick="document.getElementById('media').click()">＋</button>
-     <textarea id="messageInput" placeholder="Andika ujumbe..." rows="1"></textarea>
-     <button class="send" onclick="sendText()">➤</button>
-    </div>
+  </div>
+  <div class="content" id="content">
+   <div class="welcome">
+    <div class="welcome-mark">✳</div>
+    <h2>Karibu AYOFY</h2>
+    <p>Chagua mazungumzo au huduma upande wa kushoto.</p>
    </div>
-  </main>
- </div>
- <nav class="mobiletabs" id="mobileTabs"></nav>
- <footer>AYOFY © 2026 — Connect. Share. Discover.</footer>
+  </div>
+  <div class="composer hidden" id="composer">
+   <button class="attach" onclick="document.getElementById('chatFile').click()">＋</button>
+   <input type="file" id="chatFile" hidden accept="image/*,video/*" onchange="uploadChatMedia(this)">
+   <input id="messageInput" placeholder="Andika ujumbe..." onkeydown="if(event.key==='Enter')sendMessage()">
+   <button class="send" onclick="sendMessage()">➤</button>
+  </div>
+ </main>
+</div>
+
+<div class="modal" id="modal">
+ <div class="modal-box" id="modalBox"></div>
 </div>
 
 <script>
@@ -154,265 +185,298 @@ const SUPABASE_URL="https://zxgmkgmbutnkjtzbgdne.supabase.co";
 const SUPABASE_KEY="sb_publishable_r_4SKNBbaA9eYx1zS7qGmg_QgrhJ_zd";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let user=null,signup=false,conversation=null,conversations=[],channel=null;
-const nav=[
- ["chats","▣","Chats"],["shorts","▶","Shorts"],
- ["groups","◎","Groups"],["status","◉","Status"],
- ["profile","◌","Profile"],["settings","⚙","Settings"]
-];
-const $=id=>document.getElementById(id);
-const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function notice(id,s){$(id).textContent=s;$(id).classList.remove("hidden")}
+let user=null, currentChat=null, chats=[], authMode="signup", realtime=null;
 
 function toggleAuth(){
- signup=!signup;
- $("username").classList.toggle("hidden",!signup);
- $("authButton").textContent=signup?"Jisajili":"Ingia";
- $("switchAuth").textContent=signup?"Tayari una akaunti? Ingia":"Huna akaunti? Jisajili";
+ authMode=authMode==="signup"?"login":"signup";
+ document.getElementById("signupFields").classList.toggle("hidden",authMode==="login");
+ document.getElementById("authButton").textContent=authMode==="signup"?"Fungua akaunti":"Ingia";
 }
 async function authenticate(){
- const email=$("email").value.trim(),password=$("password").value;
- const username=$("username").value.trim().toLowerCase();
- if(!email||!password)return notice("authNotice","Jaza email na password.");
- if(signup&&!/^[a-z0-9_]{3,24}$/.test(username))return notice("authNotice","Username iwe herufi 3 hadi 24.");
- $("authButton").disabled=true;
- try{
-  const result=signup
-   ?await db.auth.signUp({email,password,options:{data:{username,display_name:username},emailRedirectTo:location.origin}})
-   :await db.auth.signInWithPassword({email,password});
-  if(result.error)throw result.error;
-  if(signup&&!result.data.session){notice("authNotice","Thibitisha email yako, kisha ingia.");return}
-  if(result.data.session)await enter(result.data.session.user);
- }catch(e){notice("authNotice",e.message)}
- finally{$("authButton").disabled=false}
-}
-async function enter(u){
- user=u;
- const name=u.user_metadata?.username||u.email.split("@")[0];
- const {error}=await db.from("profiles").upsert({id:u.id,username:name,display_name:name},{onConflict:"id"});
- if(error)console.warn(error.message);
- $("auth").classList.add("hidden");$("app").classList.remove("hidden");
- $("userTag").textContent="@"+name;
- buildNav();await loadChats();showPage("chats");
-}
-async function logout(){await db.auth.signOut();location.reload()}
-function buildNav(){
- nav.forEach(([id,icon,label])=>{
-  const b=document.createElement("button");b.className="navbtn";b.textContent=icon;b.title=label;b.onclick=()=>showPage(id);b.dataset.page=id;$("rail").append(b);
-  const m=document.createElement("button");m.innerHTML=`<span>${icon}</span>${label}`;m.onclick=()=>showPage(id);m.dataset.page=id;$("mobileTabs").append(m);
- });
-}
-function showPage(name){
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
- $("workspace").classList.remove("chatopen");
- $("chatArea").style.display="";
- $("page").classList.toggle("active",name!=="chats");
- $("chatListView").classList.toggle("hidden",name!=="chats");
- $("panelTitle").textContent=nav.find(n=>n[0]===name)?.[2]||"Chats";
- if(name==="chats")return;
- $("chatArea").style.display="none";
- renderPage(name);
-}
-function renderPage(name){
- const titles={shorts:"AYOFY Shorts",groups:"Groups",status:"Status",profile:"Profile",settings:"Settings"};
- $("pageTitle").textContent=titles[name]||name;
- const c=$("pageContent");
- if(name==="shorts"){
-  c.innerHTML=`<p class="muted">Video fupi kutoka kwa jamii ya AYOFY.</p>
-  <div class="card"><input id="shortFile" class="field" type="file" accept="video/*">
-  <input id="shortCaption" class="field" placeholder="Maelezo ya video">
-  <button class="primary" onclick="uploadShort()">Pakia Shorts</button><div id="shortNotice" class="notice hidden"></div></div>
-  <div id="shortFeed" class="shortgrid"></div>`;
-  loadShorts();
- }else if(name==="groups"){
-  c.innerHTML=`<div class="card"><h3>Tengeneza kundi</h3>
-  <input id="groupName" class="field" placeholder="Jina la kundi">
-  <input id="groupUsers" class="field" placeholder="Usernames, tenga kwa koma">
-  <button class="primary" onclick="createGroup()">Tengeneza Group</button>
-  <div id="groupNotice" class="notice hidden"></div></div><div id="groupList" class="cards"></div>`;
-  loadGroups();
- }else if(name==="status"){
-  c.innerHTML=`<div class="card"><h3>Status</h3><p class="muted">Sehemu ya Status itahitaji huduma ya kuhifadhi na kuonyesha status pamoja na mipangilio ya wanaoweza kuziona.</p></div>`;
- }else if(name==="profile"){
-  c.innerHTML=`<div class="card"><div class="avatar">${safe((user.user_metadata?.username||"A")[0].toUpperCase())}</div><h3>@${safe(user.user_metadata?.username||user.email.split("@")[0])}</h3><p class="muted">${safe(user.email)}</p></div>`;
- }else{
-  c.innerHTML=`<div class="card"><h3>Mipangilio</h3><p class="muted">Mipangilio ya akaunti ya AYOFY.</p><button class="primary" onclick="logout()">Toka</button></div>`;
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const username=document.getElementById("username").value.trim().toLowerCase();
+ const msg=document.getElementById("authMessage");
+ if(!email||!password){msg.textContent="Jaza email na password.";return}
+ if(authMode==="signup"&&!/^[a-z0-9_]{3,20}$/.test(username)){
+  msg.textContent="Username iwe herufi/namba 3 hadi 20.";return;
  }
+ msg.textContent="Tafadhali subiri...";
+ let result;
+ if(authMode==="signup"){
+  result=await db.auth.signUp({
+   email,password,
+   options:{data:{username},emailRedirectTo:location.origin}
+  });
+ }else{
+  result=await db.auth.signInWithPassword({email,password});
+ }
+ if(result.error){msg.textContent=result.error.message;return}
+ if(!result.data.session){
+  msg.textContent="Angalia email yako kuthibitisha akaunti, kisha ingia.";
+  return;
+ }
+ user=result.data.user;
+ await setupProfile(username);
+ enterApp();
+}
+async function setupProfile(username){
+ const name=username||user.user_metadata?.username||user.email.split("@")[0];
+ const {error}=await db.from("profiles").upsert({
+  id:user.id,username:name,display_name:name
+ });
+ if(error)console.error(error);
+}
+function enterApp(){
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ loadChats();
+}
+async function boot(){
+ const {data}=await db.auth.getSession();
+ if(data.session){
+  user=data.session.user;
+  enterApp();
+ }
+ db.auth.onAuthStateChange((_event,session)=>{
+  if(session&&!user){user=session.user;enterApp()}
+  if(!session&&user){user=null;location.reload()}
+ });
 }
 async function loadChats(){
- const box=$("conversationList");box.innerHTML='<p class="muted" style="padding:20px">Inapakia...</p>';
- const {data:members,error}=await db.from("conversation_members").select("conversation_id").eq("user_id",user.id);
- if(error){box.textContent=error.message;return}
- const ids=[...new Set((members||[]).map(x=>x.conversation_id))];
- if(!ids.length){conversations=[];drawChats();return}
- const {data:rows,error:e}=await db.from("conversations").select("*").in("id",ids).order("created_at",{ascending:false});
- if(e){box.textContent=e.message;return}
- conversations=[];
- for(const row of rows||[]){
-  const {data:ms}=await db.from("conversation_members").select("user_id").eq("conversation_id",row.id);
-  const other=(ms||[]).find(x=>x.user_id!==user.id);
-  let title=row.title||"Group";
-  if(row.type==="direct"&&other){
-   const {data:p}=await db.from("profiles").select("username,display_name").eq("id",other.user_id).maybeSingle();
-   title=p?.display_name||p?.username||"AYOFY user";
-  }
-  const {data:last}=await db.from("messages").select("body,media_url").eq("conversation_id",row.id).order("created_at",{ascending:false}).limit(1);
-  conversations.push({...row,title,last:last?.[0],otherUserId:other?.user_id});
- }
- drawChats();
+ const {data,error}=await db.from("conversation_members")
+ .select("conversation_id,conversations(id,name,type,created_at)")
+ .eq("user_id",user.id);
+ if(error){console.error(error);return}
+ chats=(data||[]).map(x=>x.conversations).filter(Boolean);
+ renderChats();
 }
-function drawChats(){
- const box=$("conversationList");box.innerHTML="";
- if(!conversations.length){box.innerHTML='<div class="muted" style="padding:25px">Bado huna mazungumzo.<br>Bonyeza + kuanza Chat mpya.</div>';return}
- conversations.forEach(c=>{
-  const d=document.createElement("div");d.className="person";
-  d.innerHTML=`<div class="avatar">${safe(c.title[0]?.toUpperCase()||"A")}</div><div class="personinfo"><strong>${safe(c.title)}</strong><p>${safe(c.last?.media_url?"📎 Media":c.last?.body||"Anza mazungumzo")}</p></div>`;
-  d.onclick=()=>openChat(c.id,c.title);box.append(d);
+function renderChats(){
+ const list=document.getElementById("chatList");
+ list.innerHTML="";
+ chats.forEach(c=>{
+  const el=document.createElement("div");
+  el.className="person"+(currentChat?.id===c.id?" selected":"");
+  el.innerHTML=`<div class="avatar">${c.type==="group"?"♧":"A"}</div>
+   <div class="person-info"><div class="person-name"></div>
+   <div class="person-last">${c.type==="group"?"Group conversation":"Fungua mazungumzo"}</div></div>`;
+  el.querySelector(".person-name").textContent=c.name||"AYOFY Chat";
+  el.onclick=()=>openChat(c);
+  list.appendChild(el);
  });
+ if(!chats.length)list.innerHTML='<div class="welcome"><p>Hakuna mazungumzo bado.<br>Tumia + kuanza.</p></div>';
 }
 function filterChats(){
- const q=$("search").value.toLowerCase();
- document.querySelectorAll("#conversationList .person").forEach((d,i)=>d.style.display=conversations[i]?.title.toLowerCase().includes(q)?"flex":"none");
-}
-async function newChat(){
- const name=prompt("Username ya mtu unayetaka kuzungumza naye:");
- if(!name)return;
- const {data:p,error}=await db.from("profiles").select("id,username,display_name").eq("username",name.replace("@","").trim().toLowerCase()).maybeSingle();
- if(error||!p)return alert("Mtumiaji hajapatikana.");
- if(p.id===user.id)return alert("Huwezi kuanza Chat na wewe mwenyewe.");
- const old=conversations.find(c=>c.type==="direct"&&c.otherUserId===p.id);
- if(old)return openChat(old.id,old.title);
- const {data:id,error:e}=await db.rpc("start_direct_chat",{target_user:p.id});
- if(e)return alert(e.message);
- await loadChats();openChat(id,p.display_name||p.username);
-}
-async function createGroup(){
- const title=$("groupName").value.trim();
- const names=$("groupUsers").value.split(",").map(x=>x.trim().replace("@","").toLowerCase()).filter(Boolean);
- if(!title)return notice("groupNotice","Weka jina la kundi.");
- const ids=[user.id];
- for(const n of names){
-  const {data:p}=await db.from("profiles").select("id").eq("username",n).maybeSingle();
-  if(!p)return notice("groupNotice","Username haijapatikana: "+n);
-  if(!ids.includes(p.id))ids.push(p.id);
- }
- if(ids.length<2)return notice("groupNotice","Ongeza mwanachama mmoja.");
- const {data:g,error}=await db.from("conversations").insert({type:"group",title,created_by:user.id}).select("id").single();
- if(error)return notice("groupNotice",error.message);
- const {error:e}=await db.from("conversation_members").insert(ids.map(id=>({conversation_id:g.id,user_id:id})));
- if(e)return notice("groupNotice",e.message);
- notice("groupNotice","Kundi limetengenezwa.");
- await loadChats();openChat(g.id,title);
-}
-async function loadGroups(){
- const {data:m}=await db.from("conversation_members").select("conversation_id").eq("user_id",user.id);
- const ids=(m||[]).map(x=>x.conversation_id);
- const box=$("groupList");
- if(!ids.length){box.textContent="Bado huna makundi.";return}
- const {data}=await db.from("conversations").select("*").in("id",ids).eq("type","group");
- box.innerHTML="";
- (data||[]).forEach(g=>{
-  const d=document.createElement("div");d.className="card";
-  d.innerHTML=`<h3>◎ ${safe(g.title)}</h3><button class="primary">Fungua kundi</button>`;
-  d.querySelector("button").onclick=()=>openChat(g.id,g.title);box.append(d);
+ const q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".person").forEach(p=>{
+  p.style.display=p.textContent.toLowerCase().includes(q)?"flex":"none";
  });
- if(!data?.length)box.textContent="Bado huna makundi.";
 }
-async function openChat(id,title){
- conversation=id;
- $("welcome").classList.add("hidden");
- $("activeChat").classList.remove("hidden");
- $("activeChat").style.display="flex";
- $("chatName").textContent=title;
- $("chatAvatar").textContent=title[0]?.toUpperCase()||"A";
- $("workspace").classList.add("chatopen");
+async function openChat(chat){
+ currentChat=chat;
+ document.getElementById("mainTitle").textContent=chat.name||"AYOFY Chat";
+ document.getElementById("mainSub").textContent=chat.type==="group"?"Group":"Mazungumzo";
+ document.getElementById("activeAvatar").textContent=chat.type==="group"?"♧":"A";
+ document.getElementById("composer").classList.remove("hidden");
+ document.getElementById("content").innerHTML='<div class="messages" id="messages"></div>';
+ document.getElementById("main").classList.add("mobile-open");
  await loadMessages();
- if(channel)db.removeChannel(channel);
- channel=db.channel("chat-"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+id},payload=>{
-  if(payload.new.sender_id!==user.id){drawMessage(payload.new);$("messages").scrollTop=$("messages").scrollHeight}
+ if(realtime)db.removeChannel(realtime);
+ realtime=db.channel("messages-"+chat.id)
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+chat.id},payload=>{
+  addMessage(payload.new);
  }).subscribe();
 }
-function backChats(){$("workspace").classList.remove("chatopen")}
 async function loadMessages(){
- const box=$("messages");box.innerHTML="";
- const {data,error}=await db.from("messages").select("*").eq("conversation_id",conversation).order("created_at",{ascending:true}).limit(150);
- if(error){box.textContent=error.message;return}
- (data||[]).forEach(drawMessage);box.scrollTop=box.scrollHeight;
+ const {data,error}=await db.from("messages").select("*")
+ .eq("conversation_id",currentChat.id).order("created_at",{ascending:true}).limit(100);
+ if(error){console.error(error);return}
+ const box=document.getElementById("messages");
+ box.innerHTML="";
+ (data||[]).forEach(addMessage);
 }
-function drawMessage(m){
- const d=document.createElement("div");d.className="msg"+(m.sender_id===user.id?" mine":"");
- if(m.body){const p=document.createElement("p");p.textContent=m.body;d.append(p)}
+function addMessage(m){
+ const box=document.getElementById("messages");
+ if(!box||document.querySelector('[data-mid="'+m.id+'"]'))return;
+ const el=document.createElement("div");
+ el.className="bubble"+(m.sender_id===user.id?" mine":"");
+ el.dataset.mid=m.id;
  if(m.media_url){
-  const isVideo=/\.(mp4|webm|mov|m4v)(\?|$)/i.test(m.media_url);
-  const media=document.createElement(isVideo?"video":"img");
-  media.src=m.media_url;
-  if(isVideo){media.controls=true;media.playsInline=true}else media.alt="Picha iliyotumwa";
-  d.append(media);
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(m.media_url)){
+   const v=document.createElement("video");v.src=m.media_url;v.controls=true;v.style.maxWidth="100%";el.appendChild(v);
+  }else{
+   const im=document.createElement("img");im.src=m.media_url;im.style.maxWidth="100%";im.style.borderRadius="9px";el.appendChild(im);
+  }
  }
- const time=document.createElement("time");time.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
- d.append(time);$("messages").append(d);
+ if(m.body){const p=document.createElement("div");p.textContent=m.body;el.appendChild(p)}
+ const small=document.createElement("small");small.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});el.appendChild(small);
+ box.appendChild(el);
+ box.scrollTop=box.scrollHeight;
 }
-async function sendText(){
- const body=$("messageInput").value.trim();
- if(!body||!conversation)return;
- const {error}=await db.from("messages").insert({conversation_id:conversation,sender_id:user.id,body,media_url:null});
- if(error)return alert(error.message);
- $("messageInput").value="";await loadMessages();
+async function sendMessage(){
+ if(!currentChat)return;
+ const input=document.getElementById("messageInput");
+ const body=input.value.trim();if(!body)return;
+ input.value="";
+ const {error}=await db.from("messages").insert({
+  conversation_id:currentChat.id,sender_id:user.id,body
+ });
+ if(error){alert(error.message);input.value=body}
 }
-$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendText()}});
-async function sendMedia(){
- const f=$("media").files[0];if(!f||!conversation)return;
- if(!f.type.startsWith("image/")&&!f.type.startsWith("video/"))return alert("Chagua picha au video.");
- if(f.size>50*1024*1024)return alert("Faili limezidi 50MB.");
- try{
-  const ext=(f.name.split(".").pop()||"bin").replace(/[^a-z0-9]/gi,"");
-  const path=user.id+"/"+crypto.randomUUID()+"."+ext;
-  const {error}=await db.storage.from("chat-media").upload(path,f,{contentType:f.type});
-  if(error)throw error;
-  const {data}=db.storage.from("chat-media").getPublicUrl(path);
-  const caption=prompt("Maelezo ya picha au video (hiari):")||"";
-  const {error:e}=await db.from("messages").insert({conversation_id:conversation,sender_id:user.id,body:caption,media_url:data.publicUrl});
-  if(e)throw e;
-  await loadMessages();
- }catch(e){alert("Imeshindikana kutuma: "+e.message)}
- finally{$("media").value=""}
+async function uploadChatMedia(input){
+ const file=input.files[0];if(!file||!currentChat)return;
+ const path=user.id+"/"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"");
+ const {error:upError}=await db.storage.from("chat-media").upload(path,file);
+ if(upError){alert("Upload imeshindikana: "+upError.message);return}
+ const {data}=db.storage.from("chat-media").getPublicUrl(path);
+ const {error}=await db.from("messages").insert({
+  conversation_id:currentChat.id,sender_id:user.id,
+  body:file.name,media_url:data.publicUrl
+ });
+ if(error)alert(error.message);
+ input.value="";
+}
+function newChat(){
+ showModal(`<h2>Anza mazungumzo</h2>
+ <p>Tafuta username ya mtu unayetaka kuzungumza naye.</p>
+ <input class="field" id="targetUser" placeholder="Username mfano rafiki">
+ <button class="primary" onclick="findUser()">Tafuta mtumiaji</button>
+ <button class="secondary" onclick="closeModal()">Funga</button>`);
+}
+async function findUser(){
+ const name=document.getElementById("targetUser").value.trim().replace("@","");
+ if(!name)return;
+ const {data,error}=await db.from("profiles").select("*").eq("username",name).maybeSingle();
+ if(error||!data){alert("Mtumiaji hajapatikana.");return}
+ if(data.id===user.id){alert("Huwezi kuanzisha chat na wewe mwenyewe.");return}
+ const {data:rpc,error:rpcError}=await db.rpc("start_direct_chat",{target_user:data.id});
+ if(rpcError){alert("Direct chat bado haijaunganishwa. Kazi ya SQL RPC start_direct_chat inahitajika.");return}
+ closeModal();await loadChats();
+ const found=chats.find(c=>c.id===rpc);
+ if(found)openChat(found);
+}
+function showSection(section,button){
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+ if(button)button.classList.add("active");
+ document.getElementById("main").classList.add("mobile-open");
+ document.getElementById("composer").classList.add("hidden");
+ currentChat=null;
+ const content=document.getElementById("content");
+ document.getElementById("mainTitle").textContent=section.toUpperCase();
+ document.getElementById("mainSub").textContent="AYOFY";
+ if(section==="chats"){
+  content.innerHTML='<div class="welcome"><div class="welcome-mark">✳</div><h2>AYOFY Chats</h2><p>Chagua mazungumzo kuendelea.</p></div>';
+  loadChats();
+ }
+ if(section==="status")renderStatus(content);
+ if(section==="shorts")renderShorts(content);
+ if(section==="groups")renderGroups(content);
+ if(section==="profile")renderProfile(content);
+ if(section==="settings")renderSettings(content);
+}
+function renderStatus(el){
+ el.innerHTML=`<h2 class="section-title">Status</h2>
+ <p class="section-desc">Shiriki kinachoendelea na marafiki zako.</p>
+ <button class="primary" onclick="uploadStatus()">＋ Weka status</button>
+ <div class="status-row"><div class="story"><div class="avatar">A</div>My status</div></div>
+ <p class="section-desc">Status feed itaonekana hapa baada ya kuunganishwa na jedwali la statuses.</p>`;
+}
+function uploadStatus(){
+ const input=document.createElement("input");input.type="file";input.accept="image/*,video/*";
+ input.onchange=async()=>{
+  const f=input.files[0];if(!f)return;
+  const path=user.id+"/"+crypto.randomUUID()+"-"+f.name;
+  const {error}=await db.storage.from("status-media").upload(path,f);
+  if(error){alert(error.message);return}
+  const {data}=db.storage.from("status-media").getPublicUrl(path);
+  const {error:insertError}=await db.from("statuses").insert({user_id:user.id,media_url:data.publicUrl});
+  alert(insertError?insertError.message:"Status imewekwa.");
+ };
+ input.click();
+}
+function renderShorts(el){
+ el.innerHTML=`<h2 class="section-title">AYOFY Shorts</h2>
+ <p class="section-desc">Video fupi kutoka kwa jamii ya AYOFY.</p>
+ <button class="primary" onclick="uploadShort()">＋ Pakia video</button>
+ <div class="video-grid" id="videoGrid" style="margin-top:20px"></div>`;
+ loadShorts();
 }
 async function uploadShort(){
- const f=$("shortFile").files[0],caption=$("shortCaption").value.trim();
- if(!f)return notice("shortNotice","Chagua video.");
- if(!f.type.startsWith("video/"))return notice("shortNotice","Chagua video.");
- if(f.size>50*1024*1024)return notice("shortNotice","Video imezidi 50MB.");
- try{
-  notice("shortNotice","Inapakia...");
-  const ext=(f.name.split(".").pop()||"mp4").replace(/[^a-z0-9]/gi,"");
-  const path=user.id+"/"+crypto.randomUUID()+"."+ext;
-  const {error}=await db.storage.from("shorts").upload(path,f,{contentType:f.type});
-  if(error)throw error;
+ const input=document.createElement("input");input.type="file";input.accept="video/*";
+ input.onchange=async()=>{
+  const f=input.files[0];if(!f)return;
+  const path=user.id+"/"+crypto.randomUUID()+"-"+f.name;
+  const {error}=await db.storage.from("shorts").upload(path,f);
+  if(error){alert(error.message);return}
   const {data}=db.storage.from("shorts").getPublicUrl(path);
-  const {error:e}=await db.from("shorts").insert({user_id:user.id,video_url:data.publicUrl,caption});
-  if(e)throw e;
-  notice("shortNotice","Video imepakiwa!");
-  await loadShorts();
- }catch(e){notice("shortNotice",e.message)}
+  const caption=prompt("Andika maelezo ya video:")||"";
+  const {error:dbError}=await db.from("shorts").insert({user_id:user.id,video_url:data.publicUrl,caption});
+  alert(dbError?dbError.message:"Video imepakiwa.");
+  loadShorts();
+ };
+ input.click();
 }
 async function loadShorts(){
- const box=$("shortFeed");
+ const grid=document.getElementById("videoGrid");if(!grid)return;
  const {data,error}=await db.from("shorts").select("*").order("created_at",{ascending:false}).limit(40);
- if(error){box.textContent=error.message;return}
- if(!data?.length){box.textContent="Bado hakuna Shorts. Pakia video ya kwanza.";return}
- box.innerHTML="";
- data.forEach(v=>{
-  const d=document.createElement("div");d.className="shortcard";
-  const video=document.createElement("video");video.src=v.video_url;video.controls=true;video.playsInline=true;
-  const p=document.createElement("p");p.textContent=v.caption||"AYOFY Shorts";
-  d.append(video,p);box.append(d);
+ if(error){grid.textContent=error.message;return}
+ grid.innerHTML="";
+ (data||[]).forEach(s=>{
+  const card=document.createElement("div");card.className="video-card";
+  const v=document.createElement("video");v.src=s.video_url;v.controls=true;v.playsInline=true;
+  const p=document.createElement("p");p.textContent=s.caption||"AYOFY Short";
+  card.append(v,p);grid.append(card);
  });
 }
-async function init(){
- const {data}=await db.auth.getSession();
- if(data.session)await enter(data.session.user);
+function renderGroups(el){
+ el.innerHTML=`<h2 class="section-title">Groups</h2>
+ <p class="section-desc">Tengeneza jumuiya yako.</p>
+ <button class="primary" onclick="createGroup()">＋ Tengeneza group</button>
+ <div class="cards" style="margin-top:22px">
+ <div class="card"><div class="card-icon">♧</div><h3>Group chats</h3><p>Ongea na marafiki wengi sehemu moja.</p></div>
+ <div class="card"><div class="card-icon">◎</div><h3>Communities</h3><p>Unganisha watu wenye maslahi yanayofanana.</p></div>
+ </div>`;
 }
-init();
+function createGroup(){
+ showModal(`<h2>Tengeneza group</h2>
+ <input class="field" id="groupName" placeholder="Jina la group">
+ <button class="primary" onclick="saveGroup()">Tengeneza</button>
+ <button class="secondary" onclick="closeModal()">Funga</button>`);
+}
+async function saveGroup(){
+ const name=document.getElementById("groupName").value.trim();if(!name)return;
+ const {data,error}=await db.from("conversations").insert({name,type:"group",created_by:user.id}).select().single();
+ if(error){alert(error.message);return}
+ const {error:memberError}=await db.from("conversation_members").insert({conversation_id:data.id,user_id:user.id});
+ if(memberError){alert(memberError.message);return}
+ closeModal();await loadChats();openChat(data);
+}
+function renderProfile(el){
+ el.innerHTML=`<h2 class="section-title">Profile</h2>
+ <p class="section-desc">Akaunti yako ya AYOFY.</p>
+ <div class="card" style="max-width:500px">
+ <div class="avatar" style="width:75px;height:75px;font-size:25px">A</div>
+ <h3>${escapeHtml(user.user_metadata?.username||"AYOFY User")}</h3>
+ <p>${escapeHtml(user.email)}</p>
+ <p class="section-desc">Badilisha taarifa zako kupitia mipangilio ya profile.</p>
+ </div>`;
+}
+function renderSettings(el){
+ el.innerHTML=`<h2 class="section-title">Settings</h2>
+ <p class="section-desc">Mipangilio ya akaunti yako.</p>
+ <div class="cards">
+ <div class="card"><div class="card-icon">🔒</div><h3>Privacy</h3><p>Linda taarifa zako na akaunti yako.</p></div>
+ <div class="card"><div class="card-icon">🔔</div><h3>Notifications</h3><p>Mipangilio ya arifa.</p></div>
+ <div class="card"><div class="card-icon">🎨</div><h3>Appearance</h3><p>Muonekano wa AYOFY.</p></div>
+ </div>
+ <button class="secondary" style="margin-top:20px" onclick="logout()">Toka kwenye akaunti</button>`;
+}
+async function logout(){await db.auth.signOut()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showModal(html){document.getElementById("modalBox").innerHTML=html;document.getElementById("modal").style.display="grid"}
+function closeModal(){document.getElementById("modal").style.display="none"}
+function closeMobile(){document.getElementById("main").classList.remove("mobile-open")}
+boot();
 </script>
 </body>
 </html>
