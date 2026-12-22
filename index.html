@@ -7,87 +7,225 @@
 <title>AYOFY | Social Network</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#080d0b;--panel:#101915;--panel2:#17231d;--green:#20d69a;--text:#f2f8f4;--muted:#89978f;--border:#26352d}
+:root{
+ --bg:#080d0b;
+ --panel:#101915;
+ --panel2:#17231d;
+ --green:#20d69a;
+ --text:#f2f8f4;
+ --muted:#89978f;
+ --border:#26352d;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial}
-button,input{font:inherit}button{cursor:pointer}
+button,input{font:inherit}
+button{cursor:pointer}
 .hidden{display:none!important}
-.app{height:100dvh;display:grid;grid-template-columns:310px 1fr;grid-template-rows:70px 1fr;overflow:hidden}
-.topbar{grid-column:1/-1;display:flex;align-items:center;padding:0 22px;gap:25px;background:#0c1410;border-bottom:1px solid var(--border);position:relative;z-index:10}
-.brand{font-size:25px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--green)}
+
+.app{
+ height:100dvh;
+ display:grid;
+ grid-template-columns:310px 1fr;
+ grid-template-rows:70px 1fr;
+ overflow:hidden;
+}
+.topbar{
+ grid-column:1/-1;
+ display:flex;
+ align-items:center;
+ padding:0 22px;
+ gap:25px;
+ background:#0c1410;
+ border-bottom:1px solid var(--border);
+ position:relative;
+ z-index:10;
+}
+.brand{font-size:25px;font-weight:800;letter-spacing:-1px}
+.brand span{color:var(--green)}
 .nav{display:flex;gap:6px;flex:1;overflow:auto}
-.nav button{border:0;background:transparent;color:var(--muted);padding:11px 13px;border-radius:10px;white-space:nowrap}
-.nav button.active,.nav button:hover{background:#18382c;color:var(--green)}
+.nav button{
+ border:0;background:transparent;color:var(--muted);
+ padding:11px 13px;border-radius:10px;white-space:nowrap
+}
+.nav button.active,.nav button:hover{
+ background:#18382c;color:var(--green)
+}
 .actions{display:flex;gap:10px;align-items:center}
-.icon{width:42px;height:42px;border:1px solid var(--border);background:var(--panel2);color:white;border-radius:12px;position:relative}
-.badge-count{position:absolute;top:-6px;right:-6px;background:#ed476c;color:white;border:2px solid #0c1410;border-radius:20px;padding:2px 5px;font-size:10px}
-.top-profile-avatar{width:42px;height:42px;border:2px solid var(--green);border-radius:50%;padding:0;overflow:hidden;background:var(--panel2);color:var(--green);font-weight:800}
+.icon{
+ width:42px;height:42px;border:1px solid var(--border);
+ background:var(--panel2);color:white;border-radius:12px;position:relative
+}
+.badge-count{
+ position:absolute;top:-6px;right:-6px;background:#ed476c;
+ color:white;border:2px solid #0c1410;border-radius:20px;
+ padding:2px 5px;font-size:10px
+}
+.top-profile-avatar{
+ width:42px;height:42px;border:2px solid var(--green);
+ border-radius:50%;padding:0;overflow:hidden;
+ background:var(--panel2);color:var(--green);font-weight:800
+}
 .top-profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.sidebar{background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+
+.sidebar{
+ background:var(--panel);border-right:1px solid var(--border);
+ display:flex;flex-direction:column;overflow:hidden
+}
 .sidehead{padding:20px;font-weight:800;font-size:19px}
 .search{padding:0 14px 14px}
-.search input,.field{width:100%;background:var(--panel2);border:1px solid var(--border);padding:13px;border-radius:11px;color:white;outline:none}
+.search input,.field{
+ width:100%;background:var(--panel2);border:1px solid var(--border);
+ padding:13px;border-radius:11px;color:white;outline:none
+}
 .tabs{display:flex;gap:6px;padding:0 13px 12px}
-.tabs button{flex:1;background:transparent;border:1px solid var(--border);color:var(--muted);padding:9px 3px;border-radius:9px}
+.tabs button{
+ flex:1;background:transparent;border:1px solid var(--border);
+ color:var(--muted);padding:9px 3px;border-radius:9px
+}
 .tabs button.active{color:var(--green);background:#153b2d}
 .chatlist{overflow:auto;flex:1}
-.person{padding:13px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #202b25;cursor:pointer}
+.person{
+ padding:13px;display:flex;gap:12px;align-items:center;
+ border-bottom:1px solid #202b25;cursor:pointer
+}
 .person:hover,.person.selected{background:#192923}
-.avatar{width:46px;height:46px;border-radius:50%;background:#17543c;display:grid;place-items:center;flex-shrink:0;color:var(--green);font-weight:800;overflow:hidden}
+.avatar{
+ width:46px;height:46px;border-radius:50%;
+ background:#17543c;display:grid;place-items:center;
+ flex-shrink:0;color:var(--green);font-weight:800;overflow:hidden
+}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .person-info{min-width:0;flex:1}
-.person-name{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.person-last{font-size:11px;color:var(--muted);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.person-name{
+ font-size:14px;font-weight:600;overflow:hidden;
+ text-overflow:ellipsis;white-space:nowrap
+}
+.person-last{
+ font-size:11px;color:var(--muted);margin-top:5px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
 .main{display:flex;flex-direction:column;min-width:0;background:#0b1210}
-.mainhead{height:70px;display:flex;align-items:center;padding:0 20px;gap:12px;border-bottom:1px solid var(--border)}
-.main-title{font-weight:700;font-size:15px}.main-sub{font-size:11px;color:var(--green);margin-top:5px}
+.mainhead{
+ height:70px;display:flex;align-items:center;padding:0 20px;
+ gap:12px;border-bottom:1px solid var(--border)
+}
+.main-title{font-weight:700;font-size:15px}
+.main-sub{font-size:11px;color:var(--green);margin-top:5px}
 .content{flex:1;overflow:auto;padding:22px}
-.welcome{height:100%;display:grid;place-content:center;text-align:center;color:var(--muted)}
+.welcome{
+ height:100%;display:grid;place-content:center;
+ text-align:center;color:var(--muted)
+}
 .welcome strong{font-size:65px;color:var(--green)}
 .messages{display:flex;flex-direction:column;gap:10px}
-.bubble{max-width:75%;padding:11px 14px;border-radius:15px;background:#192521;align-self:flex-start;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.bubble{
+ max-width:75%;padding:11px 14px;border-radius:15px;
+ background:#192521;align-self:flex-start;
+ overflow-wrap:anywhere;font-size:14px;line-height:1.5
+}
 .bubble.mine{background:#075e46;align-self:flex-end}
 .bubble img,.bubble video{max-width:100%;border-radius:9px}
-.bubble small{display:block;text-align:right;color:#b2d4c6;font-size:10px;margin-top:5px}
-.composer{padding:12px;display:flex;gap:9px;border-top:1px solid var(--border)}
-.composer input{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--border);border-radius:25px;padding:13px;color:white}
-.primary{border:0;background:var(--green);color:#05251a;padding:12px 17px;border-radius:11px;font-weight:700}
-.secondary{border:1px solid var(--border);background:var(--panel2);color:white;padding:11px 15px;border-radius:10px}
-.notification-panel{display:none;position:absolute;right:15px;top:62px;width:min(390px,95vw);background:#111b16;border:1px solid var(--border);border-radius:16px;z-index:30;box-shadow:0 20px 70px #000b;overflow:hidden}
+.bubble small{
+ display:block;text-align:right;color:#b2d4c6;
+ font-size:10px;margin-top:5px
+}
+.composer{
+ padding:12px;display:flex;gap:9px;
+ border-top:1px solid var(--border)
+}
+.composer input{
+ flex:1;min-width:0;background:var(--panel2);
+ border:1px solid var(--border);border-radius:25px;
+ padding:13px;color:white
+}
+.primary{
+ border:0;background:var(--green);color:#05251a;
+ padding:12px 17px;border-radius:11px;font-weight:700
+}
+.secondary{
+ border:1px solid var(--border);background:var(--panel2);
+ color:white;padding:11px 15px;border-radius:10px
+}
+.notification-panel{
+ display:none;position:absolute;right:15px;top:62px;
+ width:min(390px,95vw);background:#111b16;
+ border:1px solid var(--border);border-radius:16px;
+ z-index:30;box-shadow:0 20px 70px #000b;overflow:hidden
+}
 .notification-panel.open{display:block}
-.notification-head{padding:17px;display:flex;justify-content:space-between;border-bottom:1px solid var(--border)}
+.notification-head{
+ padding:17px;display:flex;justify-content:space-between;
+ border-bottom:1px solid var(--border)
+}
 .notification-head button{border:0;background:transparent;color:var(--green)}
 .notification-list{max-height:65vh;overflow:auto}
-.notification-item{padding:14px;display:flex;gap:12px;border-bottom:1px solid var(--border);cursor:pointer;font-size:12px}
+.notification-item{
+ padding:14px;display:flex;gap:12px;
+ border-bottom:1px solid var(--border);cursor:pointer;font-size:12px
+}
 .notification-item.unread{background:#14251c}
 .notification-item small{display:block;color:var(--muted);margin-top:5px}
 .empty{text-align:center;color:var(--muted);padding:28px;font-size:13px}
-.profile-card{max-width:520px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:25px;text-align:center}
-.profile-picture{width:125px;height:125px;border-radius:50%;object-fit:cover;border:3px solid var(--green);background:#17231d}
-.upload-label{display:inline-block;background:var(--green);color:#05251a;padding:12px 17px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:14px}
-.section-title{font-size:24px;margin:0 0 8px}.section-desc{font-size:13px;color:var(--muted);margin-bottom:20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
+.profile-card{
+ max-width:520px;background:var(--panel);
+ border:1px solid var(--border);border-radius:18px;
+ padding:25px;text-align:center
+}
+.profile-picture{
+ width:125px;height:125px;border-radius:50%;
+ object-fit:cover;border:3px solid var(--green);background:#17231d
+}
+.upload-label{
+ display:inline-block;background:var(--green);color:#05251a;
+ padding:12px 17px;border-radius:10px;font-weight:700;
+ cursor:pointer;margin-top:14px
+}
+.section-title{font-size:24px;margin:0 0 8px}
+.section-desc{font-size:13px;color:var(--muted);margin-bottom:20px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:20px
+}
 .card p{color:var(--muted);font-size:12px;line-height:1.6}
-.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:50}
-.modal-box{width:min(420px,100%);background:var(--panel);border:1px solid var(--border);padding:24px;border-radius:17px}
-.auth{position:fixed;inset:0;background:#080d0b;display:grid;place-items:center;padding:20px;z-index:100}
-.auth-box{width:min(410px,100%);background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:28px}
+.modal{
+ position:fixed;inset:0;background:#000b;display:none;
+ place-items:center;padding:20px;z-index:50
+}
+.modal-box{
+ width:min(420px,100%);background:var(--panel);
+ border:1px solid var(--border);padding:24px;border-radius:17px
+}
+.auth{
+ position:fixed;inset:0;background:#080d0b;
+ display:grid;place-items:center;padding:20px;z-index:100
+}
+.auth-box{
+ width:min(410px,100%);background:var(--panel);
+ border:1px solid var(--border);border-radius:20px;padding:28px
+}
 .auth-box p{font-size:13px;color:var(--muted)}
-.auth-box input{width:100%;margin:7px 0;padding:14px;border:1px solid var(--border);background:var(--panel2);border-radius:10px;color:white}
+.auth-box input{
+ width:100%;margin:7px 0;padding:14px;
+ border:1px solid var(--border);background:var(--panel2);
+ border-radius:10px;color:white
+}
 .auth-box button{width:100%;margin-top:10px}
+
 @media(max-width:800px){
-.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-.topbar{padding:10px;gap:12px;flex-wrap:wrap}
-.brand{font-size:21px}.nav{order:3;width:100%;flex:none}
-.nav button{padding:8px}
-.sidebar{grid-row:2}
-.main{position:fixed;inset:105px 0 0;z-index:5;display:none}
-.main.mobile-open{display:flex}
+ .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .topbar{padding:10px;gap:12px;flex-wrap:wrap}
+ .brand{font-size:21px}
+ .nav{order:3;width:100%;flex:none}
+ .nav button{padding:8px}
+ .sidebar{grid-row:2}
+ .main{position:fixed;inset:105px 0 0;z-index:5;display:none}
+ .main.mobile-open{display:flex}
 }
 </style>
 </head>
+
 <body>
 
 <div class="auth" id="auth">
@@ -139,7 +277,10 @@ button,input{font:inherit}button{cursor:pointer}
   <div class="mainhead">
    <button class="secondary" onclick="closeMobile()">‹</button>
    <div class="avatar" id="activeAvatar">A</div>
-   <div><div class="main-title" id="mainTitle">Karibu AYOFY</div><div class="main-sub" id="mainSub">Connect everything</div></div>
+   <div>
+    <div class="main-title" id="mainTitle">Karibu AYOFY</div>
+    <div class="main-sub" id="mainSub">Connect everything</div>
+   </div>
   </div>
   <div class="content" id="content">
    <div class="welcome"><strong>✳</strong><h2>Karibu AYOFY</h2><p>Chagua mazungumzo kuendelea.</p></div>
@@ -157,13 +298,18 @@ button,input{font:inherit}button{cursor:pointer}
 
 <script>
 const SUPABASE_URL="https://zxgmkgmbutnkjtzbgdne.supabase.co";
-
-// Weka Publishable Key halisi ya Supabase hapa.
-// Usitumie service_role au secret key.
 const SUPABASE_KEY="sb_publishable_r_4SKNBbaA9eYx1zS7qGmg_QgrhJ_zd";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let user=null,currentChat=null,chats=[],notifications=[],messageChannel=null,notificationChannel=null,authMode="signup",profile=null;
+
+let user=null;
+let currentChat=null;
+let chats=[];
+let notifications=[];
+let messageChannel=null;
+let notificationChannel=null;
+let authMode="signup";
+let profile=null;
 
 function toggleAuth(){
  authMode=authMode==="signup"?"login":"signup";
@@ -176,14 +322,24 @@ async function authenticate(){
  const password=document.getElementById("password").value;
  const username=document.getElementById("username").value.trim().toLowerCase();
  const msg=document.getElementById("authMessage");
+
  if(!email||!password){msg.textContent="Jaza email na password.";return}
- if(authMode==="signup"&&!/^[a-z0-9_]{3,20}$/.test(username)){msg.textContent="Username iwe herufi/namba 3 hadi 20.";return}
+ if(authMode==="signup"&&!/^[a-z0-9_]{3,20}$/.test(username)){
+  msg.textContent="Username iwe herufi/namba 3 hadi 20.";return
+ }
+
  msg.textContent="Tafadhali subiri...";
- let result=authMode==="signup"
+
+ const result=authMode==="signup"
  ?await db.auth.signUp({email,password,options:{data:{username},emailRedirectTo:location.origin}})
  :await db.auth.signInWithPassword({email,password});
+
  if(result.error){msg.textContent=result.error.message;return}
- if(!result.data.session){msg.textContent="Angalia email yako kuthibitisha akaunti, kisha ingia.";return}
+ if(!result.data.session){
+  msg.textContent="Angalia email yako kuthibitisha akaunti, kisha ingia.";
+  return;
+ }
+
  user=result.data.user;
  await setupProfile(username);
  await enterApp();
@@ -191,8 +347,11 @@ async function authenticate(){
 
 async function setupProfile(username){
  const name=username||user.user_metadata?.username||user.email.split("@")[0];
- const {error}=await db.from("profiles").upsert({id:user.id,username:name,display_name:name},{onConflict:"id"});
- if(error)console.error(error);
+ const {error}=await db.from("profiles").upsert(
+  {id:user.id,username:name,display_name:name},
+  {onConflict:"id"}
+ );
+ if(error)console.error("Profile setup:",error);
 }
 
 async function enterApp(){
@@ -206,20 +365,28 @@ async function enterApp(){
 }
 
 async function loadProfile(){
- const {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
- if(error)console.error(error);
+ const {data,error}=await db.from("profiles")
+  .select("*").eq("id",user.id).maybeSingle();
+
+ if(error)console.error("My profile:",error);
  profile=data||{};
 }
 
 function makeAvatar(url,name,sizeClass="avatar"){
  const el=document.createElement("div");
  el.className=sizeClass;
+
  const initial=(name||"A").trim().charAt(0).toUpperCase()||"A";
+
  if(url){
   const img=document.createElement("img");
   img.src=url;
   img.alt=name||"Profile picture";
-  img.onerror=()=>{el.textContent=initial};
+  img.loading="lazy";
+  img.onerror=()=>{
+   img.remove();
+   el.textContent=initial;
+  };
   el.appendChild(img);
  }else{
   el.textContent=initial;
@@ -230,14 +397,19 @@ function makeAvatar(url,name,sizeClass="avatar"){
 function updateMyAvatar(){
  const btn=document.getElementById("myTopAvatar");
  if(!btn)return;
+
  btn.innerHTML="";
  const name=profile?.display_name||profile?.username||"A";
  const url=profile?.avatar_url;
+
  if(url){
   const img=document.createElement("img");
   img.src=url;
   img.alt="Picha yangu";
-  img.onerror=()=>{btn.textContent=name.charAt(0).toUpperCase()};
+  img.onerror=()=>{
+   img.remove();
+   btn.textContent=name.charAt(0).toUpperCase();
+  };
   btn.appendChild(img);
  }else{
   btn.textContent=name.charAt(0).toUpperCase();
@@ -246,56 +418,92 @@ function updateMyAvatar(){
 
 async function boot(){
  const {data}=await db.auth.getSession();
- if(data.session){user=data.session.user;await enterApp()}
- db.auth.onAuthStateChange((_event,session)=>{
-  if(session&&!user){user=session.user;enterApp()}
-  if(!session&&user){user=null;location.reload()}
+
+ if(data.session){
+  user=data.session.user;
+  await enterApp();
+ }
+
+ db.auth.onAuthStateChange(async(_event,session)=>{
+  if(session&&!user){
+   user=session.user;
+   await enterApp();
+  }
+  if(!session&&user){
+   user=null;
+   location.reload();
+  }
  });
 }
 
-/* LOAD CHATS AND OTHER USERS' PROFILES */
+/* CHAT LOADING AND PROFILE PICTURES */
+
 async function loadChats(){
- const {data,error}=await db.from("conversation_members")
+ const list=document.getElementById("chatList");
+ list.innerHTML='<div class="empty">Inapakia mazungumzo...</div>';
+
+ const {data:memberships,error}=await db
+  .from("conversation_members")
   .select("conversation_id,user_id,conversations(id,name,type,created_at)")
   .eq("user_id",user.id);
 
- if(error){console.error(error);return}
+ if(error){
+  console.error("Chat memberships:",error);
+  list.innerHTML='<div class="empty">Imeshindwa kupakia chats. Angalia ruhusa za Supabase.</div>';
+  return;
+ }
 
- const memberships=(data||[]).filter(x=>x.conversations);
- const conversationIds=memberships.map(x=>x.conversation_id);
  const conversationMap=new Map();
 
- memberships.forEach(x=>{
-  const c=x.conversations;
-  if(c)conversationMap.set(c.id,{...c,otherProfile:null});
- });
+ for(const item of (memberships||[])){
+  if(item.conversations){
+   conversationMap.set(item.conversation_id,{
+    ...item.conversations,
+    otherProfile:null
+   });
+  }
+ }
+
+ const conversationIds=[...conversationMap.keys()];
 
  if(conversationIds.length){
-  const {data:allMembers,error:memberError}=await db.from("conversation_members")
+  const {data:allMembers,error:memberError}=await db
+   .from("conversation_members")
    .select("conversation_id,user_id")
    .in("conversation_id",conversationIds);
 
-  if(memberError)console.error("Members:",memberError.message);
+  if(memberError){
+   console.error("Other chat members:",memberError);
+  }else{
+   const otherIds=[...new Set(
+    (allMembers||[])
+     .filter(m=>m.user_id!==user.id)
+     .map(m=>m.user_id)
+   )];
 
-  const otherIds=[...new Set((allMembers||[])
-   .filter(m=>m.user_id!==user.id)
-   .map(m=>m.user_id))];
+   if(otherIds.length){
+    const {data:otherProfiles,error:profileError}=await db
+     .from("profiles")
+     .select("id,username,display_name,avatar_url")
+     .in("id",otherIds);
 
-  if(otherIds.length){
-   const {data:profiles,error:profileError}=await db.from("profiles")
-    .select("id,username,display_name,avatar_url")
-    .in("id",otherIds);
+    if(profileError){
+     console.error("Other profiles:",profileError);
+    }else{
+     const profileMap=new Map(
+      (otherProfiles||[]).map(p=>[p.id,p])
+     );
 
-   if(profileError)console.error("Chat profiles:",profileError.message);
-
-   const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
-
-   (allMembers||[]).forEach(m=>{
-    if(m.user_id!==user.id){
-     const c=conversationMap.get(m.conversation_id);
-     if(c&&!c.otherProfile)c.otherProfile=profileMap.get(m.user_id)||null;
+     for(const member of (allMembers||[])){
+      if(member.user_id!==user.id){
+       const chat=conversationMap.get(member.conversation_id);
+       if(chat&&!chat.otherProfile){
+        chat.otherProfile=profileMap.get(member.user_id)||null;
+       }
+      }
+     }
     }
-   });
+   }
   }
  }
 
@@ -303,21 +511,25 @@ async function loadChats(){
  renderChats();
 }
 
-function chatDisplayName(c){
- if(c.type==="group")return c.name||"AYOFY Group";
- return c.otherProfile?.display_name||c.otherProfile?.username||c.name||"AYOFY User";
+function chatDisplayName(chat){
+ if(chat.type==="group")return chat.name||"AYOFY Group";
+
+ return chat.otherProfile?.display_name||
+        chat.otherProfile?.username||
+        chat.name||
+        "AYOFY User";
 }
 
 function renderChats(){
  const list=document.getElementById("chatList");
  list.innerHTML="";
 
- chats.forEach(c=>{
+ chats.forEach(chat=>{
   const el=document.createElement("div");
-  el.className="person"+(currentChat?.id===c.id?" selected":"");
+  el.className="person"+(currentChat?.id===chat.id?" selected":"");
 
-  const name=chatDisplayName(c);
-  const picture=c.type==="group"?"":c.otherProfile?.avatar_url||"";
+  const name=chatDisplayName(chat);
+  const picture=chat.type==="group"?"":chat.otherProfile?.avatar_url||"";
 
   el.appendChild(makeAvatar(picture,name));
 
@@ -330,11 +542,12 @@ function renderChats(){
 
   const last=document.createElement("div");
   last.className="person-last";
-  last.textContent=c.type==="group"?"Group conversation":"Mazungumzo";
+  last.textContent=chat.type==="group"?"Group conversation":"Mazungumzo";
 
   info.append(title,last);
   el.appendChild(info);
-  el.onclick=()=>openChat(c);
+
+  el.onclick=()=>openChat(chat);
   list.appendChild(el);
  });
 
@@ -345,8 +558,9 @@ function renderChats(){
 
 function filterChats(){
  const q=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll(".person").forEach(p=>{
-  p.style.display=p.textContent.toLowerCase().includes(q)?"flex":"none";
+
+ document.querySelectorAll(".person").forEach(person=>{
+  person.style.display=person.textContent.toLowerCase().includes(q)?"flex":"none";
  });
 }
 
@@ -356,80 +570,128 @@ async function openChat(chat){
 
  const name=chatDisplayName(chat);
  document.getElementById("mainTitle").textContent=name;
- document.getElementById("mainSub").textContent=chat.type==="group"?"Group":"Online conversation";
+ document.getElementById("mainSub").textContent=
+  chat.type==="group"?"Group":"AYOFY conversation";
 
- const active=document.getElementById("activeAvatar");
- active.innerHTML="";
- const avatar=makeAvatar(chat.type==="group"?"":chat.otherProfile?.avatar_url||"",name);
- active.replaceWith(avatar);
- avatar.id="activeAvatar";
+ const oldAvatar=document.getElementById("activeAvatar");
+ const newAvatar=makeAvatar(
+  chat.type==="group"?"":chat.otherProfile?.avatar_url||"",
+  name
+ );
+ newAvatar.id="activeAvatar";
+ oldAvatar.replaceWith(newAvatar);
 
  document.getElementById("composer").classList.remove("hidden");
- document.getElementById("content").innerHTML='<div class="messages" id="messages"></div>';
+ document.getElementById("content").innerHTML=
+  '<div class="messages" id="messages"></div>';
 
  renderChats();
  await loadMessages();
 
- if(messageChannel)await db.removeChannel(messageChannel);
+ if(messageChannel){
+  await db.removeChannel(messageChannel);
+ }
 
  messageChannel=db.channel("messages-"+chat.id)
-  .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+chat.id},p=>{
-   addMessage(p.new);
-   if(p.new.sender_id!==user.id)markOneRead(p.new.id);
-  }).subscribe();
+  .on("postgres_changes",{
+   event:"INSERT",
+   schema:"public",
+   table:"messages",
+   filter:"conversation_id=eq."+chat.id
+  },payload=>{
+   addMessage(payload.new);
+   if(payload.new.sender_id!==user.id)markOneRead(payload.new.id);
+  })
+  .subscribe();
 
  await markMessagesRead();
 }
 
 async function loadMessages(){
- const {data,error}=await db.from("messages").select("*")
+ const {data,error}=await db.from("messages")
+  .select("*")
   .eq("conversation_id",currentChat.id)
-  .order("created_at",{ascending:true}).limit(100);
+  .order("created_at",{ascending:true})
+  .limit(100);
 
- if(error){console.error(error);return}
- document.getElementById("messages").innerHTML="";
- for(const m of data||[]){
-  addMessage(m);
-  if(m.sender_id!==user.id)markOneRead(m.id);
+ if(error){
+  console.error("Messages:",error);
+  return;
+ }
+
+ const box=document.getElementById("messages");
+ if(!box)return;
+ box.innerHTML="";
+
+ for(const message of (data||[])){
+  addMessage(message);
+  if(message.sender_id!==user.id)markOneRead(message.id);
  }
 }
 
-function addMessage(m){
+function addMessage(message){
  const box=document.getElementById("messages");
- if(!box||document.querySelector('[data-mid="'+m.id+'"]'))return;
+ if(!box||document.querySelector('[data-mid="'+message.id+'"]'))return;
 
  const el=document.createElement("div");
- el.className="bubble"+(m.sender_id===user.id?" mine":"");
- el.dataset.mid=m.id;
+ el.className="bubble"+(message.sender_id===user.id?" mine":"");
+ el.dataset.mid=message.id;
 
- if(m.media_url){
-  if(/\.(mp4|webm|mov)(\?|$)/i.test(m.media_url)){
-   const v=document.createElement("video");v.src=m.media_url;v.controls=true;el.appendChild(v);
+ if(message.media_url){
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(message.media_url)){
+   const video=document.createElement("video");
+   video.src=message.media_url;
+   video.controls=true;
+   el.appendChild(video);
   }else{
-   const im=document.createElement("img");im.src=m.media_url;el.appendChild(im);
+   const image=document.createElement("img");
+   image.src=message.media_url;
+   image.alt="Media";
+   el.appendChild(image);
   }
  }
- if(m.body){
-  const p=document.createElement("div");p.textContent=m.body;el.appendChild(p);
+
+ if(message.body){
+  const p=document.createElement("div");
+  p.textContent=message.body;
+  el.appendChild(p);
  }
+
  const small=document.createElement("small");
- small.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
- if(m.sender_id===user.id){
-  const ticks=document.createElement("span");ticks.className="read-ticks";ticks.textContent=" ✓";small.appendChild(ticks);
+ small.textContent=new Date(message.created_at).toLocaleTimeString([],{
+  hour:"2-digit",minute:"2-digit"
+ });
+
+ if(message.sender_id===user.id){
+  const ticks=document.createElement("span");
+  ticks.textContent=" ✓";
+  small.appendChild(ticks);
  }
- el.appendChild(small);box.appendChild(el);box.scrollTop=box.scrollHeight;
+
+ el.appendChild(small);
+ box.appendChild(el);
+ box.scrollTop=box.scrollHeight;
 }
 
 async function sendMessage(){
  if(!currentChat)return;
+
  const input=document.getElementById("messageInput");
  const body=input.value.trim();
  if(!body)return;
+
  input.value="";
+
  const {error}=await db.from("messages").insert({
-  conversation_id:currentChat.id,sender_id:user.id,body
+  conversation_id:currentChat.id,
+  sender_id:user.id,
+  body
  });
- if(error){alert(error.message);input.value=body}
+
+ if(error){
+  alert(error.message);
+  input.value=body;
+ }
 }
 
 async function markOneRead(id){
@@ -437,30 +699,47 @@ async function markOneRead(id){
   {message_id:id,user_id:user.id},
   {onConflict:"message_id,user_id",ignoreDuplicates:true}
  );
- if(error)console.error(error);
+ if(error)console.error("Read receipt:",error);
 }
 
 async function markMessagesRead(){
- const {data,error}=await db.from("messages").select("id")
-  .eq("conversation_id",currentChat.id).neq("sender_id",user.id);
+ const {data,error}=await db.from("messages")
+  .select("id")
+  .eq("conversation_id",currentChat.id)
+  .neq("sender_id",user.id);
+
  if(error)return;
- for(const m of data||[])await markOneRead(m.id);
+
+ for(const message of (data||[])){
+  await markOneRead(message.id);
+ }
 }
 
 async function uploadChatMedia(input){
- const file=input.files[0];if(!file||!currentChat)return;
- const path=user.id+"/"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"");
+ const file=input.files[0];
+ if(!file||!currentChat)return;
+
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"");
+ const path=user.id+"/"+crypto.randomUUID()+"-"+safeName;
+
  const {error}=await db.storage.from("chat-media").upload(path,file);
  if(error){alert(error.message);return}
+
  const {data}=db.storage.from("chat-media").getPublicUrl(path);
+
  const result=await db.from("messages").insert({
-  conversation_id:currentChat.id,sender_id:user.id,body:file.name,media_url:data.publicUrl
+  conversation_id:currentChat.id,
+  sender_id:user.id,
+  body:file.name,
+  media_url:data.publicUrl
  });
+
  if(result.error)alert(result.error.message);
  input.value="";
 }
 
 /* PROFILE */
+
 async function renderProfile(el){
  await loadProfile();
  updateMyAvatar();
@@ -484,43 +763,73 @@ async function renderProfile(el){
 }
 
 async function uploadProfilePicture(input){
- const file=input.files[0];if(!file)return;
+ const file=input.files[0];
+ if(!file)return;
+
  const msg=document.getElementById("pictureMessage");
 
- if(!file.type.startsWith("image/")){msg.textContent="Chagua picha pekee.";return}
- if(file.size>5*1024*1024){msg.textContent="Picha iwe chini ya 5MB.";return}
+ if(!file.type.startsWith("image/")){
+  msg.textContent="Chagua picha pekee.";
+  return;
+ }
+ if(file.size>5*1024*1024){
+  msg.textContent="Picha iwe chini ya 5MB.";
+  return;
+ }
 
  msg.textContent="Inapakia picha...";
 
- const extension=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");
+ const extension=(file.name.split(".").pop()||"jpg")
+  .replace(/[^a-zA-Z0-9]/g,"");
+
  const path=user.id+"/"+crypto.randomUUID()+"."+extension;
 
  const {error:uploadError}=await db.storage.from("avatars").upload(path,file);
- if(uploadError){msg.textContent=uploadError.message;return}
+
+ if(uploadError){
+  msg.textContent=uploadError.message;
+  return;
+ }
 
  const {data}=db.storage.from("avatars").getPublicUrl(path);
 
  const {error:updateError}=await db.from("profiles")
-  .update({avatar_url:data.publicUrl}).eq("id",user.id);
+  .update({avatar_url:data.publicUrl})
+  .eq("id",user.id);
 
- if(updateError){msg.textContent=updateError.message;return}
+ if(updateError){
+  msg.textContent=updateError.message;
+  return;
+ }
 
  profile.avatar_url=data.publicUrl;
  updateMyAvatar();
- renderChats();
 
  const img=document.getElementById("profileImage");
  if(img)img.src=data.publicUrl;
 
  msg.textContent="Picha imehifadhiwa vizuri!";
+
  input.value="";
+
+ // Refresh chats after profile update
+ await loadChats();
 }
 
 /* NOTIFICATIONS */
+
 async function loadNotifications(){
- const {data,error}=await db.from("notifications").select("*")
-  .eq("user_id",user.id).order("created_at",{ascending:false}).limit(50);
- if(error){console.error("Notifications:",error.message);return}
+ const {data,error}=await db.from("notifications")
+  .select("*")
+  .eq("user_id",user.id)
+  .order("created_at",{ascending:false})
+  .limit(50);
+
+ if(error){
+  console.error("Notifications:",error.message);
+  return;
+ }
+
  notifications=data||[];
  renderNotifications();
 }
@@ -528,92 +837,152 @@ async function loadNotifications(){
 function renderNotifications(){
  const list=document.getElementById("notificationList");
  const badge=document.getElementById("notificationCount");
- const unread=notifications.filter(n=>!n.is_read).length;
 
+ const unread=notifications.filter(n=>!n.is_read).length;
  badge.textContent=unread>99?"99+":unread;
  badge.classList.toggle("hidden",unread===0);
+
  list.innerHTML="";
 
  if(!notifications.length){
-  list.innerHTML='<div class="empty">Huna taarifa mpya.</div>';return;
+  list.innerHTML='<div class="empty">Huna taarifa mpya.</div>';
+  return;
  }
 
  notifications.forEach(n=>{
   const row=document.createElement("div");
   row.className="notification-item"+(!n.is_read?" unread":"");
-  const info=document.createElement("div");info.style.flex="1";
-  const p=document.createElement("p");p.textContent=n.body||"Umetumiwa ujumbe mpya";
-  const small=document.createElement("small");small.textContent=new Date(n.created_at).toLocaleString();
-  info.append(p,small);row.append(info);
+
+  const info=document.createElement("div");
+  info.style.flex="1";
+
+  const p=document.createElement("p");
+  p.textContent=n.body||"Umetumiwa ujumbe mpya";
+
+  const small=document.createElement("small");
+  small.textContent=new Date(n.created_at).toLocaleString();
+
+  info.append(p,small);
+  row.append(info);
   row.onclick=()=>openNotification(n);
   list.append(row);
  });
 }
 
 function toggleNotifications(){
- const p=document.getElementById("notificationPanel");
- p.classList.toggle("open");
- if(p.classList.contains("open"))loadNotifications();
+ const panel=document.getElementById("notificationPanel");
+ panel.classList.toggle("open");
+
+ if(panel.classList.contains("open"))loadNotifications();
 }
 
 async function markAllRead(){
- const {error}=await db.from("notifications").update({is_read:true})
-  .eq("user_id",user.id).eq("is_read",false);
+ const {error}=await db.from("notifications")
+  .update({is_read:true})
+  .eq("user_id",user.id)
+  .eq("is_read",false);
+
  if(error){alert(error.message);return}
  await loadNotifications();
 }
 
 async function openNotification(n){
  if(!n.is_read){
-  const {error}=await db.from("notifications").update({is_read:true})
-   .eq("id",n.id).eq("user_id",user.id);
+  const {error}=await db.from("notifications")
+   .update({is_read:true})
+   .eq("id",n.id)
+   .eq("user_id",user.id);
+
   if(error)console.error(error);
  }
+
  document.getElementById("notificationPanel").classList.remove("open");
  await loadNotifications();
 
  let chat=chats.find(c=>c.id===n.conversation_id);
- if(!chat){await loadChats();chat=chats.find(c=>c.id===n.conversation_id)}
+
+ if(!chat){
+  await loadChats();
+  chat=chats.find(c=>c.id===n.conversation_id);
+ }
+
  if(chat)openChat(chat);
 }
 
 function setupNotificationRealtime(){
  if(notificationChannel)db.removeChannel(notificationChannel);
+
  notificationChannel=db.channel("notifications-"+user.id)
-  .on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:"user_id=eq."+user.id},loadNotifications)
+  .on("postgres_changes",{
+   event:"INSERT",
+   schema:"public",
+   table:"notifications",
+   filter:"user_id=eq."+user.id
+  },loadNotifications)
   .subscribe();
 }
 
 /* NEW CHAT */
+
 function newChat(){
- showModal('<h2>Anza mazungumzo</h2><input class="field" id="targetUser" placeholder="Username"><button class="primary" onclick="findUser()">Tafuta</button><button class="secondary" onclick="closeModal()">Funga</button>');
+ showModal(`
+  <h2>Anza mazungumzo</h2>
+  <input class="field" id="targetUser" placeholder="Username">
+  <button class="primary" onclick="findUser()">Tafuta</button>
+  <button class="secondary" onclick="closeModal()">Funga</button>
+ `);
 }
 
 async function findUser(){
  const name=document.getElementById("targetUser").value.trim().replace("@","");
- const {data,error}=await db.from("profiles").select("*").eq("username",name).maybeSingle();
- if(error||!data){alert("Mtumiaji hajapatikana.");return}
- if(data.id===user.id){alert("Huwezi kuanzisha chat na wewe mwenyewe.");return}
 
- const {data:chatId,error:rpcError}=await db.rpc("start_direct_chat",{target_user:data.id});
- if(rpcError){alert(rpcError.message);return}
+ const {data,error}=await db.from("profiles")
+  .select("id,username,display_name,avatar_url")
+  .eq("username",name)
+  .maybeSingle();
+
+ if(error||!data){
+  alert("Mtumiaji hajapatikana.");
+  return;
+ }
+
+ if(data.id===user.id){
+  alert("Huwezi kuanzisha chat na wewe mwenyewe.");
+  return;
+ }
+
+ const {data:chatId,error:rpcError}=await db.rpc(
+  "start_direct_chat",
+  {target_user:data.id}
+ );
+
+ if(rpcError){
+  alert(rpcError.message);
+  return;
+ }
 
  closeModal();
  await loadChats();
+
  const chat=chats.find(c=>c.id===chatId);
  if(chat)openChat(chat);
 }
 
 /* NAVIGATION */
+
 function showSection(section,button){
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll(".nav button")
+  .forEach(b=>b.classList.remove("active"));
+
  if(button)button.classList.add("active");
 
  document.getElementById("main").classList.add("mobile-open");
  document.getElementById("composer").classList.add("hidden");
+
  currentChat=null;
 
  const el=document.getElementById("content");
+
  document.getElementById("mainTitle").textContent=section.toUpperCase();
  document.getElementById("mainSub").textContent="AYOFY";
 
@@ -621,37 +990,93 @@ function showSection(section,button){
  active.textContent="A";
  active.innerHTML="A";
 
- if(section==="chats")el.innerHTML='<div class="welcome"><strong>✳</strong><h2>AYOFY Chats</h2><p>Chagua mazungumzo.</p></div>';
+ if(section==="chats"){
+  el.innerHTML='<div class="welcome"><strong>✳</strong><h2>AYOFY Chats</h2><p>Chagua mazungumzo.</p></div>';
+ }
+
  if(section==="profile")renderProfile(el);
- if(section==="groups")el.innerHTML='<h2 class="section-title">Groups</h2><p class="section-desc">Jumuiya zako.</p><button class="primary" onclick="createGroup()">＋ Tengeneza group</button>';
- if(section==="status")el.innerHTML='<h2 class="section-title">Status</h2><p class="section-desc">Shiriki kinachoendelea.</p><button class="primary" onclick="uploadStatus()">＋ Weka status</button>';
- if(section==="settings")el.innerHTML='<h2 class="section-title">Settings</h2><div class="card"><h3>AYOFY account</h3><p>Simamia akaunti yako.</p><button class="secondary" onclick="logout()">Toka kwenye akaunti</button></div>';
+
+ if(section==="groups"){
+  el.innerHTML=`
+   <h2 class="section-title">Groups</h2>
+   <p class="section-desc">Jumuiya zako.</p>
+   <button class="primary" onclick="createGroup()">＋ Tengeneza group</button>
+  `;
+ }
+
+ if(section==="status"){
+  el.innerHTML=`
+   <h2 class="section-title">Status</h2>
+   <p class="section-desc">Shiriki kinachoendelea.</p>
+   <button class="primary" onclick="uploadStatus()">＋ Weka status</button>
+  `;
+ }
+
+ if(section==="settings"){
+  el.innerHTML=`
+   <h2 class="section-title">Settings</h2>
+   <div class="card">
+    <h3>AYOFY account</h3>
+    <p>Simamia akaunti yako.</p>
+    <button class="secondary" onclick="logout()">Toka kwenye akaunti</button>
+   </div>
+  `;
+ }
 }
 
 function createGroup(){
- showModal('<h2>Tengeneza group</h2><input id="groupName" class="field" placeholder="Jina la group"><button class="primary" onclick="saveGroup()">Tengeneza</button>');
+ showModal(`
+  <h2>Tengeneza group</h2>
+  <input id="groupName" class="field" placeholder="Jina la group">
+  <button class="primary" onclick="saveGroup()">Tengeneza</button>
+ `);
 }
 
 async function saveGroup(){
- const name=document.getElementById("groupName").value.trim();if(!name)return;
- const {data,error}=await db.from("conversations").insert({name,type:"group",created_by:user.id}).select().single();
+ const name=document.getElementById("groupName").value.trim();
+ if(!name)return;
+
+ const {data,error}=await db.from("conversations")
+  .insert({name,type:"group",created_by:user.id})
+  .select()
+  .single();
+
  if(error){alert(error.message);return}
- const result=await db.from("conversation_members").insert({conversation_id:data.id,user_id:user.id});
+
+ const result=await db.from("conversation_members")
+  .insert({conversation_id:data.id,user_id:user.id});
+
  if(result.error){alert(result.error.message);return}
- closeModal();await loadChats();openChat(data);
+
+ closeModal();
+ await loadChats();
+ openChat(data);
 }
 
 function uploadStatus(){
- const input=document.createElement("input");input.type="file";input.accept="image/*,video/*";
+ const input=document.createElement("input");
+ input.type="file";
+ input.accept="image/*,video/*";
+
  input.onchange=async()=>{
-  const f=input.files[0];if(!f)return;
-  const path=user.id+"/"+crypto.randomUUID()+"-"+f.name;
-  const {error}=await db.storage.from("status-media").upload(path,f);
+  const file=input.files[0];
+  if(!file)return;
+
+  const path=user.id+"/"+crypto.randomUUID()+"-"+file.name;
+
+  const {error}=await db.storage.from("status-media").upload(path,file);
   if(error){alert(error.message);return}
+
   const {data}=db.storage.from("status-media").getPublicUrl(path);
-  const result=await db.from("statuses").insert({user_id:user.id,media_url:data.publicUrl});
+
+  const result=await db.from("statuses").insert({
+   user_id:user.id,
+   media_url:data.publicUrl
+  });
+
   alert(result.error?result.error.message:"Status imewekwa.");
  };
+
  input.click();
 }
 
@@ -659,16 +1084,34 @@ function showModal(html){
  document.getElementById("modalBox").innerHTML=html;
  document.getElementById("modal").style.display="grid";
 }
-function closeModal(){document.getElementById("modal").style.display="none"}
-function closeMobile(){document.getElementById("main").classList.remove("mobile-open")}
-function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function closeModal(){
+ document.getElementById("modal").style.display="none";
 }
-async function logout(){await db.auth.signOut()}
+
+function closeMobile(){
+ document.getElementById("main").classList.remove("mobile-open");
+}
+
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+async function logout(){
+ await db.auth.signOut();
+}
 
 document.addEventListener("click",e=>{
  const panel=document.getElementById("notificationPanel");
- if(!panel.contains(e.target)&&!e.target.closest(".actions"))panel.classList.remove("open");
+ if(!panel.contains(e.target)&&!e.target.closest(".actions")){
+  panel.classList.remove("open");
+ }
 });
 
 boot();
