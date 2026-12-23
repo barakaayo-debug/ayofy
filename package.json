@@ -1,0 +1,13 @@
+
+{
+  "name": "ayofy",
+  "version": "1.0.0",
+  "description": "AYOFY Social Network",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
