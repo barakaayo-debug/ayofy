@@ -4,1125 +4,753 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AYOFY | Connect Your World</title>
-
+<title>AYOFY | Connect Everyone</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-:root {
-  --glass: rgba(255,255,255,.13);
-  --glass-border: rgba(255,255,255,.25);
-  --white: #fff;
-  --muted: rgba(255,255,255,.75);
-  --green: #9cffc2;
-  --dark: #071b17;
+:root{
+ --bg:#071713;
+ --panel:rgba(13,37,30,.78);
+ --glass:rgba(255,255,255,.075);
+ --glass2:rgba(255,255,255,.12);
+ --border:rgba(255,255,255,.11);
+ --green:#9cf5bd;
+ --green2:#37c879;
+ --text:#f5fff8;
+ --muted:#a2b9ad;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Inter,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ height:100vh;
+ overflow:hidden;
+}
+button,input{font-family:inherit}
+button{cursor:pointer}
+
+/* BACKGROUND: ONE CHANGING IMAGE */
+.bg{
+ position:fixed;
+ inset:0;
+ z-index:-3;
+ background:
+ linear-gradient(120deg,rgba(3,19,14,.93),rgba(3,25,18,.78)),
+ url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800&q=85")
+ center/cover;
+ animation:bgchange 35s infinite alternate ease-in-out;
+}
+@keyframes bgchange{
+ 0%{
+ background-image:linear-gradient(120deg,rgba(3,19,14,.93),rgba(3,25,18,.78)),url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800&q=85");
+ }
+ 50%{
+ background-image:linear-gradient(120deg,rgba(3,19,14,.93),rgba(3,25,18,.78)),url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1800&q=85");
+ }
+ 100%{
+ background-image:linear-gradient(120deg,rgba(3,19,14,.93),rgba(3,25,18,.78)),url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1800&q=85");
+ }
+}
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:rgba(0,0,0,.13);
+ backdrop-filter:blur(2px);
+ pointer-events:none;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  color: white;
-  min-height: 100vh;
-  background: #071b17;
-  overflow-x: hidden;
-}
-
-/* FULL SCREEN BACKGROUND IMAGE */
-.background {
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  background:
-    linear-gradient(120deg, rgba(2,20,16,.72), rgba(3,25,20,.30), rgba(0,0,0,.65)),
-    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=90")
-    center center / cover no-repeat;
-  animation: backgroundMove 25s ease-in-out infinite alternate;
-}
-
-.background::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(0,0,0,.12), rgba(0,0,0,.35));
-}
-
-@keyframes backgroundMove {
-  from { transform: scale(1); }
-  to { transform: scale(1.09); }
-}
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: rgba(2, 15, 12, .18);
-  backdrop-filter: blur(1px);
+/* APP */
+.app{
+ height:100vh;
+ display:grid;
+ grid-template-columns:76px 350px 1fr;
+ padding:15px;
+ gap:12px;
 }
 
 /* GLASS */
-.glass {
-  background: rgba(255,255,255,.12);
-  border: 1px solid rgba(255,255,255,.23);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 12px 40px rgba(0,0,0,.18);
-}
-
-/* TOP NAVIGATION */
-.topbar {
-  width: 100%;
-  min-height: 78px;
-  padding: 14px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(5,25,20,.35);
-  border-bottom: 1px solid rgba(255,255,255,.17);
-  backdrop-filter: blur(25px);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: -1.5px;
-}
-
-.logo-icon {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border-radius: 15px;
-  color: #073b29;
-  background: linear-gradient(135deg,#b7ffd1,#55e89a);
-  box-shadow: 0 5px 25px rgba(80,255,160,.25);
-}
-
-.logo span {
-  color: var(--green);
-}
-
-.nav {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-}
-
-.nav button {
-  border: 0;
-  background: transparent;
-  color: rgba(255,255,255,.78);
-  padding: 11px 14px;
-  border-radius: 13px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: .25s;
-}
-
-.nav button:hover,
-.nav button.active {
-  color: white;
-  background: rgba(255,255,255,.16);
-}
-
-.nav button i {
-  margin-right: 6px;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.circle-btn {
-  height: 42px;
-  width: 42px;
-  border: 1px solid var(--glass-border);
-  border-radius: 50%;
-  background: var(--glass);
-  color: white;
-  cursor: pointer;
-  font-size: 15px;
-  backdrop-filter: blur(15px);
-}
-
-.avatar {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid rgba(255,255,255,.75);
-}
-
-/* MAIN LAYOUT */
-.container {
-  width: min(1400px, 92%);
-  margin: 30px auto 60px;
-}
-
-.hero {
-  min-height: 350px;
-  padding: 55px 6%;
-  border-radius: 30px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-  background:
-    linear-gradient(90deg,rgba(2,20,15,.64),rgba(2,20,15,.05)),
-    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=90")
-    center 50% / cover;
-  border: 1px solid rgba(255,255,255,.27);
-  box-shadow: 0 25px 70px rgba(0,0,0,.25);
-}
-
-.hero-content {
-  max-width: 650px;
-  position: relative;
-  z-index: 2;
-}
-
-.eyebrow {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  padding: 9px 15px;
-  border-radius: 30px;
-  background: rgba(255,255,255,.17);
-  border: 1px solid rgba(255,255,255,.3);
-  backdrop-filter: blur(15px);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-bottom: 22px;
-}
-
-.hero h1 {
-  font-size: clamp(38px,6vw,68px);
-  line-height: 1.05;
-  letter-spacing: -3px;
-  font-weight: 900;
-  margin-bottom: 18px;
-}
-
-.hero h1 span {
-  color: #a7ffca;
-}
-
-.hero p {
-  color: rgba(255,255,255,.85);
-  line-height: 1.8;
-  font-size: 15px;
-  max-width: 500px;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 12px;
-  margin-top: 28px;
-  flex-wrap: wrap;
-}
-
-.primary-btn,
-.secondary-btn {
-  padding: 14px 22px;
-  border-radius: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  border: 1px solid rgba(255,255,255,.3);
-  transition: .25s;
-}
-
-.primary-btn {
-  color: #073b29;
-  background: linear-gradient(135deg,#c1ffda,#6af0a5);
-}
-
-.secondary-btn {
-  color: white;
-  background: rgba(255,255,255,.13);
-  backdrop-filter: blur(15px);
-}
-
-.primary-btn:hover,
-.secondary-btn:hover {
-  transform: translateY(-3px);
-}
-
-/* SECTION HEADINGS */
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 35px 0 17px;
-  gap: 15px;
-}
-
-.section-heading h2 {
-  font-size: 21px;
-  font-weight: 800;
-}
-
-.section-heading p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-.view-all {
-  color: #b8ffd0;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* SERVICES */
-.services {
-  display: grid;
-  grid-template-columns: repeat(6,1fr);
-  gap: 14px;
-}
-
-.service {
-  min-height: 125px;
-  border-radius: 20px;
-  padding: 19px 12px;
-  text-align: center;
-  cursor: pointer;
-  transition: .25s;
-}
-
-.service:hover {
-  transform: translateY(-6px);
-  background: rgba(255,255,255,.23);
-}
-
-.service-icon {
-  height: 48px;
-  width: 48px;
-  margin: 0 auto 13px;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  font-size: 19px;
-  color: #baffd2;
-  background: rgba(255,255,255,.15);
-  border: 1px solid rgba(255,255,255,.2);
-}
-
-.service h3 {
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* CONTENT GRID */
-.content-grid {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) 310px;
-  gap: 22px;
-  align-items: start;
-}
-
-.feed {
-  display: flex;
-  flex-direction: column;
-  gap: 17px;
-}
-
-.post {
-  padding: 21px;
-  border-radius: 23px;
-  overflow: hidden;
-}
-
-.post-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.post-avatar {
-  width: 46px;
-  height: 46px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid rgba(255,255,255,.6);
-}
-
-.post-user {
-  flex: 1;
-}
-
-.post-user h3 {
-  font-size: 13px;
-}
-
-.post-user p {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-.more {
-  background: none;
-  border: 0;
-  color: white;
-  font-size: 19px;
-  cursor: pointer;
-}
-
-.post-text {
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 17px 0;
-  color: rgba(255,255,255,.92);
-}
-
-.post-image {
-  width: 100%;
-  max-height: 480px;
-  object-fit: cover;
-  display: block;
-  border-radius: 17px;
-  border: 1px solid rgba(255,255,255,.2);
-}
-
-.post-actions {
-  display: flex;
-  align-items: center;
-  gap: 23px;
-  padding-top: 16px;
-  margin-top: 14px;
-  border-top: 1px solid rgba(255,255,255,.16);
-}
-
-.post-actions button {
-  background: none;
-  border: 0;
-  color: rgba(255,255,255,.83);
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.post-actions button i {
-  font-size: 16px;
-  margin-right: 6px;
-}
-
-.post-actions button.liked {
-  color: #ff91a8;
-}
-
-/* RIGHT SIDEBAR */
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.side-card {
-  padding: 21px;
-  border-radius: 22px;
-}
-
-.side-card h3 {
-  font-size: 14px;
-  margin-bottom: 17px;
-}
-
-.friend {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-
-.friend img {
-  width: 39px;
-  height: 39px;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.friend-info {
-  flex: 1;
-}
-
-.friend-info strong {
-  font-size: 11px;
-  display: block;
-}
-
-.friend-info small {
-  font-size: 10px;
-  color: var(--muted);
-  display: block;
-  margin-top: 4px;
-}
-
-.follow-btn {
-  border: 1px solid rgba(255,255,255,.3);
-  background: rgba(255,255,255,.15);
-  color: white;
-  padding: 8px 11px;
-  border-radius: 10px;
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.event {
-  padding: 13px;
-  border-radius: 15px;
-  background: rgba(255,255,255,.09);
-  margin-bottom: 10px;
-}
-
-.event small {
-  color: #b7ffd0;
-  font-size: 10px;
-}
-
-.event h4 {
-  font-size: 12px;
-  margin-top: 6px;
-}
-
-/* CREATE POST */
-.create-post {
-  padding: 17px;
-  border-radius: 20px;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.create-post img {
-  width: 43px;
-  height: 43px;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.create-post button {
-  flex: 1;
-  text-align: left;
-  padding: 14px 17px;
-  border-radius: 30px;
-  border: 1px solid rgba(255,255,255,.2);
-  background: rgba(255,255,255,.11);
-  color: rgba(255,255,255,.8);
-  cursor: pointer;
-}
-
-/* MODAL */
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(0,0,0,.65);
-  backdrop-filter: blur(10px);
-}
-
-.modal.show {
-  display: flex;
-}
-
-.modal-box {
-  width: min(480px,100%);
-  padding: 25px;
-  border-radius: 24px;
-  background: rgba(15,45,34,.92);
-  border: 1px solid rgba(255,255,255,.25);
-  box-shadow: 0 20px 70px rgba(0,0,0,.4);
-}
-
-.modal-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.modal-top h2 {
-  font-size: 19px;
-}
-
-.close {
-  background: none;
-  border: 0;
-  color: white;
-  font-size: 23px;
-  cursor: pointer;
-}
-
-.modal textarea {
-  width: 100%;
-  min-height: 130px;
-  resize: vertical;
-  border: 1px solid rgba(255,255,255,.25);
-  border-radius: 14px;
-  padding: 15px;
-  background: rgba(255,255,255,.1);
-  color: white;
-  outline: none;
-  font-family: inherit;
-}
-
-.modal textarea::placeholder {
-  color: rgba(255,255,255,.65);
-}
-
-.modal .primary-btn {
-  width: 100%;
-  margin-top: 15px;
-}
-
-/* MOBILE NAV */
-.mobile-nav {
-  display: none;
-}
-
-/* FOOTER */
-footer {
-  text-align: center;
-  padding: 30px 15px 100px;
-  color: rgba(255,255,255,.65);
-  font-size: 11px;
-}
-
-/* RESPONSIVE */
-@media(max-width:1000px) {
-  .services {
-    grid-template-columns: repeat(3,1fr);
-  }
-
-  .content-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .nav button {
-    padding: 10px 8px;
-    font-size: 11px;
-  }
-}
-
-@media(max-width:700px) {
-  .topbar {
-    padding: 12px 4%;
-    min-height: 67px;
-  }
-
-  .logo {
-    font-size: 22px;
-  }
-
-  .nav {
-    display: none;
-  }
-
-  .container {
-    width: 93%;
-    margin-top: 17px;
-  }
-
-  .hero {
-    min-height: 390px;
-    padding: 35px 23px;
-    border-radius: 24px;
-    background-position: center;
-  }
-
-  .hero h1 {
-    font-size: 43px;
-    letter-spacing: -2px;
-  }
-
-  .hero p {
-    font-size: 13px;
-  }
-
-  .services {
-    grid-template-columns: repeat(3,1fr);
-    gap: 9px;
-  }
-
-  .service {
-    min-height: 108px;
-    padding: 15px 6px;
-  }
-
-  .service h3 {
-    font-size: 10px;
-  }
-
-  .content-grid {
-    display: block;
-  }
-
-  .sidebar {
-    display: none;
-  }
-
-  .post {
-    padding: 15px;
-  }
-
-  .post-image {
-    max-height: 350px;
-  }
-
-  .mobile-nav {
-    display: flex;
-    position: fixed;
-    z-index: 60;
-    bottom: 12px;
-    left: 4%;
-    width: 92%;
-    padding: 12px 7px;
-    border-radius: 20px;
-    justify-content: space-around;
-    background: rgba(7,35,26,.82);
-    border: 1px solid rgba(255,255,255,.24);
-    backdrop-filter: blur(25px);
-    box-shadow: 0 10px 35px rgba(0,0,0,.3);
-  }
-
-  .mobile-nav button {
-    color: rgba(255,255,255,.75);
-    border: 0;
-    background: none;
-    font-size: 18px;
-    cursor: pointer;
-  }
-
-  .mobile-nav button.active {
-    color: #aaffca;
-  }
-
-  footer {
-    padding-bottom: 110px;
-  }
-}
-
-@media(max-width:380px) {
-  .hero h1 { font-size: 36px; }
-  .service-icon { width: 42px; height: 42px; }
+.glass{
+ background:var(--panel);
+ border:1px solid var(--border);
+ backdrop-filter:blur(24px);
+ -webkit-backdrop-filter:blur(24px);
+ box-shadow:0 15px 50px rgba(0,0,0,.18);
+}
+
+/* LEFT RAIL */
+.rail{
+ border-radius:23px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ padding:18px 9px;
+ gap:12px;
+}
+.brand{
+ width:46px;height:46px;
+ border-radius:16px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#baffd0,#4bda91);
+ color:#073a27;
+ font-size:20px;
+ font-weight:900;
+ margin-bottom:22px;
+ box-shadow:0 5px 25px #36d77a35;
+}
+.rail-btn{
+ width:47px;height:47px;
+ border:0;
+ border-radius:15px;
+ color:var(--muted);
+ background:transparent;
+ font-size:18px;
+ transition:.2s;
+ position:relative;
+}
+.rail-btn:hover,.rail-btn.active{
+ color:var(--green);
+ background:var(--glass2);
+}
+.rail-btn.active:before{
+ content:"";
+ position:absolute;
+ left:-10px;
+ top:13px;
+ height:21px;
+ width:3px;
+ border-radius:5px;
+ background:var(--green);
+}
+.rail-bottom{margin-top:auto}
+
+/* CHAT PANEL */
+.chat-panel{
+ border-radius:23px;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+}
+.chat-top{
+ padding:20px 19px 15px;
+ border-bottom:1px solid var(--border);
+}
+.brand-line{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:20px;
+}
+.brand-name{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
+.brand-name span{color:var(--green)}
+.top-icons{display:flex;gap:8px}
+.icon-btn{
+ width:37px;height:37px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ background:var(--glass);
+ color:white;
+}
+.chat-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:13px;
+}
+.chat-heading h2{font-size:18px}
+.chat-heading small{color:var(--muted);font-size:11px}
+.search{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:rgba(255,255,255,.075);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:12px 14px;
+}
+.search i{color:var(--muted);font-size:13px}
+.search input{
+ width:100%;
+ background:transparent;
+ border:0;
+ outline:none;
+ color:white;
+ font-size:12px;
+}
+.search input::placeholder{color:#9bb0a5}
+
+/* FILTERS */
+.filters{
+ display:flex;
+ gap:7px;
+ padding:13px 15px;
+ overflow:auto;
+}
+.filter{
+ border:1px solid var(--border);
+ border-radius:20px;
+ padding:8px 13px;
+ background:transparent;
+ color:var(--muted);
+ white-space:nowrap;
+ font-size:11px;
+}
+.filter.active{
+ background:rgba(156,245,189,.16);
+ color:var(--green);
+ border-color:rgba(156,245,189,.3);
+}
+
+/* CHAT LIST */
+.chat-list{
+ overflow-y:auto;
+ flex:1;
+}
+.chat-item{
+ padding:14px 16px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ cursor:pointer;
+ border-bottom:1px solid rgba(255,255,255,.045);
+ transition:.2s;
+}
+.chat-item:hover,.chat-item.selected{
+ background:rgba(255,255,255,.09);
+}
+.chat-avatar{
+ width:48px;height:48px;
+ flex-shrink:0;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:16px;
+ font-weight:800;
+ color:#eafff1;
+ background:linear-gradient(135deg,#286b4b,#173c32);
+ border:1px solid rgba(255,255,255,.16);
+}
+.chat-info{min-width:0;flex:1}
+.chat-name{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:5px;
+ margin-bottom:6px;
+}
+.chat-name strong{font-size:12px}
+.chat-name time{font-size:9px;color:var(--muted)}
+.chat-preview{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:5px;
+}
+.chat-preview p{
+ font-size:10px;
+ color:var(--muted);
+ overflow:hidden;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+}
+.unread{
+ min-width:18px;height:18px;
+ border-radius:50%;
+ display:grid;place-items:center;
+ background:var(--green2);
+ color:#052b19;
+ font-size:9px;
+ font-weight:800;
+}
+.online{
+ width:8px;height:8px;
+ border-radius:50%;
+ background:#58e69b;
+ display:inline-block;
+ margin-left:4px;
+}
+
+/* MAIN CONVERSATION */
+.conversation{
+ border-radius:23px;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+ position:relative;
+}
+.conversation-top{
+ height:76px;
+ padding:0 22px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--border);
+ background:rgba(255,255,255,.035);
+}
+.person{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.person h3{font-size:13px}
+.person p{font-size:10px;color:var(--green);margin-top:5px}
+.person .chat-avatar{width:43px;height:43px}
+.conversation-actions{display:flex;gap:9px}
+.conversation-actions button{
+ width:38px;height:38px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ color:white;
+ background:var(--glass);
+}
+
+/* MESSAGE AREA */
+.messages{
+ flex:1;
+ overflow-y:auto;
+ padding:24px 5%;
+ display:flex;
+ flex-direction:column;
+ gap:13px;
+}
+.date-label{
+ align-self:center;
+ background:rgba(255,255,255,.09);
+ border:1px solid var(--border);
+ padding:8px 15px;
+ border-radius:20px;
+ color:var(--muted);
+ font-size:10px;
+ margin-bottom:10px;
+}
+.message{
+ max-width:min(70%,490px);
+ padding:12px 15px;
+ border:1px solid rgba(255,255,255,.1);
+ background:rgba(255,255,255,.095);
+ border-radius:5px 17px 17px 17px;
+ font-size:12px;
+ line-height:1.7;
+ box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+.message.mine{
+ align-self:flex-end;
+ background:rgba(48,169,103,.24);
+ border-color:rgba(119,255,177,.16);
+ border-radius:17px 5px 17px 17px;
+}
+.message time{
+ display:block;
+ text-align:right;
+ font-size:9px;
+ color:var(--muted);
+ margin-top:5px;
+}
+.welcome{
+ margin:auto;
+ text-align:center;
+ max-width:430px;
+ padding:30px;
+}
+.welcome-icon{
+ width:76px;height:76px;
+ border-radius:25px;
+ margin:0 auto 22px;
+ display:grid;place-items:center;
+ background:rgba(156,245,189,.13);
+ border:1px solid rgba(156,245,189,.25);
+ color:var(--green);
+ font-size:30px;
+}
+.welcome h1{
+ font-size:32px;
+ letter-spacing:-1.5px;
+ margin-bottom:12px;
+}
+.welcome h1 span{color:var(--green)}
+.welcome p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+.welcome-tag{
+ display:inline-block;
+ margin-top:20px;
+ padding:10px 15px;
+ border:1px solid var(--border);
+ border-radius:30px;
+ color:var(--green);
+ font-size:10px;
+}
+
+/* MESSAGE INPUT */
+.composer{
+ padding:15px 20px;
+ border-top:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ gap:12px;
+ background:rgba(255,255,255,.025);
+}
+.composer button{
+ width:39px;height:39px;
+ border:0;
+ border-radius:13px;
+ color:var(--muted);
+ background:var(--glass);
+}
+.composer input{
+ flex:1;
+ min-width:0;
+ padding:14px 17px;
+ border:1px solid var(--border);
+ border-radius:15px;
+ background:rgba(255,255,255,.07);
+ color:white;
+ outline:none;
+ font-size:12px;
+}
+.composer input::placeholder{color:#9bb0a5}
+.composer .send{
+ color:#073522;
+ background:var(--green);
+ font-size:15px;
+}
+
+/* EMPTY / OTHER SECTIONS */
+.section-view{
+ display:none;
+ flex:1;
+ padding:35px;
+ overflow:auto;
+}
+.section-view h2{font-size:25px;margin-bottom:9px}
+.section-view>p{font-size:12px;color:var(--muted);line-height:1.8}
+.section-tile{
+ margin-top:20px;
+ padding:20px;
+ border-radius:17px;
+ border:1px solid var(--border);
+ background:var(--glass);
+}
+.section-tile i{color:var(--green);margin-right:10px}
+.section-tile h3{font-size:13px;margin-bottom:7px}
+.section-tile p{font-size:11px;color:var(--muted);line-height:1.7}
+
+/* MOBILE */
+.mobile-head{display:none}
+.back-btn{display:none}
+
+@media(max-width:900px){
+ .app{grid-template-columns:65px 300px 1fr;padding:9px;gap:8px}
+ .rail{padding:14px 6px}
+ .messages{padding:20px 3%}
+}
+@media(max-width:650px){
+ body{overflow:hidden}
+ .app{
+  display:block;
+  height:100dvh;
+  padding:0;
+ }
+ .rail{display:none}
+ .chat-panel{
+  height:100dvh;
+  border-radius:0;
+  border:0;
+  display:flex;
+ }
+ .chat-top{padding:17px}
+ .conversation{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  border-radius:0;
+  border:0;
+ }
+ .conversation.mobile-open{display:flex}
+ .back-btn{display:block}
+ .conversation-top{padding:0 13px}
+ .messages{padding:18px 13px}
+ .message{max-width:85%}
+ .composer{padding:12px 10px}
+ .composer button{width:35px;height:38px}
+ .welcome h1{font-size:28px}
+ .section-view{padding:23px}
 }
 </style>
 </head>
 
 <body>
+<div class="bg"></div>
 
-<div class="background"></div>
-<div class="overlay"></div>
+<div class="app">
 
-<header class="topbar">
-  <div class="logo">
-    <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
-    AYO<span>FY</span>
+<!-- LEFT NAVIGATION -->
+<aside class="rail glass">
+ <div class="brand">A</div>
+
+ <button class="rail-btn active" title="Chats" onclick="navigate('Chats',this)">
+  <i class="fa-solid fa-message"></i>
+ </button>
+ <button class="rail-btn" title="Status" onclick="navigate('Status',this)">
+  <i class="fa-solid fa-circle-dot"></i>
+ </button>
+ <button class="rail-btn" title="Communities" onclick="navigate('Communities',this)">
+  <i class="fa-solid fa-users"></i>
+ </button>
+ <button class="rail-btn" title="Calls" onclick="navigate('Calls',this)">
+  <i class="fa-solid fa-phone"></i>
+ </button>
+ <button class="rail-btn" title="Explore" onclick="navigate('Explore',this)">
+  <i class="fa-solid fa-compass"></i>
+ </button>
+
+ <div class="rail-bottom">
+  <button class="rail-btn" title="Settings" onclick="navigate('Settings',this)">
+   <i class="fa-solid fa-gear"></i>
+  </button>
+  <button class="rail-btn" title="Profile" onclick="navigate('Profile',this)">
+   <i class="fa-solid fa-user"></i>
+  </button>
+ </div>
+</aside>
+
+<!-- CHATS SIDEBAR -->
+<aside class="chat-panel glass" id="chatPanel">
+ <div class="chat-top">
+  <div class="brand-line">
+   <div class="brand-name">AYO<span>FY</span></div>
+   <div class="top-icons">
+    <button class="icon-btn" onclick="alert('Ujumbe mpya utaunganishwa na mfumo wa akaunti.')"><i class="fa-solid fa-pen-to-square"></i></button>
+    <button class="icon-btn" onclick="alert('Mipangilio ya ziada')"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+   </div>
   </div>
 
-  <nav class="nav">
-    <button class="active" onclick="goHome(this)"><i class="fa-solid fa-house"></i> Nyumbani</button>
-    <button onclick="showSection('Marafiki',this)"><i class="fa-solid fa-users"></i> Marafiki</button>
-    <button onclick="showSection('Video',this)"><i class="fa-solid fa-circle-play"></i> Video</button>
-    <button onclick="showSection('Ujumbe',this)"><i class="fa-solid fa-message"></i> Ujumbe</button>
-    <button onclick="showSection('Jamii',this)"><i class="fa-solid fa-earth-africa"></i> Jamii</button>
-  </nav>
-
-  <div class="top-actions">
-    <button class="circle-btn" onclick="showSection('Taarifa',null)" title="Taarifa">
-      <i class="fa-regular fa-bell"></i>
-    </button>
-    <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Profile">
-  </div>
-</header>
-
-<main class="container">
-
-  <section class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">
-        <i class="fa-solid fa-globe"></i>
-        KARIBU KWENYE ULIMWENGU WA AYO
-      </div>
-
-      <h1>Connect.<br><span>Discover.</span><br>Belong.</h1>
-
-      <p>
-        Sehemu moja ya kukutana na marafiki, kushiriki mawazo,
-        kugundua vipaji na kuungana na jamii yako.
-      </p>
-
-      <div class="hero-buttons">
-        <button class="primary-btn" onclick="openModal()">
-          <i class="fa-solid fa-plus"></i> Anza kushiriki
-        </button>
-        <button class="secondary-btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
-          Gundua AYOFY <i class="fa-solid fa-arrow-down"></i>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-heading" id="services">
-    <div>
-      <h2>Gundua huduma</h2>
-      <p>Vitu mbalimbali unavyoweza kufanya AYOFY</p>
-    </div>
-    <span class="view-all">Explore all <i class="fa-solid fa-arrow-right"></i></span>
+  <div class="chat-heading">
+   <h2 id="listTitle">Messages</h2>
+   <small>Connect your world</small>
   </div>
 
-  <section class="services">
-    <div class="service glass" onclick="showSection('Marafiki')">
-      <div class="service-icon"><i class="fa-solid fa-user-group"></i></div>
-      <h3>Marafiki</h3>
-    </div>
+  <div class="search">
+   <i class="fa-solid fa-magnifying-glass"></i>
+   <input id="searchInput" placeholder="Tafuta mazungumzo..." oninput="filterChats()">
+  </div>
+ </div>
 
-    <div class="service glass" onclick="showSection('Video')">
-      <div class="service-icon"><i class="fa-solid fa-play"></i></div>
-      <h3>Video</h3>
-    </div>
+ <div class="filters">
+  <button class="filter active" onclick="setFilter('all',this)">Zote</button>
+  <button class="filter" onclick="setFilter('unread',this)">Zisizosomwa</button>
+  <button class="filter" onclick="setFilter('groups',this)">Groups</button>
+ </div>
 
-    <div class="service glass" onclick="showSection('Jamii')">
-      <div class="service-icon"><i class="fa-solid fa-people-group"></i></div>
-      <h3>Jamii</h3>
-    </div>
+ <div class="chat-list" id="chatList">
 
-    <div class="service glass" onclick="showSection('Masomo')">
-      <div class="service-icon"><i class="fa-solid fa-book-open"></i></div>
-      <h3>Masomo</h3>
-    </div>
-
-    <div class="service glass" onclick="showSection('Matukio')">
-      <div class="service-icon"><i class="fa-solid fa-calendar-days"></i></div>
-      <h3>Matukio</h3>
-    </div>
-
-    <div class="service glass" onclick="showSection('Soko')">
-      <div class="service-icon"><i class="fa-solid fa-store"></i></div>
-      <h3>Soko</h3>
-    </div>
-  </section>
-
-  <div class="section-heading">
-    <div>
-      <h2>Habari za jamii</h2>
-      <p>Angalia na shiriki yanayoendelea</p>
-    </div>
-    <span class="view-all">Latest posts</span>
+  <div class="chat-item selected" data-name="AYOFY Community" data-type="groups" onclick="openChat(this,'AYOFY Community','A','Online')">
+   <div class="chat-avatar">A</div>
+   <div class="chat-info">
+    <div class="chat-name"><strong>AYOFY Community</strong><time>10:42</time></div>
+    <div class="chat-preview"><p>Karibu kwenye jamii yetu!</p><span class="unread">3</span></div>
+   </div>
   </div>
 
-  <div class="content-grid">
-    <section class="feed">
-
-      <div class="create-post glass">
-        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Profile">
-        <button onclick="openModal()">Una mawazo gani leo? Shiriki hapa...</button>
-      </div>
-
-      <article class="post glass">
-        <div class="post-header">
-          <img class="post-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Profile">
-          <div class="post-user">
-            <h3>AYOFY Community</h3>
-            <p><i class="fa-solid fa-earth-africa"></i> Kwa kila mtu · Dakika 5 zilizopita</p>
-          </div>
-          <button class="more"><i class="fa-solid fa-ellipsis"></i></button>
-        </div>
-
-        <p class="post-text">
-          Karibu AYOFY! Hapa ni sehemu ya kuungana, kujifunza,
-          kushiriki mawazo na kujenga jamii yenye ubunifu.
-          🌿✨
-        </p>
-
-        <img class="post-image"
-          src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85"
-          alt="Nature landscape">
-
-        <div class="post-actions">
-          <button onclick="likePost(this)">
-            <i class="fa-regular fa-heart"></i> <span>Like</span>
-          </button>
-          <button onclick="alert('Sehemu ya maoni itaunganishwa na mfumo wa database.')">
-            <i class="fa-regular fa-comment"></i> Maoni
-          </button>
-          <button onclick="sharePost()">
-            <i class="fa-solid fa-share"></i> Shiriki
-          </button>
-        </div>
-      </article>
-
-      <article class="post glass">
-        <div class="post-header">
-          <img class="post-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="Profile">
-          <div class="post-user">
-            <h3>AYOFY Inspiration</h3>
-            <p><i class="fa-solid fa-earth-africa"></i> Kwa kila mtu · Saa 1 iliyopita</p>
-          </div>
-          <button class="more"><i class="fa-solid fa-ellipsis"></i></button>
-        </div>
-
-        <p class="post-text">
-          Kila wazo kubwa huanza na hatua ndogo.
-          Endelea kujifunza, kujaribu na kuamini uwezo wako. 🚀
-        </p>
-
-        <img class="post-image"
-          src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=85"
-          alt="People working together">
-
-        <div class="post-actions">
-          <button onclick="likePost(this)">
-            <i class="fa-regular fa-heart"></i> <span>Like</span>
-          </button>
-          <button onclick="alert('Sehemu ya maoni itaunganishwa na mfumo wa database.')">
-            <i class="fa-regular fa-comment"></i> Maoni
-          </button>
-          <button onclick="sharePost()">
-            <i class="fa-solid fa-share"></i> Shiriki
-          </button>
-        </div>
-      </article>
-
-    </section>
-
-    <aside class="sidebar">
-
-      <div class="side-card glass">
-        <h3><i class="fa-solid fa-user-group"></i> Watu wa kugundua</h3>
-
-        <div class="friend">
-          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="">
-          <div class="friend-info">
-            <strong>Alex M.</strong>
-            <small>Mtumiaji wa AYOFY</small>
-          </div>
-          <button class="follow-btn" onclick="followUser(this)">Fuata</button>
-        </div>
-
-        <div class="friend">
-          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100" alt="">
-          <div class="friend-info">
-            <strong>Sarah K.</strong>
-            <small>Mtumiaji wa AYOFY</small>
-          </div>
-          <button class="follow-btn" onclick="followUser(this)">Fuata</button>
-        </div>
-
-        <div class="friend">
-          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="">
-          <div class="friend-info">
-            <strong>Daniel J.</strong>
-            <small>Mtumiaji wa AYOFY</small>
-          </div>
-          <button class="follow-btn" onclick="followUser(this)">Fuata</button>
-        </div>
-      </div>
-
-      <div class="side-card glass">
-        <h3><i class="fa-solid fa-calendar-star"></i> Matukio</h3>
-
-        <div class="event">
-          <small>AYOFY COMMUNITY</small>
-          <h4>Wiki ya Ubunifu na Teknolojia</h4>
-        </div>
-
-        <div class="event">
-          <small>JAMII</small>
-          <h4>Karibu kushiriki mawazo mapya</h4>
-        </div>
-      </div>
-
-      <div class="side-card glass">
-        <h3><i class="fa-solid fa-leaf"></i> Kuhusu AYOFY</h3>
-        <p style="font-size:12px;line-height:1.8;color:rgba(255,255,255,.78)">
-          AYOFY ni jukwaa la kijamii linalolenga kuunganisha watu,
-          mawazo na fursa katika sehemu moja.
-        </p>
-      </div>
-
-    </aside>
+  <div class="chat-item" data-name="Alex" data-type="person" onclick="openChat(this,'Alex','A','Online')">
+   <div class="chat-avatar">A</div>
+   <div class="chat-info">
+    <div class="chat-name"><strong>Alex <span class="online"></span></strong><time>09:30</time></div>
+    <div class="chat-preview"><p>Habari yako leo?</p><span class="unread">2</span></div>
+   </div>
   </div>
+
+  <div class="chat-item" data-name="Sarah" data-type="person" onclick="openChat(this,'Sarah','S','Alionekana hivi karibuni')">
+   <div class="chat-avatar">S</div>
+   <div class="chat-info">
+    <div class="chat-name"><strong>Sarah</strong><time>Jana</time></div>
+    <div class="chat-preview"><p>Asante sana 🙌</p></div>
+   </div>
+  </div>
+
+  <div class="chat-item" data-name="Daniel" data-type="person" onclick="openChat(this,'Daniel','D','Online')">
+   <div class="chat-avatar">D</div>
+   <div class="chat-info">
+    <div class="chat-name"><strong>Daniel <span class="online"></span></strong><time>Jana</time></div>
+    <div class="chat-preview"><p>Tuonane kesho.</p></div>
+   </div>
+  </div>
+
+  <div class="chat-item" data-name="Technology Group" data-type="groups" onclick="openChat(this,'Technology Group','T','Group')">
+   <div class="chat-avatar">T</div>
+   <div class="chat-info">
+    <div class="chat-name"><strong>Technology Group</strong><time>Jumatatu</time></div>
+    <div class="chat-preview"><p>Peter: Habari za wote</p></div>
+   </div>
+  </div>
+
+  <div class="chat-item" data-name="Amina" data-type="person" onclick="openChat(this,'Amina','A','Alionekana jana')">
+   <div class="chat-avatar">A</div>
+   <div class="chat-info">
+    <div class="chat-name"><strong>Amina</strong><time>Jumapili</time></div>
+    <div class="chat-preview"><p>Tuendelee na mazungumzo.</p></div>
+   </div>
+  </div>
+
+ </div>
+</aside>
+
+<!-- MAIN AREA -->
+<main class="conversation glass" id="conversation">
+
+ <header class="conversation-top">
+  <div class="person">
+   <button class="icon-btn back-btn" onclick="closeMobileChat()"><i class="fa-solid fa-arrow-left"></i></button>
+   <div class="chat-avatar" id="activeAvatar">A</div>
+   <div>
+    <h3 id="activeName">AYOFY Community</h3>
+    <p id="activeStatus">Online</p>
+   </div>
+  </div>
+  <div class="conversation-actions">
+   <button onclick="alert('Upigaji simu utaunganishwa baadaye.')"><i class="fa-solid fa-phone"></i></button>
+   <button onclick="alert('Video call itaunganishwa baadaye.')"><i class="fa-solid fa-video"></i></button>
+   <button onclick="alert('Chaguo zaidi')"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+  </div>
+ </header>
+
+ <section class="messages" id="messages">
+  <div class="date-label">LEO</div>
+  <div class="message">
+   Karibu AYOFY! Hapa unaweza kuungana na watu na jamii mbalimbali.
+   <time>10:30</time>
+  </div>
+  <div class="message mine">
+   Asante! Nimefurahi kuwa sehemu ya AYOFY.
+   <time>10:32 ✓✓</time>
+  </div>
+  <div class="message">
+   Karibu sana. Tujenge jamii yenye mawazo na ubunifu.
+   <time>10:35</time>
+  </div>
+ </section>
+
+ <section class="section-view" id="sectionView">
+  <h2 id="sectionTitle">Status</h2>
+  <p id="sectionDescription">Gundua kinachoendelea ndani ya AYOFY.</p>
+  <div class="section-tile">
+   <h3><i class="fa-solid fa-leaf"></i> AYOFY</h3>
+   <p>Sehemu hii itaunganishwa na huduma halisi katika hatua za maendeleo zinazofuata.</p>
+  </div>
+ </section>
+
+ <div class="composer" id="composer">
+  <button onclick="alert('Emoji')"><i class="fa-regular fa-face-smile"></i></button>
+  <button onclick="alert('Kiambatisho kitaunganishwa baadaye.')"><i class="fa-solid fa-paperclip"></i></button>
+  <input id="messageInput" placeholder="Andika ujumbe..." onkeydown="if(event.key==='Enter')sendMessage()">
+  <button class="send" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+ </div>
+
 </main>
 
-<footer>
-  © 2026 AYOFY · Connect Your World · Built with vision.
-</footer>
-
-<!-- MOBILE NAVIGATION -->
-<nav class="mobile-nav">
-  <button class="active" onclick="goHome(this)"><i class="fa-solid fa-house"></i></button>
-  <button onclick="showSection('Marafiki')"><i class="fa-solid fa-users"></i></button>
-  <button onclick="openModal()"><i class="fa-solid fa-plus-circle"></i></button>
-  <button onclick="showSection('Video')"><i class="fa-solid fa-play"></i></button>
-  <button onclick="showSection('Wasifu')"><i class="fa-solid fa-user"></i></button>
-</nav>
-
-<!-- CREATE POST MODAL -->
-<div class="modal" id="postModal">
-  <div class="modal-box">
-    <div class="modal-top">
-      <h2>Shiriki mawazo yako</h2>
-      <button class="close" onclick="closeModal()">&times;</button>
-    </div>
-
-    <textarea id="postText" placeholder="Una mawazo gani leo?"></textarea>
-    <button class="primary-btn" onclick="createPost()">Chapisha</button>
-  </div>
 </div>
 
 <script>
-function openModal() {
-  document.getElementById('postModal').classList.add('show');
+let currentChat = "AYOFY Community";
+
+function openChat(element,name,initial,status){
+ currentChat = name;
+
+ document.querySelectorAll('.chat-item').forEach(item=>item.classList.remove('selected'));
+ element.classList.add('selected');
+
+ document.getElementById('activeName').textContent = name;
+ document.getElementById('activeAvatar').textContent = initial;
+ document.getElementById('activeStatus').textContent = status;
+
+ document.getElementById('conversation').classList.remove('section-mode');
+ document.getElementById('messages').style.display='flex';
+ document.getElementById('composer').style.display='flex';
+ document.getElementById('sectionView').style.display='none';
+
+ document.getElementById('conversation').classList.add('mobile-open');
+ element.querySelector('.unread')?.remove();
 }
 
-function closeModal() {
-  document.getElementById('postModal').classList.remove('show');
+function closeMobileChat(){
+ document.getElementById('conversation').classList.remove('mobile-open');
 }
 
-function createPost() {
-  const text = document.getElementById('postText').value.trim();
+function sendMessage(){
+ const input = document.getElementById('messageInput');
+ const value = input.value.trim();
+ if(!value)return;
 
-  if (!text) {
-    alert('Andika ujumbe kwanza.');
-    return;
-  }
+ const message = document.createElement('div');
+ message.className='message mine';
 
-  const post = document.createElement('article');
-  post.className = 'post glass';
+ const content = document.createTextNode(value);
+ const time = document.createElement('time');
+ time.textContent = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' ✓✓';
 
-  const header = document.createElement('div');
-  header.className = 'post-header';
+ message.append(content,time);
+ document.getElementById('messages').appendChild(message);
+ input.value='';
 
-  const avatar = document.createElement('div');
-  avatar.className = 'post-avatar';
-  avatar.style.background = 'rgba(255,255,255,.2)';
-  avatar.style.display = 'grid';
-  avatar.style.placeItems = 'center';
-  avatar.innerHTML = '<i class="fa-solid fa-user"></i>';
-
-  const user = document.createElement('div');
-  user.className = 'post-user';
-
-  const name = document.createElement('h3');
-  name.textContent = 'Mtumiaji wa AYOFY';
-
-  const time = document.createElement('p');
-  time.textContent = 'Sasa hivi';
-
-  user.append(name, time);
-  header.append(avatar, user);
-
-  const paragraph = document.createElement('p');
-  paragraph.className = 'post-text';
-  paragraph.textContent = text;
-
-  const actions = document.createElement('div');
-  actions.className = 'post-actions';
-  actions.innerHTML = `
-    <button onclick="likePost(this)">
-      <i class="fa-regular fa-heart"></i> <span>Like</span>
-    </button>
-    <button onclick="alert('Maoni yataunganishwa na database.')">
-      <i class="fa-regular fa-comment"></i> Maoni
-    </button>
-    <button onclick="sharePost()">
-      <i class="fa-solid fa-share"></i> Shiriki
-    </button>
-  `;
-
-  post.append(header, paragraph, actions);
-  document.querySelector('.feed').insertBefore(
-    post,
-    document.querySelector('.create-post').nextSibling
-  );
-
-  document.getElementById('postText').value = '';
-  closeModal();
+ const area=document.getElementById('messages');
+ area.scrollTop=area.scrollHeight;
 }
 
-function likePost(button) {
-  button.classList.toggle('liked');
-  const icon = button.querySelector('i');
-  const label = button.querySelector('span');
+function navigate(section,button){
+ document.querySelectorAll('.rail-btn').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
 
-  if (button.classList.contains('liked')) {
-    icon.className = 'fa-solid fa-heart';
-    if (label) label.textContent = 'Liked';
-  } else {
-    icon.className = 'fa-regular fa-heart';
-    if (label) label.textContent = 'Like';
-  }
+ document.getElementById('listTitle').textContent=section;
+
+ document.getElementById('messages').style.display='none';
+ document.getElementById('composer').style.display='none';
+ document.getElementById('sectionView').style.display='block';
+ document.getElementById('sectionTitle').textContent=section;
+
+ const descriptions={
+  Status:'Shiriki masasisho yako na uone yanayoshirikiwa na watu.',
+  Communities:'Jiunge na jamii zenye mambo yanayokuvutia.',
+  Calls:'Wasiliana na marafiki kupitia simu na video.',
+  Explore:'Gundua watu, mawazo na fursa mpya.',
+  Settings:'Dhibiti mipangilio ya akaunti yako.',
+  Profile:'Angalia na badilisha taarifa za wasifu wako.',
+  Chats:'Mazungumzo yako ya AYOFY.'
+ };
+
+ document.getElementById('sectionDescription').textContent=descriptions[section]||'Karibu AYOFY.';
+ document.getElementById('conversation').classList.add('mobile-open');
 }
 
-function followUser(button) {
-  if (button.textContent === 'Fuata') {
-    button.textContent = 'Unafuata';
-    button.style.background = 'rgba(150,255,190,.25)';
-  } else {
-    button.textContent = 'Fuata';
-    button.style.background = 'rgba(255,255,255,.15)';
-  }
+function filterChats(){
+ const query=document.getElementById('searchInput').value.toLowerCase();
+ document.querySelectorAll('.chat-item').forEach(item=>{
+  item.style.display=item.dataset.name.toLowerCase().includes(query)?'flex':'none';
+ });
 }
 
-function sharePost() {
-  if (navigator.share) {
-    navigator.share({
-      title: 'AYOFY',
-      text: 'Ungana nasi kwenye AYOFY!'
-    }).catch(() => {});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(window.location.href)
-      .then(() => alert('Link imenakiliwa!'))
-      .catch(() => alert('Imeshindikana kunakili link.'));
-  } else {
-    alert('AYOFY - Connect Your World');
-  }
-}
+function setFilter(type,button){
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
 
-function showSection(section, button) {
-  alert(section + ' itaunganishwa na ukurasa wake kamili katika hatua inayofuata.');
-  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-  if (button) button.classList.add('active');
+ document.querySelectorAll('.chat-item').forEach(item=>{
+  if(type==='all')item.style.display='flex';
+  else if(type==='groups')item.style.display=item.dataset.type==='groups'?'flex':'none';
+  else item.style.display=item.querySelector('.unread')?'flex':'none';
+ });
 }
-
-function goHome(button) {
-  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-  if (button) button.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-document.getElementById('postModal').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
-});
 </script>
-
 </body>
 </html>
