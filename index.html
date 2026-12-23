@@ -1,1118 +1,1209 @@
-
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AYOFY | Social Network</title>
+<title>AYOFY — Student Network</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#080d0b;
- --panel:#101915;
- --panel2:#17231d;
- --green:#20d69a;
- --text:#f2f8f4;
- --muted:#89978f;
- --border:#26352d;
+--bg:#080b18;
+--panel:#11182b;
+--panel2:#18233b;
+--line:#2b3858;
+--text:#f4f6ff;
+--muted:#a7b1cb;
+--primary:#8b5cf6;
+--cyan:#22d3ee;
+--pink:#f472b6;
+--green:#34d399;
+--red:#fb7185;
+--shadow:0 18px 50px #02061766
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial}
-button,input{font:inherit}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:
+radial-gradient(ellipse at 15% 0,#25205b 0,transparent 32%),
+radial-gradient(ellipse at 90% 12%,#073b54 0,transparent 28%),
+var(--bg);
+color:var(--text);
+font-family:Inter,Arial,sans-serif;
+min-height:100vh
+}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
+.auth{
+min-height:100vh;
+display:grid;
+place-items:center;
+padding:22px;
+background:radial-gradient(circle at 50% 0,#6d28d933 0,transparent 45%)
+}
+.authbox,.card,.modalbox{
+background:linear-gradient(145deg,#151d34f5,#101729f5);
+border:1px solid #7184bd35;
+border-radius:22px;
+box-shadow:var(--shadow)
+}
+.authbox{
+width:min(440px,100%);
+padding:32px;
+position:relative;
+overflow:hidden
+}
+.authbox:before{
+content:"";
+position:absolute;
+inset:0 0 auto;
+height:4px;
+background:linear-gradient(90deg,var(--primary),var(--cyan),var(--pink))
+}
+.logo{
+font-size:32px;
+font-weight:800;
+letter-spacing:-1.8px
+}
+.logo span{
+background:linear-gradient(90deg,var(--cyan),#a78bfa,var(--pink));
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent
+}
+.muted{color:var(--muted)}
+.small{font-size:12px;line-height:1.6}
+.field{
+width:100%;
+background:#0b1224;
+border:1px solid #53658c55;
+border-radius:13px;
+padding:14px;
+color:var(--text);
+outline:none;
+margin:7px 0;
+transition:.2s
+}
+.field:focus{
+border-color:var(--cyan);
+box-shadow:0 0 0 3px #22d3ee1b
+}
+.field::placeholder{color:#7885a4}
+.btn{
+border:0;
+border-radius:12px;
+padding:12px 17px;
+background:linear-gradient(100deg,#8b5cf6,#6366f1 55%,#0891b2);
+color:white;
+font-weight:800;
+box-shadow:0 8px 22px #6366f133;
+transition:transform .18s,filter .18s
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.btn.secondary{
+background:#202b46;
+border:1px solid #667ba944;
+color:#e8edff;
+box-shadow:none
+}
+.btn.danger{background:#572238;color:#ffe3ea}
+.authbox .btn{width:100%;margin-top:10px}
 
-.app{
- height:100dvh;
- display:grid;
- grid-template-columns:310px 1fr;
- grid-template-rows:70px 1fr;
- overflow:hidden;
+#app{
+min-height:100vh;
+display:grid;
+grid-template-columns:250px minmax(0,1fr)
 }
-.topbar{
- grid-column:1/-1;
- display:flex;
- align-items:center;
- padding:0 22px;
- gap:25px;
- background:#0c1410;
- border-bottom:1px solid var(--border);
- position:relative;
- z-index:10;
+.sidebar{
+position:sticky;
+top:0;
+height:100vh;
+padding:24px 15px;
+border-right:1px solid #7184bd30;
+background:#0b1020eF;
+backdrop-filter:blur(18px)
 }
-.brand{font-size:25px;font-weight:800;letter-spacing:-1px}
-.brand span{color:var(--green)}
-.nav{display:flex;gap:6px;flex:1;overflow:auto}
+.brandrow{padding:0 12px 27px}
+.brandrow:after{
+content:"";
+display:block;
+width:80%;
+height:1px;
+margin-top:20px;
+background:linear-gradient(90deg,var(--primary),transparent)
+}
+.nav{display:grid;gap:7px}
 .nav button{
- border:0;background:transparent;color:var(--muted);
- padding:11px 13px;border-radius:10px;white-space:nowrap
+background:transparent;
+border:1px solid transparent;
+color:var(--muted);
+padding:13px 14px;
+border-radius:13px;
+text-align:left;
+font-weight:650;
+transition:.2s
 }
 .nav button.active,.nav button:hover{
- background:#18382c;color:var(--green)
+background:linear-gradient(100deg,#7c3aed28,#0891b222);
+border-color:#8b5cf644;
+color:#fff
 }
-.actions{display:flex;gap:10px;align-items:center}
-.icon{
- width:42px;height:42px;border:1px solid var(--border);
- background:var(--panel2);color:white;border-radius:12px;position:relative
+.nav button b{
+display:inline-block;
+width:29px;
+color:var(--cyan)
 }
-.badge-count{
- position:absolute;top:-6px;right:-6px;background:#ed476c;
- color:white;border:2px solid #0c1410;border-radius:20px;
- padding:2px 5px;font-size:10px
+.sidebottom{
+position:absolute;
+bottom:20px;
+left:15px;
+right:15px
 }
-.top-profile-avatar{
- width:42px;height:42px;border:2px solid var(--green);
- border-radius:50%;padding:0;overflow:hidden;
- background:var(--panel2);color:var(--green);font-weight:800
+.main{
+min-width:0;
+max-width:1200px;
+width:100%;
+margin:auto;
+padding:28px
 }
-.top-profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-
-.sidebar{
- background:var(--panel);border-right:1px solid var(--border);
- display:flex;flex-direction:column;overflow:hidden
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:24px;
+padding:15px 18px;
+background:#11182bba;
+border:1px solid #7184bd30;
+border-radius:18px;
+backdrop-filter:blur(15px)
 }
-.sidehead{padding:20px;font-weight:800;font-size:19px}
-.search{padding:0 14px 14px}
-.search input,.field{
- width:100%;background:var(--panel2);border:1px solid var(--border);
- padding:13px;border-radius:11px;color:white;outline:none
-}
-.tabs{display:flex;gap:6px;padding:0 13px 12px}
-.tabs button{
- flex:1;background:transparent;border:1px solid var(--border);
- color:var(--muted);padding:9px 3px;border-radius:9px
-}
-.tabs button.active{color:var(--green);background:#153b2d}
-.chatlist{overflow:auto;flex:1}
-.person{
- padding:13px;display:flex;gap:12px;align-items:center;
- border-bottom:1px solid #202b25;cursor:pointer
-}
-.person:hover,.person.selected{background:#192923}
+.top h1{font-size:24px;margin:0;letter-spacing:-.6px}
+.topactions{display:flex;gap:10px;align-items:center}
 .avatar{
- width:46px;height:46px;border-radius:50%;
- background:#17543c;display:grid;place-items:center;
- flex-shrink:0;color:var(--green);font-weight:800;overflow:hidden
+width:43px;
+height:43px;
+border-radius:15px;
+background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+display:grid;
+place-items:center;
+color:white;
+font-weight:800;
+overflow:hidden;
+flex:none;
+box-shadow:0 5px 18px #6366f144
 }
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.person-info{min-width:0;flex:1}
-.person-name{
- font-size:14px;font-weight:600;overflow:hidden;
- text-overflow:ellipsis;white-space:nowrap
+.avatar img{width:100%;height:100%;object-fit:cover}
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1fr) 285px;
+gap:20px
 }
-.person-last{
- font-size:11px;color:var(--muted);margin-top:5px;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap
-}
-.main{display:flex;flex-direction:column;min-width:0;background:#0b1210}
-.mainhead{
- height:70px;display:flex;align-items:center;padding:0 20px;
- gap:12px;border-bottom:1px solid var(--border)
-}
-.main-title{font-weight:700;font-size:15px}
-.main-sub{font-size:11px;color:var(--green);margin-top:5px}
-.content{flex:1;overflow:auto;padding:22px}
-.welcome{
- height:100%;display:grid;place-content:center;
- text-align:center;color:var(--muted)
-}
-.welcome strong{font-size:65px;color:var(--green)}
-.messages{display:flex;flex-direction:column;gap:10px}
-.bubble{
- max-width:75%;padding:11px 14px;border-radius:15px;
- background:#192521;align-self:flex-start;
- overflow-wrap:anywhere;font-size:14px;line-height:1.5
-}
-.bubble.mine{background:#075e46;align-self:flex-end}
-.bubble img,.bubble video{max-width:100%;border-radius:9px}
-.bubble small{
- display:block;text-align:right;color:#b2d4c6;
- font-size:10px;margin-top:5px
-}
-.composer{
- padding:12px;display:flex;gap:9px;
- border-top:1px solid var(--border)
-}
-.composer input{
- flex:1;min-width:0;background:var(--panel2);
- border:1px solid var(--border);border-radius:25px;
- padding:13px;color:white
-}
-.primary{
- border:0;background:var(--green);color:#05251a;
- padding:12px 17px;border-radius:11px;font-weight:700
-}
-.secondary{
- border:1px solid var(--border);background:var(--panel2);
- color:white;padding:11px 15px;border-radius:10px
-}
-.notification-panel{
- display:none;position:absolute;right:15px;top:62px;
- width:min(390px,95vw);background:#111b16;
- border:1px solid var(--border);border-radius:16px;
- z-index:30;box-shadow:0 20px 70px #000b;overflow:hidden
-}
-.notification-panel.open{display:block}
-.notification-head{
- padding:17px;display:flex;justify-content:space-between;
- border-bottom:1px solid var(--border)
-}
-.notification-head button{border:0;background:transparent;color:var(--green)}
-.notification-list{max-height:65vh;overflow:auto}
-.notification-item{
- padding:14px;display:flex;gap:12px;
- border-bottom:1px solid var(--border);cursor:pointer;font-size:12px
-}
-.notification-item.unread{background:#14251c}
-.notification-item small{display:block;color:var(--muted);margin-top:5px}
-.empty{text-align:center;color:var(--muted);padding:28px;font-size:13px}
-.profile-card{
- max-width:520px;background:var(--panel);
- border:1px solid var(--border);border-radius:18px;
- padding:25px;text-align:center
-}
-.profile-picture{
- width:125px;height:125px;border-radius:50%;
- object-fit:cover;border:3px solid var(--green);background:#17231d
-}
-.upload-label{
- display:inline-block;background:var(--green);color:#05251a;
- padding:12px 17px;border-radius:10px;font-weight:700;
- cursor:pointer;margin-top:14px
-}
-.section-title{font-size:24px;margin:0 0 8px}
-.section-desc{font-size:13px;color:var(--muted);margin-bottom:20px}
+.feed{min-width:0}
 .card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:16px;padding:20px
+padding:19px;
+margin-bottom:16px;
+transition:border-color .2s,transform .2s
 }
-.card p{color:var(--muted);font-size:12px;line-height:1.6}
+.card:hover{border-color:#8b5cf655}
+.composer{background:linear-gradient(145deg,#171d38,#111a2c)}
+.composer textarea{min-height:90px;resize:vertical}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grid2{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px
+}
+.posthead{display:flex;align-items:center;gap:11px}
+.postbody{
+white-space:pre-wrap;
+line-height:1.7;
+margin:15px 0;
+color:#edf1ff
+}
+.postmedia{
+width:100%;
+max-height:450px;
+object-fit:cover;
+border-radius:15px;
+margin-top:10px;
+border:1px solid #ffffff18
+}
+.actions{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+border-top:1px solid #7184bd30;
+padding-top:13px;
+margin-top:13px
+}
+.linkbtn{
+background:#1b2741;
+border:1px solid transparent;
+border-radius:10px;
+color:#c4cce2;
+padding:8px 12px
+}
+.linkbtn:hover{
+color:white;
+border-color:#8b5cf655;
+background:#273454
+}
+.pill{
+font-size:11px;
+padding:6px 10px;
+border-radius:20px;
+background:#153b48;
+color:var(--cyan)
+}
+.section{display:none}
+.section.active{
+display:block;
+animation:fadein .22s ease
+}
+@keyframes fadein{
+from{opacity:0;transform:translateY(5px)}
+to{opacity:1;transform:translateY(0)}
+}
+.sectiontitle{
+margin:0 0 6px;
+font-size:25px;
+letter-spacing:-.7px
+}
+.desc{
+margin:0 0 19px;
+color:var(--muted);
+font-size:13px
+}
+.person{
+display:flex;
+align-items:center;
+gap:12px;
+padding:13px 0;
+border-bottom:1px solid #7184bd25
+}
+.person:last-child{border:0}
+.grow{flex:1;min-width:0}
 .modal{
- position:fixed;inset:0;background:#000b;display:none;
- place-items:center;padding:20px;z-index:50
+display:none;
+position:fixed;
+inset:0;
+background:#030617c9;
+backdrop-filter:blur(8px);
+z-index:30;
+place-items:center;
+padding:16px
 }
-.modal-box{
- width:min(420px,100%);background:var(--panel);
- border:1px solid var(--border);padding:24px;border-radius:17px
+.modal.open{display:grid}
+.modalbox{
+width:min(520px,100%);
+padding:22px;
+max-height:90vh;
+overflow:auto
 }
-.auth{
- position:fixed;inset:0;background:#080d0b;
- display:grid;place-items:center;padding:20px;z-index:100
+.modalbox textarea{min-height:100px}
+.notice{
+padding:13px;
+border:1px solid #7184bd44;
+border-radius:13px;
+color:var(--muted);
+font-size:13px;
+background:#101a2c
 }
-.auth-box{
- width:min(410px,100%);background:var(--panel);
- border:1px solid var(--border);border-radius:20px;padding:28px
+.comment{
+padding:10px 0;
+border-bottom:1px solid #7184bd25;
+font-size:13px
 }
-.auth-box p{font-size:13px;color:var(--muted)}
-.auth-box input{
- width:100%;margin:7px 0;padding:14px;
- border:1px solid var(--border);background:var(--panel2);
- border-radius:10px;color:white
-}
-.auth-box button{width:100%;margin-top:10px}
+.bottomnav{display:none}
 
-@media(max-width:800px){
- .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
- .topbar{padding:10px;gap:12px;flex-wrap:wrap}
- .brand{font-size:21px}
- .nav{order:3;width:100%;flex:none}
- .nav button{padding:8px}
- .sidebar{grid-row:2}
- .main{position:fixed;inset:105px 0 0;z-index:5;display:none}
- .main.mobile-open{display:flex}
+@media(max-width:850px){
+#app{display:block}
+.sidebar{display:none}
+.main{padding:13px 12px 92px}
+.top{padding:12px;border-radius:15px;margin-bottom:16px}
+.top h1{font-size:20px}
+.layout{grid-template-columns:1fr}
+.rightcol{display:none}
+.card{padding:15px;border-radius:17px}
+.bottomnav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+display:flex;
+justify-content:space-around;
+overflow-x:auto;
+background:#0b1020f5;
+border-top:1px solid #7184bd44;
+padding:8px 2px calc(8px + env(safe-area-inset-bottom));
+z-index:20;
+backdrop-filter:blur(18px)
+}
+.bottomnav button{
+border:0;
+background:transparent;
+color:var(--muted);
+font-size:10px;
+min-width:48px;
+display:grid;
+gap:4px;
+justify-items:center
+}
+.bottomnav button.active{color:var(--cyan)}
+.bottomnav b{font-size:18px}
+.grid2{grid-template-columns:1fr}
+.authbox{padding:25px}
 }
 </style>
 </head>
-
 <body>
 
-<div class="auth" id="auth">
- <div class="auth-box">
-  <div class="brand">AYO<span>FY</span></div>
-  <p>Ungana na watu. Shiriki maisha yako.</p>
-  <div id="signupFields"><input id="username" placeholder="Username"></div>
-  <input id="email" type="email" placeholder="Email">
-  <input id="password" type="password" placeholder="Password">
-  <button class="primary" id="authButton" onclick="authenticate()">Fungua akaunti</button>
-  <p id="authMessage"></p>
-  <button class="secondary" onclick="toggleAuth()">Tayari nina akaunti? Ingia</button>
- </div>
+<div id="auth" class="auth">
+<div class="authbox">
+<div class="logo">AYO<span>FY</span></div>
+<p class="muted">Student network • Ungana, jifunze, shiriki.</p>
+<div id="signupFields">
+<input id="username" class="field" placeholder="Username (mfano baraka_ayo)">
+<input id="displayName" class="field" placeholder="Jina la kuonekana">
+</div>
+<input id="email" type="email" class="field" placeholder="Email">
+<input id="password" type="password" class="field" placeholder="Password">
+<button id="authBtn" class="btn" onclick="authAction()">Fungua akaunti</button>
+<button class="btn secondary" onclick="toggleAuth()">Tayari una akaunti? Ingia</button>
+<p id="authMsg" class="small muted"></p>
+<p class="small muted">Tumia taarifa zako kwa usalama. Usichapishe namba ya simu, anwani au taarifa binafsi hadharani.</p>
+</div>
 </div>
 
-<div class="app hidden" id="app">
- <header class="topbar">
-  <div class="brand">AYO<span>FY</span></div>
-  <nav class="nav">
-   <button class="active" onclick="showSection('chats',this)">Chats</button>
-   <button onclick="showSection('groups',this)">Groups</button>
-   <button onclick="showSection('status',this)">Status</button>
-   <button onclick="showSection('profile',this)">Profile</button>
-   <button onclick="showSection('settings',this)">Settings</button>
-  </nav>
-  <div class="actions">
-   <button class="top-profile-avatar" id="myTopAvatar" onclick="showSection('profile')" title="Profile">A</button>
-   <button class="icon" onclick="toggleNotifications()">🔔<span id="notificationCount" class="badge-count hidden">0</span></button>
-   <button class="icon" onclick="newChat()">＋</button>
-  </div>
-  <div class="notification-panel" id="notificationPanel">
-   <div class="notification-head"><b>Notifications</b><button onclick="markAllRead()">Soma zote</button></div>
-   <div class="notification-list" id="notificationList"><div class="empty">Hakuna taarifa.</div></div>
-  </div>
- </header>
+<div id="app" class="hidden">
+<aside class="sidebar">
+<div class="brandrow">
+<div class="logo">AYO<span>FY</span></div>
+<div class="small muted">STUDENT NETWORK</div>
+</div>
+<nav class="nav" id="sideNav"></nav>
+<div class="sidebottom">
+<button class="btn secondary" style="width:100%" onclick="logout()">Toka kwenye akaunti</button>
+</div>
+</aside>
 
- <aside class="sidebar">
-  <div class="sidehead">Messages</div>
-  <div class="search"><input id="search" placeholder="Tafuta mazungumzo..." oninput="filterChats()"></div>
-  <div class="tabs">
-   <button class="active" onclick="showSection('chats')">Chats</button>
-   <button onclick="showSection('groups')">Groups</button>
-   <button onclick="showSection('status')">Status</button>
-  </div>
-  <div class="chatlist" id="chatList"></div>
- </aside>
-
- <main class="main" id="main">
-  <div class="mainhead">
-   <button class="secondary" onclick="closeMobile()">‹</button>
-   <div class="avatar" id="activeAvatar">A</div>
-   <div>
-    <div class="main-title" id="mainTitle">Karibu AYOFY</div>
-    <div class="main-sub" id="mainSub">Connect everything</div>
-   </div>
-  </div>
-  <div class="content" id="content">
-   <div class="welcome"><strong>✳</strong><h2>Karibu AYOFY</h2><p>Chagua mazungumzo kuendelea.</p></div>
-  </div>
-  <div class="composer hidden" id="composer">
-   <button class="secondary" onclick="document.getElementById('chatFile').click()">＋</button>
-   <input type="file" id="chatFile" hidden accept="image/*,video/*" onchange="uploadChatMedia(this)">
-   <input id="messageInput" placeholder="Andika ujumbe..." onkeydown="if(event.key==='Enter')sendMessage()">
-   <button class="primary" onclick="sendMessage()">➤</button>
-  </div>
- </main>
+<main class="main">
+<div class="top">
+<div>
+<h1 id="pageTitle">Home Feed</h1>
+<div class="small muted">Karibu AYOFY</div>
+</div>
+<div class="topactions">
+<button class="btn secondary" onclick="loadNotifications()">🔔 Taarifa</button>
+<div id="myAvatar" class="avatar">A</div>
+</div>
 </div>
 
-<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<section id="home" class="section active">
+<div class="layout">
+<div class="feed">
+<div class="card composer">
+<div class="row">
+<div id="composerAvatar" class="avatar">A</div>
+<b>Shiriki na jamii ya AYOFY</b>
+</div>
+<textarea id="postText" class="field" placeholder="Una mawazo gani leo?"></textarea>
+<div class="row between">
+<label class="btn secondary">📷 Picha/video
+<input id="postFile" type="file" accept="image/*,video/*" hidden>
+</label>
+<button class="btn" onclick="createPost()">Chapisha</button>
+</div>
+<div id="postMsg" class="small muted"></div>
+</div>
+<div id="feedList"></div>
+</div>
+<aside class="rightcol">
+<div class="card">
+<b>AYOFY Student Space</b>
+<p class="small muted">Tafuta wanafunzi, jiunge na vikundi vya kujifunza na shiriki mawazo yenye kujenga.</p>
+<button class="btn secondary" onclick="go('find')">Tafuta classmates</button>
+</div>
+<div class="card">
+<b>Community guidelines</b>
+<p class="small muted">Heshimu wengine. Usisambaze taarifa binafsi, udhalilishaji au maudhui yasiyofaa.</p>
+</div>
+</aside>
+</div>
+</section>
+
+<section id="find" class="section">
+<h2 class="sectiontitle">Find Classmates</h2>
+<p class="desc">Tafuta kwa username au jina la kuonekana.</p>
+<input id="peopleSearch" class="field" placeholder="Tafuta mwanafunzi..." oninput="searchPeople()">
+<div id="peopleList" class="card"></div>
+</section>
+
+<section id="study" class="section">
+<h2 class="sectiontitle">Study Together</h2>
+<p class="desc">Vikundi vya kujifunza na kusaidiana.</p>
+<button class="btn" onclick="newGroup()">＋ Tengeneza study group</button>
+<div id="groupsList" style="margin-top:14px"></div>
+</section>
+
+<section id="polls" class="section">
+<h2 class="sectiontitle">Student Polls</h2>
+<p class="desc">Maswali ya maoni na kura za kirafiki.</p>
+<button class="btn" onclick="newPoll()">＋ Tengeneza poll</button>
+<div id="pollList" style="margin-top:14px"></div>
+</section>
+
+<section id="events" class="section">
+<h2 class="sectiontitle">Student Events</h2>
+<p class="desc">Shughuli na matukio ya kujifunza, michezo na vipaji.</p>
+<button class="btn" onclick="newEvent()">＋ Tangaza event</button>
+<div id="eventList" style="margin-top:14px"></div>
+</section>
+
+<section id="market" class="section">
+<h2 class="sectiontitle">Student Marketplace</h2>
+<p class="desc">Vitabu na vifaa vya masomo. Usichapishe namba au anwani yako hadharani.</p>
+<button class="btn" onclick="newListing()">＋ Weka tangazo</button>
+<div id="marketList" style="margin-top:14px"></div>
+</section>
+
+<section id="chats" class="section">
+<h2 class="sectiontitle">Chats</h2>
+<p class="desc">Ujumbe wa faragha kwa wanafunzi uliowaongeza.</p>
+<div class="card">
+<input id="chatSearch" class="field" placeholder="Username ya mwanafunzi">
+<button class="btn" onclick="startChat()">Anza chat</button>
+</div>
+<div id="chatList" class="card"></div>
+<div id="chatRoom" class="card hidden">
+<div class="row between">
+<b id="chatTitle">Mazungumzo</b>
+<button class="btn secondary" onclick="closeChat()">Funga</button>
+</div>
+<div id="chatMessages" style="max-height:330px;overflow:auto;padding:12px 0"></div>
+<div class="row">
+<input id="chatInput" class="field" placeholder="Andika ujumbe...">
+<button class="btn" onclick="sendChat()">Tuma</button>
+</div>
+</div>
+</section>
+
+<section id="shorts" class="section">
+<h2 class="sectiontitle">AYOFY Shorts</h2>
+<p class="desc">Video fupi za ubunifu, vipaji na elimu.</p>
+<button class="btn" onclick="newShort()">＋ Shiriki video</button>
+<div id="shortList" style="margin-top:14px"></div>
+</section>
+
+<section id="profile" class="section">
+<h2 class="sectiontitle">My Student Profile</h2>
+<p class="desc">Simamia wasifu wako.</p>
+<div class="card">
+<div class="row">
+<div id="profileAvatar" class="avatar" style="width:70px;height:70px">A</div>
+<div class="grow">
+<input id="profileName" class="field" placeholder="Jina la kuonekana">
+<input id="schoolName" class="field" placeholder="Shule/chuo (hiari)">
+</div>
+</div>
+<textarea id="bio" class="field" placeholder="Kuhusu mimi (usiweke taarifa binafsi)"></textarea>
+<button class="btn" onclick="saveProfile()">Hifadhi wasifu</button>
+<label class="btn secondary">Badilisha picha
+<input id="avatarFile" type="file" accept="image/*" hidden onchange="uploadAvatar()">
+</label>
+</div>
+<div class="card">
+<button class="btn secondary" onclick="logout()">Toka kwenye akaunti</button>
+</div>
+</section>
+
+<section id="notifications" class="section">
+<h2 class="sectiontitle">Notifications</h2>
+<div id="notificationList" class="card"></div>
+</section>
+</main>
+<nav class="bottomnav" id="bottomNav"></nav>
+</div>
+
+<div id="modal" class="modal">
+<div class="modalbox" id="modalBox"></div>
+</div>
 
 <script>
 const SUPABASE_URL="https://zxgmkgmbutnkjtzbgdne.supabase.co";
 const SUPABASE_KEY="sb_publishable_r_4SKNBbaA9eYx1zS7qGmg_QgrhJ_zd";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let user=null;
-let currentChat=null;
-let chats=[];
-let notifications=[];
-let messageChannel=null;
-let notificationChannel=null;
-let authMode="signup";
-let profile=null;
+let user=null,profile=null,authMode="signup",activeChat=null,chatChannel=null;
+
+const navItems=[
+["home","⌂","Home"],
+["find","⌕","Find"],
+["study","▦","Study"],
+["polls","◉","Polls"],
+["events","▣","Events"],
+["market","◇","Market"],
+["chats","✉","Chats"],
+["shorts","▶","Shorts"],
+["profile","●","Profile"]
+];
+
+function esc(v=""){
+return String(v).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function msg(id,text){
+const el=document.getElementById(id);
+if(el)el.textContent=text;
+}
 
 function toggleAuth(){
- authMode=authMode==="signup"?"login":"signup";
- document.getElementById("signupFields").classList.toggle("hidden",authMode==="login");
- document.getElementById("authButton").textContent=authMode==="signup"?"Fungua akaunti":"Ingia";
+authMode=authMode==="signup"?"login":"signup";
+document.getElementById("signupFields").classList.toggle("hidden",authMode==="login");
+document.getElementById("authBtn").textContent=authMode==="signup"?"Fungua akaunti":"Ingia";
 }
 
-async function authenticate(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const username=document.getElementById("username").value.trim().toLowerCase();
- const msg=document.getElementById("authMessage");
+async function authAction(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const username=document.getElementById("username").value.trim().toLowerCase();
+const display=document.getElementById("displayName").value.trim();
 
- if(!email||!password){msg.textContent="Jaza email na password.";return}
- if(authMode==="signup"&&!/^[a-z0-9_]{3,20}$/.test(username)){
-  msg.textContent="Username iwe herufi/namba 3 hadi 20.";return
- }
+if(!email||!password)return msg("authMsg","Jaza email na password.");
+if(authMode==="signup"&&!/^[a-z0-9_]{3,20}$/.test(username))
+return msg("authMsg","Username iwe herufi/namba 3–20.");
 
- msg.textContent="Tafadhali subiri...";
+msg("authMsg","Subiri...");
 
- const result=authMode==="signup"
- ?await db.auth.signUp({email,password,options:{data:{username},emailRedirectTo:location.origin}})
- :await db.auth.signInWithPassword({email,password});
+let r=authMode==="signup"
+?await db.auth.signUp({email,password,options:{data:{username},emailRedirectTo:location.origin}})
+:await db.auth.signInWithPassword({email,password});
 
- if(result.error){msg.textContent=result.error.message;return}
- if(!result.data.session){
-  msg.textContent="Angalia email yako kuthibitisha akaunti, kisha ingia.";
-  return;
- }
+if(r.error)return msg("authMsg",r.error.message);
+if(!r.data.session)return msg("authMsg","Thibitisha akaunti kupitia email kisha ingia.");
 
- user=result.data.user;
- await setupProfile(username);
- await enterApp();
+user=r.data.user;
+
+if(authMode==="signup"){
+const {error}=await db.from("profiles").upsert({
+id:user.id,
+username,
+display_name:display||username
+},{onConflict:"id"});
+if(error)console.warn(error.message);
+}
+await enter();
 }
 
-async function setupProfile(username){
- const name=username||user.user_metadata?.username||user.email.split("@")[0];
- const {error}=await db.from("profiles").upsert(
-  {id:user.id,username:name,display_name:name},
-  {onConflict:"id"}
- );
- if(error)console.error("Profile setup:",error);
+async function enter(){
+document.getElementById("auth").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+buildNav();
+await loadProfile();
+await loadFeed();
+await loadGroups();
+await loadPolls();
+await loadEvents();
+await loadMarket();
+await loadChats();
+await loadShorts();
 }
 
-async function enterApp(){
- document.getElementById("auth").classList.add("hidden");
- document.getElementById("app").classList.remove("hidden");
- await loadProfile();
- updateMyAvatar();
- await loadChats();
- await loadNotifications();
- setupNotificationRealtime();
+function buildNav(){
+for(const id of ["sideNav","bottomNav"]){
+const el=document.getElementById(id);
+el.innerHTML=navItems.map(([key,icon,label])=>
+`<button class="${key==="home"?"active":""}" onclick="go('${key}')"><b>${icon}</b>${label}</button>`
+).join("");
+}
+}
+
+function go(id){
+document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+
+document.querySelectorAll("#sideNav button,#bottomNav button").forEach(b=>
+b.classList.toggle("active",b.textContent.includes(navItems.find(n=>n[0]===id)?.[2]||""))
+);
+
+document.getElementById("pageTitle").textContent=navItems.find(n=>n[0]===id)?.[2]||id;
+
+if(id==="home")loadFeed();
+if(id==="study")loadGroups();
+if(id==="polls")loadPolls();
+if(id==="events")loadEvents();
+if(id==="market")loadMarket();
+if(id==="chats")loadChats();
+if(id==="shorts")loadShorts();
+if(id==="notifications")loadNotifications();
 }
 
 async function loadProfile(){
- const {data,error}=await db.from("profiles")
-  .select("*").eq("id",user.id).maybeSingle();
+let {data}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
+profile=data||{};
+const name=profile.display_name||profile.username||"AYOFY";
 
- if(error)console.error("My profile:",error);
- profile=data||{};
+["myAvatar","composerAvatar","profileAvatar"].forEach(id=>{
+const e=document.getElementById(id);
+if(e)e.innerHTML=profile.avatar_url
+?`<img src="${esc(profile.avatar_url)}">`
+:esc(name[0].toUpperCase());
+});
+
+document.getElementById("profileName").value=profile.display_name||"";
+document.getElementById("schoolName").value=profile.school_name||"";
+document.getElementById("bio").value=profile.bio||"";
 }
 
-function makeAvatar(url,name,sizeClass="avatar"){
- const el=document.createElement("div");
- el.className=sizeClass;
-
- const initial=(name||"A").trim().charAt(0).toUpperCase()||"A";
-
- if(url){
-  const img=document.createElement("img");
-  img.src=url;
-  img.alt=name||"Profile picture";
-  img.loading="lazy";
-  img.onerror=()=>{
-   img.remove();
-   el.textContent=initial;
-  };
-  el.appendChild(img);
- }else{
-  el.textContent=initial;
- }
- return el;
+async function uploadToBucket(file,bucket){
+const path=`${user.id}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"")}`;
+const {error}=await db.storage.from(bucket).upload(path,file);
+if(error)throw error;
+return db.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }
 
-function updateMyAvatar(){
- const btn=document.getElementById("myTopAvatar");
- if(!btn)return;
-
- btn.innerHTML="";
- const name=profile?.display_name||profile?.username||"A";
- const url=profile?.avatar_url;
-
- if(url){
-  const img=document.createElement("img");
-  img.src=url;
-  img.alt="Picha yangu";
-  img.onerror=()=>{
-   img.remove();
-   btn.textContent=name.charAt(0).toUpperCase();
-  };
-  btn.appendChild(img);
- }else{
-  btn.textContent=name.charAt(0).toUpperCase();
- }
+async function uploadAvatar(){
+const f=document.getElementById("avatarFile").files[0];
+if(!f)return;
+try{
+const url=await uploadToBucket(f,"ayofy-media");
+const {error}=await db.from("profiles").update({avatar_url:url}).eq("id",user.id);
+if(error)throw error;
+await loadProfile();
+alert("Picha imehifadhiwa.");
+}catch(e){alert(e.message);}
 }
 
-async function boot(){
- const {data}=await db.auth.getSession();
+async function saveProfile(){
+const display_name=document.getElementById("profileName").value.trim();
+const school_name=document.getElementById("schoolName").value.trim();
+const bio=document.getElementById("bio").value.trim();
 
- if(data.session){
-  user=data.session.user;
-  await enterApp();
- }
+const {error}=await db.from("profiles").update({
+display_name,school_name,bio
+}).eq("id",user.id);
 
- db.auth.onAuthStateChange(async(_event,session)=>{
-  if(session&&!user){
-   user=session.user;
-   await enterApp();
-  }
-  if(!session&&user){
-   user=null;
-   location.reload();
-  }
- });
+if(error)return alert(error.message);
+await loadProfile();
+alert("Wasifu umehifadhiwa.");
 }
 
-/* CHAT LOADING AND PROFILE PICTURES */
+async function createPost(){
+const text=document.getElementById("postText").value.trim();
+const file=document.getElementById("postFile").files[0];
+
+if(!text&&!file)return msg("postMsg","Andika ujumbe au chagua picha/video.");
+
+try{
+let media_url=null,media_type=null;
+
+if(file){
+if(file.size>25*1024*1024)throw Error("Faili lisizidi 25MB.");
+media_url=await uploadToBucket(file,"ayofy-media");
+media_type=file.type.startsWith("video/")?"video":"image";
+}
+
+const {error}=await db.from("ayofy_posts").insert({
+user_id:user.id,
+body:text,
+media_url,
+media_type
+});
+
+if(error)throw error;
+
+document.getElementById("postText").value="";
+document.getElementById("postFile").value="";
+msg("postMsg","Imechapishwa.");
+await loadFeed();
+
+}catch(e){msg("postMsg",e.message);}
+}
+
+async function loadFeed(){
+const box=document.getElementById("feedList");
+if(!box)return;
+
+box.innerHTML='<div class="card muted">Inapakia...</div>';
+
+const {data,error}=await db.from("ayofy_posts")
+.select("*,profiles(username,display_name,avatar_url)")
+.order("created_at",{ascending:false})
+.limit(50);
+
+if(error){
+box.innerHTML=`<div class="card notice">Feed haijapakia: ${esc(error.message)}</div>`;
+return;
+}
+
+box.innerHTML="";
+
+for(const p of data||[]){
+const c=document.createElement("article");
+c.className="card";
+
+const n=p.profiles?.display_name||p.profiles?.username||"Mwanafunzi";
+
+c.innerHTML=`
+<div class="posthead">
+<div class="avatar">
+${p.profiles?.avatar_url?`<img src="${esc(p.profiles.avatar_url)}">`:esc(n[0]||"A")}
+</div>
+<div class="grow">
+<b>${esc(n)}</b>
+<div class="small muted">@${esc(p.profiles?.username||"student")} · ${new Date(p.created_at).toLocaleString()}</div>
+</div>
+<button class="linkbtn" onclick="reportItem('post','${p.id}')">Ripoti</button>
+</div>
+<div class="postbody">${esc(p.body||"")}</div>
+${p.media_url?(p.media_type==="video"?`<video class="postmedia" controls src="${esc(p.media_url)}"></video>`:`<img class="postmedia" src="${esc(p.media_url)}">`):""}
+<div class="actions">
+<button class="linkbtn" onclick="likePost('${p.id}')">♡ Like</button>
+<button class="linkbtn" onclick="commentPost('${p.id}')">Koment</button>
+<button class="linkbtn" onclick="sharePost('${p.id}')">Shiriki</button>
+</div>
+<div id="comments-${p.id}"></div>
+`;
+
+box.appendChild(c);
+}
+}
+
+async function likePost(id){
+const {error}=await db.from("ayofy_post_likes").upsert({
+post_id:id,user_id:user.id
+},{onConflict:"post_id,user_id"});
+
+if(error)alert(error.message);
+else alert("Like imehifadhiwa.");
+}
+
+async function commentPost(id){
+const body=prompt("Andika maoni yako:");
+if(!body?.trim())return;
+
+const {error}=await db.from("ayofy_post_comments").insert({
+post_id:id,user_id:user.id,body:body.trim()
+});
+
+if(error)alert(error.message);
+else alert("Maoni yameongezwa.");
+}
+
+async function sharePost(id){
+await navigator.clipboard?.writeText(location.href+"#post-"+id);
+alert("Link ya AYOFY imenakiliwa (kama browser imeruhusu).");
+}
+
+async function searchPeople(){
+const q=document.getElementById("peopleSearch").value.trim();
+const box=document.getElementById("peopleList");
+
+if(q.length<2){
+box.innerHTML='<p class="muted small">Andika angalau herufi mbili.</p>';
+return;
+}
+
+const {data,error}=await db.from("profiles")
+.select("id,username,display_name,avatar_url,school_name,bio")
+.or(`username.ilike.%${q}%,display_name.ilike.%${q}%`)
+.neq("id",user.id)
+.limit(30);
+
+if(error){box.textContent=error.message;return;}
+
+box.innerHTML=(data||[]).map(p=>`
+<div class="person">
+<div class="avatar">
+${p.avatar_url?`<img src="${esc(p.avatar_url)}">`:esc((p.display_name||p.username||"A")[0])}
+</div>
+<div class="grow">
+<b>${esc(p.display_name||p.username)}</b>
+<div class="small muted">@${esc(p.username||"")} · ${esc(p.school_name||"")}</div>
+</div>
+<button class="btn secondary" onclick="messageUser('${p.id}')">Chat</button>
+</div>
+`).join("")||"Hakuna matokeo.";
+}
+
+async function newGroup(){
+const name=prompt("Jina la study group:");
+if(!name?.trim())return;
+
+const {data,error}=await db.from("ayofy_groups")
+.insert({name:name.trim(),description:"Study group",created_by:user.id})
+.select().single();
+
+if(error)return alert(error.message);
+
+await db.from("ayofy_group_members").insert({
+group_id:data.id,user_id:user.id
+});
+
+loadGroups();
+}
+
+async function loadGroups(){
+const box=document.getElementById("groupsList");
+if(!box)return;
+
+const {data,error}=await db.from("ayofy_groups")
+.select("*,ayofy_group_members(user_id)")
+.order("created_at",{ascending:false});
+
+if(error){
+box.innerHTML=`<div class="card notice">${esc(error.message)}</div>`;
+return;
+}
+
+box.innerHTML=(data||[]).map(g=>`
+<div class="card">
+<b>${esc(g.name)}</b>
+<p class="small muted">${esc(g.description||"Study group")} · ${(g.ayofy_group_members||[]).length} members</p>
+<button class="btn secondary" onclick="joinGroup('${g.id}')">Jiunge</button>
+</div>
+`).join("")||'<div class="card muted">Bado hakuna groups. Tengeneza ya kwanza.</div>';
+}
+
+async function joinGroup(id){
+const {error}=await db.from("ayofy_group_members")
+.upsert({group_id:id,user_id:user.id},{onConflict:"group_id,user_id"});
+
+alert(error?error.message:"Umejiunga na group.");
+loadGroups();
+}
+
+async function newPoll(){
+const question=prompt("Swali la poll:");
+if(!question?.trim())return;
+
+const raw=prompt("Chaguo mbili au zaidi, yatenganishe kwa koma:");
+const options=(raw||"").split(",").map(x=>x.trim()).filter(Boolean);
+
+if(options.length<2)return alert("Weka angalau chaguo mbili.");
+
+const {data,error}=await db.from("ayofy_polls")
+.insert({question:question.trim(),options,created_by:user.id})
+.select().single();
+
+if(error)alert(error.message);
+else loadPolls();
+}
+
+async function loadPolls(){
+const box=document.getElementById("pollList");
+if(!box)return;
+
+const {data,error}=await db.from("ayofy_polls")
+.select("*,ayofy_poll_votes(option_index,user_id)")
+.order("created_at",{ascending:false});
+
+if(error){
+box.innerHTML=`<div class="card notice">${esc(error.message)}</div>`;
+return;
+}
+
+box.innerHTML=(data||[]).map(p=>`
+<div class="card">
+<b>${esc(p.question)}</b>
+<div style="margin-top:10px">
+${(p.options||[]).map((o,i)=>`
+<button class="btn secondary" style="margin:4px" onclick="votePoll('${p.id}',${i})">
+${esc(o)} · ${(p.ayofy_poll_votes||[]).filter(v=>v.option_index===i).length}
+</button>`).join("")}
+</div>
+</div>
+`).join("")||'<div class="card muted">Hakuna poll bado.</div>';
+}
+
+async function votePoll(id,index){
+const {error}=await db.from("ayofy_poll_votes")
+.upsert({poll_id:id,user_id:user.id,option_index:index},{onConflict:"poll_id,user_id"});
+
+if(error)alert(error.message);
+loadPolls();
+}
+
+async function newEvent(){
+const title=prompt("Jina la tukio:");
+if(!title?.trim())return;
+
+const date=prompt("Tarehe na muda (mfano 2026-12-30 10:00):");
+const details=prompt("Maelezo mafupi:")||"";
+
+const {error}=await db.from("ayofy_events").insert({
+title:title.trim(),event_date:date||null,details,created_by:user.id
+});
+
+if(error)alert(error.message);
+loadEvents();
+}
+
+async function loadEvents(){
+const box=document.getElementById("eventList");
+if(!box)return;
+
+const {data,error}=await db.from("ayofy_events")
+.select("*,profiles(username,display_name)")
+.order("created_at",{ascending:false});
+
+if(error){
+box.innerHTML=`<div class="card notice">${esc(error.message)}</div>`;
+return;
+}
+
+box.innerHTML=(data||[]).map(e=>`
+<div class="card">
+<b>${esc(e.title)}</b>
+<p class="small muted">${esc(e.event_date||"Tarehe haijawekwa")} · ${esc(e.details||"")}</p>
+<button class="btn secondary" onclick="reportItem('event','${e.id}')">Ripoti</button>
+</div>
+`).join("")||'<div class="card muted">Hakuna matukio bado.</div>';
+}
+
+async function newListing(){
+const title=prompt("Jina la kitabu/kifaa:");
+if(!title?.trim())return;
+
+const details=prompt("Maelezo na bei (usiweke namba/anwani binafsi):")||"";
+
+const {error}=await db.from("ayofy_market_listings").insert({
+title:title.trim(),details,created_by:user.id
+});
+
+if(error)alert(error.message);
+loadMarket();
+}
+
+async function loadMarket(){
+const box=document.getElementById("marketList");
+if(!box)return;
+
+const {data,error}=await db.from("ayofy_market_listings")
+.select("*,profiles(username,display_name)")
+.order("created_at",{ascending:false});
+
+if(error){
+box.innerHTML=`<div class="card notice">${esc(error.message)}</div>`;
+return;
+}
+
+box.innerHTML=(data||[]).map(e=>`
+<div class="card">
+<b>${esc(e.title)}</b>
+<p class="small muted">${esc(e.details||"")}</p>
+<div class="small muted">Imewekwa na ${esc(e.profiles?.display_name||e.profiles?.username||"Mwanafunzi")}</div>
+</div>
+`).join("")||'<div class="card muted">Hakuna matangazo bado.</div>';
+}
+
+async function reportItem(type,id){
+const reason=prompt("Eleza kwa kifupi sababu ya kuripoti:");
+if(!reason?.trim())return;
+
+const {error}=await db.from("ayofy_reports").insert({
+reporter_id:user.id,item_type:type,item_id:id,reason:reason.trim()
+});
+
+alert(error?error.message:"Ripoti imetumwa kwa usimamizi.");
+}
+
+async function messageUser(id){
+const {data,error}=await db.rpc("ayofy_start_chat",{target_user:id});
+if(error)return alert(error.message);
+
+go("chats");
+loadChats();
+alert("Mazungumzo yameanzishwa.");
+}
+
+async function startChat(){
+const username=document.getElementById("chatSearch").value.trim().replace("@","");
+const {data,error}=await db.from("profiles")
+.select("id").eq("username",username).maybeSingle();
+
+if(error||!data)return alert("Username haijapatikana.");
+await messageUser(data.id);
+}
 
 async function loadChats(){
- const list=document.getElementById("chatList");
- list.innerHTML='<div class="empty">Inapakia mazungumzo...</div>';
+const box=document.getElementById("chatList");
+if(!box)return;
 
- const {data:memberships,error}=await db
-  .from("conversation_members")
-  .select("conversation_id,user_id,conversations(id,name,type,created_at)")
-  .eq("user_id",user.id);
+const {data,error}=await db.from("ayofy_chat_members")
+.select("chat_id,ayofy_chats(id,title,ayofy_chat_messages(body,created_at))")
+.eq("user_id",user.id);
 
- if(error){
-  console.error("Chat memberships:",error);
-  list.innerHTML='<div class="empty">Imeshindwa kupakia chats. Angalia ruhusa za Supabase.</div>';
-  return;
- }
-
- const conversationMap=new Map();
-
- for(const item of (memberships||[])){
-  if(item.conversations){
-   conversationMap.set(item.conversation_id,{
-    ...item.conversations,
-    otherProfile:null
-   });
-  }
- }
-
- const conversationIds=[...conversationMap.keys()];
-
- if(conversationIds.length){
-  const {data:allMembers,error:memberError}=await db
-   .from("conversation_members")
-   .select("conversation_id,user_id")
-   .in("conversation_id",conversationIds);
-
-  if(memberError){
-   console.error("Other chat members:",memberError);
-  }else{
-   const otherIds=[...new Set(
-    (allMembers||[])
-     .filter(m=>m.user_id!==user.id)
-     .map(m=>m.user_id)
-   )];
-
-   if(otherIds.length){
-    const {data:otherProfiles,error:profileError}=await db
-     .from("profiles")
-     .select("id,username,display_name,avatar_url")
-     .in("id",otherIds);
-
-    if(profileError){
-     console.error("Other profiles:",profileError);
-    }else{
-     const profileMap=new Map(
-      (otherProfiles||[]).map(p=>[p.id,p])
-     );
-
-     for(const member of (allMembers||[])){
-      if(member.user_id!==user.id){
-       const chat=conversationMap.get(member.conversation_id);
-       if(chat&&!chat.otherProfile){
-        chat.otherProfile=profileMap.get(member.user_id)||null;
-       }
-      }
-     }
-    }
-   }
-  }
- }
-
- chats=[...conversationMap.values()];
- renderChats();
+if(error){
+box.innerHTML=`<div class="notice">${esc(error.message)}</div>`;
+return;
 }
 
-function chatDisplayName(chat){
- if(chat.type==="group")return chat.name||"AYOFY Group";
-
- return chat.otherProfile?.display_name||
-        chat.otherProfile?.username||
-        chat.name||
-        "AYOFY User";
+box.innerHTML=(data||[]).map(m=>`
+<div class="person">
+<div class="grow"><b>${esc(m.ayofy_chats?.title||"Chat")}</b></div>
+<button class="btn secondary" onclick="openChat('${m.chat_id}')">Fungua</button>
+</div>
+`).join("")||'<p class="muted small">Bado huna mazungumzo. Tafuta mwanafunzi kwenye Find.</p>';
 }
 
-function renderChats(){
- const list=document.getElementById("chatList");
- list.innerHTML="";
+async function openChat(id){
+activeChat=id;
+document.getElementById("chatRoom").classList.remove("hidden");
+await refreshChat();
 
- chats.forEach(chat=>{
-  const el=document.createElement("div");
-  el.className="person"+(currentChat?.id===chat.id?" selected":"");
+if(chatChannel)db.removeChannel(chatChannel);
 
-  const name=chatDisplayName(chat);
-  const picture=chat.type==="group"?"":chat.otherProfile?.avatar_url||"";
-
-  el.appendChild(makeAvatar(picture,name));
-
-  const info=document.createElement("div");
-  info.className="person-info";
-
-  const title=document.createElement("div");
-  title.className="person-name";
-  title.textContent=name;
-
-  const last=document.createElement("div");
-  last.className="person-last";
-  last.textContent=chat.type==="group"?"Group conversation":"Mazungumzo";
-
-  info.append(title,last);
-  el.appendChild(info);
-
-  el.onclick=()=>openChat(chat);
-  list.appendChild(el);
- });
-
- if(!chats.length){
-  list.innerHTML='<div class="empty">Hakuna mazungumzo. Bonyeza + kuanza.</div>';
- }
+chatChannel=db.channel("ayofy-chat-"+id)
+.on("postgres_changes",{
+event:"INSERT",
+schema:"public",
+table:"ayofy_chat_messages",
+filter:"chat_id=eq."+id
+},refreshChat).subscribe();
 }
 
-function filterChats(){
- const q=document.getElementById("search").value.toLowerCase();
+async function refreshChat(){
+if(!activeChat)return;
 
- document.querySelectorAll(".person").forEach(person=>{
-  person.style.display=person.textContent.toLowerCase().includes(q)?"flex":"none";
- });
+const {data,error}=await db.from("ayofy_chat_messages")
+.select("*").eq("chat_id",activeChat).order("created_at");
+
+const box=document.getElementById("chatMessages");
+
+if(error){box.textContent=error.message;return;}
+
+box.innerHTML=(data||[]).map(m=>`
+<div class="comment">
+<b>${m.sender_id===user.id?"Wewe":"Mwanafunzi"}:</b> ${esc(m.body)}
+</div>
+`).join("");
+
+box.scrollTop=box.scrollHeight;
 }
 
-async function openChat(chat){
- currentChat=chat;
- document.getElementById("main").classList.add("mobile-open");
+async function sendChat(){
+const body=document.getElementById("chatInput").value.trim();
+if(!body||!activeChat)return;
 
- const name=chatDisplayName(chat);
- document.getElementById("mainTitle").textContent=name;
- document.getElementById("mainSub").textContent=
-  chat.type==="group"?"Group":"AYOFY conversation";
+const {error}=await db.from("ayofy_chat_messages").insert({
+chat_id:activeChat,sender_id:user.id,body
+});
 
- const oldAvatar=document.getElementById("activeAvatar");
- const newAvatar=makeAvatar(
-  chat.type==="group"?"":chat.otherProfile?.avatar_url||"",
-  name
- );
- newAvatar.id="activeAvatar";
- oldAvatar.replaceWith(newAvatar);
-
- document.getElementById("composer").classList.remove("hidden");
- document.getElementById("content").innerHTML=
-  '<div class="messages" id="messages"></div>';
-
- renderChats();
- await loadMessages();
-
- if(messageChannel){
-  await db.removeChannel(messageChannel);
- }
-
- messageChannel=db.channel("messages-"+chat.id)
-  .on("postgres_changes",{
-   event:"INSERT",
-   schema:"public",
-   table:"messages",
-   filter:"conversation_id=eq."+chat.id
-  },payload=>{
-   addMessage(payload.new);
-   if(payload.new.sender_id!==user.id)markOneRead(payload.new.id);
-  })
-  .subscribe();
-
- await markMessagesRead();
+if(error)alert(error.message);
+else{
+document.getElementById("chatInput").value="";
+refreshChat();
+}
 }
 
-async function loadMessages(){
- const {data,error}=await db.from("messages")
-  .select("*")
-  .eq("conversation_id",currentChat.id)
-  .order("created_at",{ascending:true})
-  .limit(100);
-
- if(error){
-  console.error("Messages:",error);
-  return;
- }
-
- const box=document.getElementById("messages");
- if(!box)return;
- box.innerHTML="";
-
- for(const message of (data||[])){
-  addMessage(message);
-  if(message.sender_id!==user.id)markOneRead(message.id);
- }
+function closeChat(){
+activeChat=null;
+document.getElementById("chatRoom").classList.add("hidden");
+if(chatChannel)db.removeChannel(chatChannel);
 }
 
-function addMessage(message){
- const box=document.getElementById("messages");
- if(!box||document.querySelector('[data-mid="'+message.id+'"]'))return;
+async function newShort(){
+const f=document.createElement("input");
+f.type="file";
+f.accept="video/*";
 
- const el=document.createElement("div");
- el.className="bubble"+(message.sender_id===user.id?" mine":"");
- el.dataset.mid=message.id;
+f.onchange=async()=>{
+const file=f.files[0];
+if(!file)return;
 
- if(message.media_url){
-  if(/\.(mp4|webm|mov)(\?|$)/i.test(message.media_url)){
-   const video=document.createElement("video");
-   video.src=message.media_url;
-   video.controls=true;
-   el.appendChild(video);
-  }else{
-   const image=document.createElement("img");
-   image.src=message.media_url;
-   image.alt="Media";
-   el.appendChild(image);
-  }
- }
+try{
+const url=await uploadToBucket(file,"ayofy-media");
+const caption=prompt("Maelezo ya video:")||"";
 
- if(message.body){
-  const p=document.createElement("div");
-  p.textContent=message.body;
-  el.appendChild(p);
- }
+const {error}=await db.from("ayofy_shorts").insert({
+user_id:user.id,video_url:url,caption
+});
 
- const small=document.createElement("small");
- small.textContent=new Date(message.created_at).toLocaleTimeString([],{
-  hour:"2-digit",minute:"2-digit"
- });
+if(error)throw error;
+loadShorts();
+}catch(e){alert(e.message);}
+};
 
- if(message.sender_id===user.id){
-  const ticks=document.createElement("span");
-  ticks.textContent=" ✓";
-  small.appendChild(ticks);
- }
-
- el.appendChild(small);
- box.appendChild(el);
- box.scrollTop=box.scrollHeight;
+f.click();
 }
 
-async function sendMessage(){
- if(!currentChat)return;
+async function loadShorts(){
+const box=document.getElementById("shortList");
+if(!box)return;
 
- const input=document.getElementById("messageInput");
- const body=input.value.trim();
- if(!body)return;
+const {data,error}=await db.from("ayofy_shorts")
+.select("*,profiles(username,display_name)")
+.order("created_at",{ascending:false})
+.limit(30);
 
- input.value="";
-
- const {error}=await db.from("messages").insert({
-  conversation_id:currentChat.id,
-  sender_id:user.id,
-  body
- });
-
- if(error){
-  alert(error.message);
-  input.value=body;
- }
+if(error){
+box.innerHTML=`<div class="card notice">${esc(error.message)}</div>`;
+return;
 }
 
-async function markOneRead(id){
- const {error}=await db.from("message_reads").upsert(
-  {message_id:id,user_id:user.id},
-  {onConflict:"message_id,user_id",ignoreDuplicates:true}
- );
- if(error)console.error("Read receipt:",error);
+box.innerHTML=(data||[]).map(s=>`
+<div class="card">
+<b>${esc(s.profiles?.display_name||s.profiles?.username||"Mwanafunzi")}</b>
+<p>${esc(s.caption||"")}</p>
+<video class="postmedia" controls src="${esc(s.video_url)}"></video>
+</div>
+`).join("")||'<div class="card muted">Hakuna Shorts bado.</div>';
 }
-
-async function markMessagesRead(){
- const {data,error}=await db.from("messages")
-  .select("id")
-  .eq("conversation_id",currentChat.id)
-  .neq("sender_id",user.id);
-
- if(error)return;
-
- for(const message of (data||[])){
-  await markOneRead(message.id);
- }
-}
-
-async function uploadChatMedia(input){
- const file=input.files[0];
- if(!file||!currentChat)return;
-
- const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"");
- const path=user.id+"/"+crypto.randomUUID()+"-"+safeName;
-
- const {error}=await db.storage.from("chat-media").upload(path,file);
- if(error){alert(error.message);return}
-
- const {data}=db.storage.from("chat-media").getPublicUrl(path);
-
- const result=await db.from("messages").insert({
-  conversation_id:currentChat.id,
-  sender_id:user.id,
-  body:file.name,
-  media_url:data.publicUrl
- });
-
- if(result.error)alert(result.error.message);
- input.value="";
-}
-
-/* PROFILE */
-
-async function renderProfile(el){
- await loadProfile();
- updateMyAvatar();
-
- const name=profile?.display_name||profile?.username||"AYOFY User";
- const picture=profile?.avatar_url||"";
-
- el.innerHTML=`
-  <h2 class="section-title">My Profile</h2>
-  <p class="section-desc">Simamia akaunti yako ya AYOFY.</p>
-  <div class="profile-card">
-   <img id="profileImage" class="profile-picture"
-    src="${picture?escapeHtml(picture):'https://placehold.co/125x125/17231d/20d69a?text=AYO'}">
-   <h3>${escapeHtml(name)}</h3>
-   <p>${escapeHtml(user.email)}</p>
-   <label class="upload-label">Badilisha picha
-    <input type="file" accept="image/*" hidden onchange="uploadProfilePicture(this)">
-   </label>
-   <p id="pictureMessage"></p>
-  </div>`;
-}
-
-async function uploadProfilePicture(input){
- const file=input.files[0];
- if(!file)return;
-
- const msg=document.getElementById("pictureMessage");
-
- if(!file.type.startsWith("image/")){
-  msg.textContent="Chagua picha pekee.";
-  return;
- }
- if(file.size>5*1024*1024){
-  msg.textContent="Picha iwe chini ya 5MB.";
-  return;
- }
-
- msg.textContent="Inapakia picha...";
-
- const extension=(file.name.split(".").pop()||"jpg")
-  .replace(/[^a-zA-Z0-9]/g,"");
-
- const path=user.id+"/"+crypto.randomUUID()+"."+extension;
-
- const {error:uploadError}=await db.storage.from("avatars").upload(path,file);
-
- if(uploadError){
-  msg.textContent=uploadError.message;
-  return;
- }
-
- const {data}=db.storage.from("avatars").getPublicUrl(path);
-
- const {error:updateError}=await db.from("profiles")
-  .update({avatar_url:data.publicUrl})
-  .eq("id",user.id);
-
- if(updateError){
-  msg.textContent=updateError.message;
-  return;
- }
-
- profile.avatar_url=data.publicUrl;
- updateMyAvatar();
-
- const img=document.getElementById("profileImage");
- if(img)img.src=data.publicUrl;
-
- msg.textContent="Picha imehifadhiwa vizuri!";
-
- input.value="";
-
- // Refresh chats after profile update
- await loadChats();
-}
-
-/* NOTIFICATIONS */
 
 async function loadNotifications(){
- const {data,error}=await db.from("notifications")
-  .select("*")
-  .eq("user_id",user.id)
-  .order("created_at",{ascending:false})
-  .limit(50);
+go("notifications");
 
- if(error){
-  console.error("Notifications:",error.message);
-  return;
- }
+const {data,error}=await db.from("notifications")
+.select("*")
+.eq("user_id",user.id)
+.order("created_at",{ascending:false})
+.limit(40);
 
- notifications=data||[];
- renderNotifications();
+const box=document.getElementById("notificationList");
+
+box.innerHTML=error
+?esc(error.message)
+:(data||[]).map(n=>`
+<div class="comment">
+${esc(n.body||"Taarifa mpya")}
+<span class="small muted">${new Date(n.created_at).toLocaleString()}</span>
+</div>
+`).join("")||"Hakuna taarifa mpya.";
 }
 
-function renderNotifications(){
- const list=document.getElementById("notificationList");
- const badge=document.getElementById("notificationCount");
+function logout(){db.auth.signOut();}
 
- const unread=notifications.filter(n=>!n.is_read).length;
- badge.textContent=unread>99?"99+":unread;
- badge.classList.toggle("hidden",unread===0);
-
- list.innerHTML="";
-
- if(!notifications.length){
-  list.innerHTML='<div class="empty">Huna taarifa mpya.</div>';
-  return;
- }
-
- notifications.forEach(n=>{
-  const row=document.createElement("div");
-  row.className="notification-item"+(!n.is_read?" unread":"");
-
-  const info=document.createElement("div");
-  info.style.flex="1";
-
-  const p=document.createElement("p");
-  p.textContent=n.body||"Umetumiwa ujumbe mpya";
-
-  const small=document.createElement("small");
-  small.textContent=new Date(n.created_at).toLocaleString();
-
-  info.append(p,small);
-  row.append(info);
-  row.onclick=()=>openNotification(n);
-  list.append(row);
- });
+function boot(){
+db.auth.getSession().then(({data})=>{
+if(data.session){
+user=data.session.user;
+enter();
 }
+});
 
-function toggleNotifications(){
- const panel=document.getElementById("notificationPanel");
- panel.classList.toggle("open");
-
- if(panel.classList.contains("open"))loadNotifications();
+db.auth.onAuthStateChange((_e,s)=>{
+if(s&&!user){
+user=s.user;
+enter();
+}else if(!s&&user){
+user=null;
+location.reload();
 }
-
-async function markAllRead(){
- const {error}=await db.from("notifications")
-  .update({is_read:true})
-  .eq("user_id",user.id)
-  .eq("is_read",false);
-
- if(error){alert(error.message);return}
- await loadNotifications();
-}
-
-async function openNotification(n){
- if(!n.is_read){
-  const {error}=await db.from("notifications")
-   .update({is_read:true})
-   .eq("id",n.id)
-   .eq("user_id",user.id);
-
-  if(error)console.error(error);
- }
-
- document.getElementById("notificationPanel").classList.remove("open");
- await loadNotifications();
-
- let chat=chats.find(c=>c.id===n.conversation_id);
-
- if(!chat){
-  await loadChats();
-  chat=chats.find(c=>c.id===n.conversation_id);
- }
-
- if(chat)openChat(chat);
-}
-
-function setupNotificationRealtime(){
- if(notificationChannel)db.removeChannel(notificationChannel);
-
- notificationChannel=db.channel("notifications-"+user.id)
-  .on("postgres_changes",{
-   event:"INSERT",
-   schema:"public",
-   table:"notifications",
-   filter:"user_id=eq."+user.id
-  },loadNotifications)
-  .subscribe();
-}
-
-/* NEW CHAT */
-
-function newChat(){
- showModal(`
-  <h2>Anza mazungumzo</h2>
-  <input class="field" id="targetUser" placeholder="Username">
-  <button class="primary" onclick="findUser()">Tafuta</button>
-  <button class="secondary" onclick="closeModal()">Funga</button>
- `);
-}
-
-async function findUser(){
- const name=document.getElementById("targetUser").value.trim().replace("@","");
-
- const {data,error}=await db.from("profiles")
-  .select("id,username,display_name,avatar_url")
-  .eq("username",name)
-  .maybeSingle();
-
- if(error||!data){
-  alert("Mtumiaji hajapatikana.");
-  return;
- }
-
- if(data.id===user.id){
-  alert("Huwezi kuanzisha chat na wewe mwenyewe.");
-  return;
- }
-
- const {data:chatId,error:rpcError}=await db.rpc(
-  "start_direct_chat",
-  {target_user:data.id}
- );
-
- if(rpcError){
-  alert(rpcError.message);
-  return;
- }
-
- closeModal();
- await loadChats();
-
- const chat=chats.find(c=>c.id===chatId);
- if(chat)openChat(chat);
-}
-
-/* NAVIGATION */
-
-function showSection(section,button){
- document.querySelectorAll(".nav button")
-  .forEach(b=>b.classList.remove("active"));
-
- if(button)button.classList.add("active");
-
- document.getElementById("main").classList.add("mobile-open");
- document.getElementById("composer").classList.add("hidden");
-
- currentChat=null;
-
- const el=document.getElementById("content");
-
- document.getElementById("mainTitle").textContent=section.toUpperCase();
- document.getElementById("mainSub").textContent="AYOFY";
-
- const active=document.getElementById("activeAvatar");
- active.textContent="A";
- active.innerHTML="A";
-
- if(section==="chats"){
-  el.innerHTML='<div class="welcome"><strong>✳</strong><h2>AYOFY Chats</h2><p>Chagua mazungumzo.</p></div>';
- }
-
- if(section==="profile")renderProfile(el);
-
- if(section==="groups"){
-  el.innerHTML=`
-   <h2 class="section-title">Groups</h2>
-   <p class="section-desc">Jumuiya zako.</p>
-   <button class="primary" onclick="createGroup()">＋ Tengeneza group</button>
-  `;
- }
-
- if(section==="status"){
-  el.innerHTML=`
-   <h2 class="section-title">Status</h2>
-   <p class="section-desc">Shiriki kinachoendelea.</p>
-   <button class="primary" onclick="uploadStatus()">＋ Weka status</button>
-  `;
- }
-
- if(section==="settings"){
-  el.innerHTML=`
-   <h2 class="section-title">Settings</h2>
-   <div class="card">
-    <h3>AYOFY account</h3>
-    <p>Simamia akaunti yako.</p>
-    <button class="secondary" onclick="logout()">Toka kwenye akaunti</button>
-   </div>
-  `;
- }
-}
-
-function createGroup(){
- showModal(`
-  <h2>Tengeneza group</h2>
-  <input id="groupName" class="field" placeholder="Jina la group">
-  <button class="primary" onclick="saveGroup()">Tengeneza</button>
- `);
-}
-
-async function saveGroup(){
- const name=document.getElementById("groupName").value.trim();
- if(!name)return;
-
- const {data,error}=await db.from("conversations")
-  .insert({name,type:"group",created_by:user.id})
-  .select()
-  .single();
-
- if(error){alert(error.message);return}
-
- const result=await db.from("conversation_members")
-  .insert({conversation_id:data.id,user_id:user.id});
-
- if(result.error){alert(result.error.message);return}
-
- closeModal();
- await loadChats();
- openChat(data);
-}
-
-function uploadStatus(){
- const input=document.createElement("input");
- input.type="file";
- input.accept="image/*,video/*";
-
- input.onchange=async()=>{
-  const file=input.files[0];
-  if(!file)return;
-
-  const path=user.id+"/"+crypto.randomUUID()+"-"+file.name;
-
-  const {error}=await db.storage.from("status-media").upload(path,file);
-  if(error){alert(error.message);return}
-
-  const {data}=db.storage.from("status-media").getPublicUrl(path);
-
-  const result=await db.from("statuses").insert({
-   user_id:user.id,
-   media_url:data.publicUrl
-  });
-
-  alert(result.error?result.error.message:"Status imewekwa.");
- };
-
- input.click();
-}
-
-function showModal(html){
- document.getElementById("modalBox").innerHTML=html;
- document.getElementById("modal").style.display="grid";
+});
 }
 
 function closeModal(){
- document.getElementById("modal").style.display="none";
+document.getElementById("modal").classList.remove("open");
 }
-
-function closeMobile(){
- document.getElementById("main").classList.remove("mobile-open");
-}
-
-function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
-
-async function logout(){
- await db.auth.signOut();
-}
-
-document.addEventListener("click",e=>{
- const panel=document.getElementById("notificationPanel");
- if(!panel.contains(e.target)&&!e.target.closest(".actions")){
-  panel.classList.remove("open");
- }
-});
 
 boot();
 </script>
