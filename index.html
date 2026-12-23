@@ -4,645 +4,1125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AYOFY | Student Network</title>
-<meta name="theme-color" content="#0c281b">
+<title>AYOFY | Connect Your World</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root{
- --green:#147d45;
- --green2:#21a35d;
- --lime:#b7ed75;
- --dark:#102c20;
- --bg:#f2f7f1;
- --white:#fff;
- --muted:#7c9182;
- --border:#e5eee5;
- --shadow:0 12px 35px rgba(23,65,40,.08);
+:root {
+  --glass: rgba(255,255,255,.13);
+  --glass-border: rgba(255,255,255,.25);
+  --white: #fff;
+  --muted: rgba(255,255,255,.75);
+  --green: #9cffc2;
+  --dark: #071b17;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- font-family:Inter,Arial,sans-serif;
- background:var(--bg);
- color:var(--dark);
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer;border:0}
-.app{min-height:100vh}
-
-/* HEADER */
-header{
- height:76px;
- background:#fff;
- border-bottom:1px solid var(--border);
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 5%;
- position:sticky;
- top:0;
- z-index:20;
-}
-.brand{
- display:flex;
- align-items:center;
- gap:11px;
- font-weight:900;
- font-size:25px;
- color:var(--green);
-}
-.logo{
- width:43px;height:43px;
- border-radius:15px;
- background:linear-gradient(135deg,#0d6739,#a5e85f);
- display:grid;place-items:center;
- color:white;font-size:23px;
-}
-.search{
- width:min(400px,35vw);
- background:#f2f7f2;
- border-radius:30px;
- padding:12px 18px;
- display:flex;
- gap:10px;
-}
-.search input{
- border:0;outline:0;background:transparent;width:100%;
-}
-.header-right{display:flex;align-items:center;gap:17px}
-.circle{
- width:42px;height:42px;border-radius:50%;
- background:#edf5ed;display:grid;place-items:center;
- font-size:19px;
-}
-.avatar{
- width:40px;height:40px;border-radius:50%;
- background:linear-gradient(135deg,#c3ef91,#23824a);
- display:grid;place-items:center;color:#fff;font-weight:800;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* LAYOUT */
-.layout{
- max-width:1450px;
- margin:auto;
- padding:25px 3%;
- display:grid;
- grid-template-columns:230px minmax(0,1fr) 260px;
- gap:23px;
-}
-.sidebar,.rightbar{
- position:sticky;top:100px;
- height:max-content;
-}
-.side-card,.right-card{
- background:white;
- border:1px solid var(--border);
- border-radius:20px;
- padding:17px;
- box-shadow:var(--shadow);
-}
-.profile-mini{
- display:flex;align-items:center;gap:12px;
- padding:8px 4px 18px;
- border-bottom:1px solid var(--border);
-}
-.profile-mini small{color:var(--muted)}
-.nav-title{
- font-size:10px;color:var(--muted);
- font-weight:800;letter-spacing:1.4px;
- margin:20px 9px 9px;
-}
-.nav{
- display:flex;align-items:center;gap:13px;
- width:100%;padding:12px 13px;
- border-radius:12px;background:transparent;
- color:#617568;text-align:left;
- font-weight:650;margin:3px 0;
- transition:.2s;
-}
-.nav:hover,.nav.active{
- background:#e8f5e8;color:var(--green);
-}
-.nav span{font-size:19px;width:22px}
-.nav.active{box-shadow:inset 3px 0 var(--green)}
-.online-dot{
- width:8px;height:8px;border-radius:50%;
- background:#31c46a;display:inline-block;
+body {
+  font-family: 'Inter', sans-serif;
+  color: white;
+  min-height: 100vh;
+  background: #071b17;
+  overflow-x: hidden;
 }
 
-/* MAIN */
-.main{min-width:0}
-.hero{
- min-height:290px;
- border-radius:25px;
- overflow:hidden;
- position:relative;
- padding:35px;
- color:white;
- display:flex;
- align-items:center;
- background:
- linear-gradient(90deg,rgba(5,37,23,.90),rgba(8,55,33,.25)),
- url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1500&q=85') center/cover;
- box-shadow:var(--shadow);
-}
-.hero:after{
- content:"";
- position:absolute;inset:0;
- background:linear-gradient(0deg,rgba(5,35,20,.2),transparent);
- pointer-events:none;
-}
-.hero-content{position:relative;z-index:1;max-width:520px}
-.hero-tag{
- display:inline-block;
- background:#ffffff25;
- border:1px solid #ffffff55;
- padding:8px 13px;border-radius:30px;
- font-size:12px;margin-bottom:17px;
-}
-.hero h1{
- font-size:clamp(30px,4vw,45px);
- line-height:1.1;font-weight:900;
- margin-bottom:13px;
-}
-.hero p{color:#e1f2e5;line-height:1.7}
-.primary{
- margin-top:22px;padding:13px 20px;
- border-radius:30px;
- background:var(--lime);
- color:#174426;font-weight:800;
-}
-.hero-bottom{
- position:absolute;bottom:20px;right:22px;
- font-size:12px;color:white;z-index:2;
+/* FULL SCREEN BACKGROUND IMAGE */
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    linear-gradient(120deg, rgba(2,20,16,.72), rgba(3,25,20,.30), rgba(0,0,0,.65)),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=90")
+    center center / cover no-repeat;
+  animation: backgroundMove 25s ease-in-out infinite alternate;
 }
 
-/* QUICK SERVICES */
-.section-head{
- display:flex;justify-content:space-between;
- align-items:center;margin:27px 0 15px;
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.12), rgba(0,0,0,.35));
 }
-.section-head h2{font-size:19px;font-weight:850}
-.section-head small{color:var(--green);font-weight:700}
-.services{
- display:grid;
- grid-template-columns:repeat(6,minmax(0,1fr));
- gap:11px;
-}
-.service{
- background:white;border:1px solid var(--border);
- border-radius:17px;padding:17px 8px;
- text-align:center;transition:.25s;
-}
-.service:hover{
- transform:translateY(-5px);
- box-shadow:var(--shadow);
- border-color:#b4dcb7;
-}
-.service-icon{
- width:43px;height:43px;border-radius:14px;
- margin:0 auto 10px;
- display:grid;place-items:center;
- background:#eaf6e9;font-size:21px;
-}
-.service strong{font-size:11px;display:block}
-.service small{font-size:9px;color:var(--muted)}
 
-/* POSTS */
-.composer,.post{
- background:white;border:1px solid var(--border);
- border-radius:19px;padding:18px;
- margin-bottom:15px;
+@keyframes backgroundMove {
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
 }
-.composer-row{display:flex;gap:12px;align-items:center}
-.composer input{
- flex:1;border:0;outline:0;
- background:#f3f7f3;border-radius:30px;
- padding:14px 17px;
-}
-.composer-actions{
- display:flex;justify-content:space-between;
- border-top:1px solid var(--border);
- margin-top:15px;padding-top:13px;
-}
-.action{
- background:transparent;color:#667b6d;
- font-size:12px;font-weight:700;padding:7px;
-}
-.post-top{display:flex;align-items:center;gap:11px}
-.post-user{flex:1}
-.post-user strong{font-size:13px}
-.post-user small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.post-text{font-size:13px;line-height:1.8;margin:17px 0}
-.post-image{
- width:100%;max-height:320px;object-fit:cover;
- border-radius:14px;
-}
-.post-actions{
- display:flex;gap:20px;border-top:1px solid var(--border);
- padding-top:13px;margin-top:13px;
-}
-.post-actions button{background:none;color:#718477;font-size:12px}
 
-/* RIGHT BAR */
-.right-card{margin-bottom:16px}
-.right-card h3{font-size:14px;margin-bottom:15px}
-.friend{
- display:flex;align-items:center;gap:10px;
- margin:13px 0;font-size:12px;
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: rgba(2, 15, 12, .18);
+  backdrop-filter: blur(1px);
 }
-.friend-info{flex:1}
-.friend-info small{display:block;color:var(--muted);margin-top:4px}
-.follow{
- background:#e8f5e8;color:var(--green);
- padding:8px 11px;border-radius:20px;
- font-size:10px;font-weight:800;
-}
-.trend{
- border-bottom:1px solid var(--border);
- padding:11px 0;font-size:12px;
-}
-.trend:last-child{border:0}
-.trend small{display:block;color:var(--muted);margin-top:5px}
 
-/* FOOTER */
-footer{
- text-align:center;color:var(--muted);
- padding:30px;font-size:11px;
+/* GLASS */
+.glass {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.23);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.18);
+}
+
+/* TOP NAVIGATION */
+.topbar {
+  width: 100%;
+  min-height: 78px;
+  padding: 14px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(5,25,20,.35);
+  border-bottom: 1px solid rgba(255,255,255,.17);
+  backdrop-filter: blur(25px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: #073b29;
+  background: linear-gradient(135deg,#b7ffd1,#55e89a);
+  box-shadow: 0 5px 25px rgba(80,255,160,.25);
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.nav {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.nav button {
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,.78);
+  padding: 11px 14px;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.nav button:hover,
+.nav button.active {
+  color: white;
+  background: rgba(255,255,255,.16);
+}
+
+.nav button i {
+  margin-right: 6px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.circle-btn {
+  height: 42px;
+  width: 42px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass);
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  backdrop-filter: blur(15px);
+}
+
+.avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,.75);
+}
+
+/* MAIN LAYOUT */
+.container {
+  width: min(1400px, 92%);
+  margin: 30px auto 60px;
+}
+
+.hero {
+  min-height: 350px;
+  padding: 55px 6%;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(90deg,rgba(2,20,15,.64),rgba(2,20,15,.05)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=90")
+    center 50% / cover;
+  border: 1px solid rgba(255,255,255,.27);
+  box-shadow: 0 25px 70px rgba(0,0,0,.25);
+}
+
+.hero-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 15px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.17);
+  border: 1px solid rgba(255,255,255,.3);
+  backdrop-filter: blur(15px);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(38px,6vw,68px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #a7ffca;
+}
+
+.hero p {
+  color: rgba(255,255,255,.85);
+  line-height: 1.8;
+  font-size: 15px;
+  max-width: 500px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,.3);
+  transition: .25s;
+}
+
+.primary-btn {
+  color: #073b29;
+  background: linear-gradient(135deg,#c1ffda,#6af0a5);
+}
+
+.secondary-btn {
+  color: white;
+  background: rgba(255,255,255,.13);
+  backdrop-filter: blur(15px);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* SECTION HEADINGS */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 35px 0 17px;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.section-heading p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.view-all {
+  color: #b8ffd0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* SERVICES */
+.services {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 14px;
+}
+
+.service {
+  min-height: 125px;
+  border-radius: 20px;
+  padding: 19px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.service:hover {
+  transform: translateY(-6px);
+  background: rgba(255,255,255,.23);
+}
+
+.service-icon {
+  height: 48px;
+  width: 48px;
+  margin: 0 auto 13px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  color: #baffd2;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+.service h3 {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* CONTENT GRID */
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 310px;
+  gap: 22px;
+  align-items: start;
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.post {
+  padding: 21px;
+  border-radius: 23px;
+  overflow: hidden;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.post-avatar {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.6);
+}
+
+.post-user {
+  flex: 1;
+}
+
+.post-user h3 {
+  font-size: 13px;
+}
+
+.post-user p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.more {
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.post-text {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 17px 0;
+  color: rgba(255,255,255,.92);
+}
+
+.post-image {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  display: block;
+  border-radius: 17px;
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  padding-top: 16px;
+  margin-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.16);
+}
+
+.post-actions button {
+  background: none;
+  border: 0;
+  color: rgba(255,255,255,.83);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.post-actions button i {
+  font-size: 16px;
+  margin-right: 6px;
+}
+
+.post-actions button.liked {
+  color: #ff91a8;
+}
+
+/* RIGHT SIDEBAR */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.side-card {
+  padding: 21px;
+  border-radius: 22px;
+}
+
+.side-card h3 {
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.friend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.friend img {
+  width: 39px;
+  height: 39px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.friend-info {
+  flex: 1;
+}
+
+.friend-info strong {
+  font-size: 11px;
+  display: block;
+}
+
+.friend-info small {
+  font-size: 10px;
+  color: var(--muted);
+  display: block;
+  margin-top: 4px;
+}
+
+.follow-btn {
+  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.15);
+  color: white;
+  padding: 8px 11px;
+  border-radius: 10px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.event {
+  padding: 13px;
+  border-radius: 15px;
+  background: rgba(255,255,255,.09);
+  margin-bottom: 10px;
+}
+
+.event small {
+  color: #b7ffd0;
+  font-size: 10px;
+}
+
+.event h4 {
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* CREATE POST */
+.create-post {
+  padding: 17px;
+  border-radius: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.create-post img {
+  width: 43px;
+  height: 43px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.create-post button {
+  flex: 1;
+  text-align: left;
+  padding: 14px 17px;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.11);
+  color: rgba(255,255,255,.8);
+  cursor: pointer;
 }
 
 /* MODAL */
-.modal{
- display:none;position:fixed;inset:0;
- background:#071d13a8;z-index:50;
- align-items:center;justify-content:center;
- padding:20px;
-}
-.modal.show{display:flex}
-.modal-box{
- width:min(500px,100%);
- background:white;border-radius:22px;padding:23px;
-}
-.modal-box h2{margin-bottom:17px}
-.modal-box textarea{
- width:100%;min-height:130px;
- border:1px solid var(--border);
- border-radius:13px;padding:14px;outline:none;
- resize:vertical;
-}
-.modal-buttons{
- display:flex;justify-content:flex-end;
- gap:10px;margin-top:15px;
-}
-.secondary{
- background:#edf4ed;color:#345b40;
- padding:12px 18px;border-radius:25px;
-}
-.send{
- background:var(--green);color:white;
- padding:12px 20px;border-radius:25px;
- font-weight:800;
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(10px);
 }
 
-/* MOBILE */
-.mobile-nav{display:none}
-@media(max-width:1050px){
- .layout{grid-template-columns:205px minmax(0,1fr)}
- .rightbar{display:none}
- .services{grid-template-columns:repeat(3,1fr)}
+.modal.show {
+  display: flex;
 }
-@media(max-width:650px){
- header{height:65px;padding:0 15px}
- .brand{font-size:21px}
- .search{display:none}
- .layout{display:block;padding:14px 12px 90px}
- .sidebar{display:none}
- .hero{min-height:260px;padding:23px}
- .hero h1{font-size:32px}
- .services{grid-template-columns:repeat(3,1fr);gap:8px}
- .service{padding:13px 4px}
- .service strong{font-size:10px}
- .mobile-nav{
-  display:flex;position:fixed;bottom:0;left:0;right:0;
-  background:white;border-top:1px solid var(--border);
-  justify-content:space-around;padding:10px 3px;
-  z-index:30;
- }
- .mobile-nav button{
-  background:none;color:#718477;
-  font-size:10px;display:grid;gap:4px;
-  justify-items:center;
- }
- .mobile-nav span{font-size:20px}
+
+.modal-box {
+  width: min(480px,100%);
+  padding: 25px;
+  border-radius: 24px;
+  background: rgba(15,45,34,.92);
+  border: 1px solid rgba(255,255,255,.25);
+  box-shadow: 0 20px 70px rgba(0,0,0,.4);
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-top h2 {
+  font-size: 19px;
+}
+
+.close {
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.modal textarea {
+  width: 100%;
+  min-height: 130px;
+  resize: vertical;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 14px;
+  padding: 15px;
+  background: rgba(255,255,255,.1);
+  color: white;
+  outline: none;
+  font-family: inherit;
+}
+
+.modal textarea::placeholder {
+  color: rgba(255,255,255,.65);
+}
+
+.modal .primary-btn {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* MOBILE NAV */
+.mobile-nav {
+  display: none;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px 15px 100px;
+  color: rgba(255,255,255,.65);
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px) {
+  .services {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .nav button {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+}
+
+@media(max-width:700px) {
+  .topbar {
+    padding: 12px 4%;
+    min-height: 67px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .container {
+    width: 93%;
+    margin-top: 17px;
+  }
+
+  .hero {
+    min-height: 390px;
+    padding: 35px 23px;
+    border-radius: 24px;
+    background-position: center;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+    letter-spacing: -2px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .services {
+    grid-template-columns: repeat(3,1fr);
+    gap: 9px;
+  }
+
+  .service {
+    min-height: 108px;
+    padding: 15px 6px;
+  }
+
+  .service h3 {
+    font-size: 10px;
+  }
+
+  .content-grid {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .post {
+    padding: 15px;
+  }
+
+  .post-image {
+    max-height: 350px;
+  }
+
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    z-index: 60;
+    bottom: 12px;
+    left: 4%;
+    width: 92%;
+    padding: 12px 7px;
+    border-radius: 20px;
+    justify-content: space-around;
+    background: rgba(7,35,26,.82);
+    border: 1px solid rgba(255,255,255,.24);
+    backdrop-filter: blur(25px);
+    box-shadow: 0 10px 35px rgba(0,0,0,.3);
+  }
+
+  .mobile-nav button {
+    color: rgba(255,255,255,.75);
+    border: 0;
+    background: none;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .mobile-nav button.active {
+    color: #aaffca;
+  }
+
+  footer {
+    padding-bottom: 110px;
+  }
+}
+
+@media(max-width:380px) {
+  .hero h1 { font-size: 36px; }
+  .service-icon { width: 42px; height: 42px; }
 }
 </style>
 </head>
 
 <body>
-<div class="app">
 
-<header>
- <div class="brand">
-  <div class="logo">🌿</div>
-  AYOFY
- </div>
+<div class="background"></div>
+<div class="overlay"></div>
 
- <div class="search">
-  🔍 <input placeholder="Tafuta marafiki, posts na jamii...">
- </div>
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+    AYO<span>FY</span>
+  </div>
 
- <div class="header-right">
-  <button class="circle" onclick="notifyUser()">🔔</button>
-  <button class="circle" onclick="showPage('Ujumbe')">✉️</button>
-  <div class="avatar">A</div>
- </div>
+  <nav class="nav">
+    <button class="active" onclick="goHome(this)"><i class="fa-solid fa-house"></i> Nyumbani</button>
+    <button onclick="showSection('Marafiki',this)"><i class="fa-solid fa-users"></i> Marafiki</button>
+    <button onclick="showSection('Video',this)"><i class="fa-solid fa-circle-play"></i> Video</button>
+    <button onclick="showSection('Ujumbe',this)"><i class="fa-solid fa-message"></i> Ujumbe</button>
+    <button onclick="showSection('Jamii',this)"><i class="fa-solid fa-earth-africa"></i> Jamii</button>
+  </nav>
+
+  <div class="top-actions">
+    <button class="circle-btn" onclick="showSection('Taarifa',null)" title="Taarifa">
+      <i class="fa-regular fa-bell"></i>
+    </button>
+    <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Profile">
+  </div>
 </header>
 
-<div class="layout">
+<main class="container">
 
-<!-- LEFT SIDEBAR -->
-<aside class="sidebar">
- <div class="side-card">
-  <div class="profile-mini">
-   <div class="avatar">A</div>
-   <div><strong>Karibu AYOFY</strong><br><small>Student Network</small></div>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">
+        <i class="fa-solid fa-globe"></i>
+        KARIBU KWENYE ULIMWENGU WA AYO
+      </div>
+
+      <h1>Connect.<br><span>Discover.</span><br>Belong.</h1>
+
+      <p>
+        Sehemu moja ya kukutana na marafiki, kushiriki mawazo,
+        kugundua vipaji na kuungana na jamii yako.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="primary-btn" onclick="openModal()">
+          <i class="fa-solid fa-plus"></i> Anza kushiriki
+        </button>
+        <button class="secondary-btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+          Gundua AYOFY <i class="fa-solid fa-arrow-down"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-heading" id="services">
+    <div>
+      <h2>Gundua huduma</h2>
+      <p>Vitu mbalimbali unavyoweza kufanya AYOFY</p>
+    </div>
+    <span class="view-all">Explore all <i class="fa-solid fa-arrow-right"></i></span>
   </div>
 
-  <div class="nav-title">MENU KUU</div>
-  <button class="nav active" onclick="showPage('Nyumbani',this)"><span>⌂</span> Nyumbani</button>
-  <button class="nav" onclick="showPage('Marafiki',this)"><span>♧</span> Marafiki</button>
-  <button class="nav" onclick="showPage('Jamii',this)"><span>◉</span> Jamii</button>
-  <button class="nav" onclick="showPage('Ujumbe',this)"><span>✉</span> Ujumbe</button>
+  <section class="services">
+    <div class="service glass" onclick="showSection('Marafiki')">
+      <div class="service-icon"><i class="fa-solid fa-user-group"></i></div>
+      <h3>Marafiki</h3>
+    </div>
 
-  <div class="nav-title">VITU VYA KUFANYA</div>
-  <button class="nav" onclick="showPage('Video',this)"><span>▷</span> Video</button>
-  <button class="nav" onclick="showPage('Masomo',this)"><span>▤</span> Masomo</button>
-  <button class="nav" onclick="showPage('Matukio',this)"><span>▦</span> Matukio</button>
-  <button class="nav" onclick="showPage('Soko',this)"><span>♧</span> Soko</button>
-  <button class="nav" onclick="showPage('Taarifa',this)"><span>♧</span> Taarifa</button>
-  <button class="nav" onclick="showPage('Wasifu',this)"><span>◎</span> Wasifu</button>
- </div>
-</aside>
+    <div class="service glass" onclick="showSection('Video')">
+      <div class="service-icon"><i class="fa-solid fa-play"></i></div>
+      <h3>Video</h3>
+    </div>
 
-<!-- MAIN CONTENT -->
-<main class="main" id="mainContent">
+    <div class="service glass" onclick="showSection('Jamii')">
+      <div class="service-icon"><i class="fa-solid fa-people-group"></i></div>
+      <h3>Jamii</h3>
+    </div>
 
-<section class="hero" id="hero">
- <div class="hero-content">
-  <div class="hero-tag">🌱 PAMOJA TUNAKUA</div>
-  <h1>Karibu AYOFY.<br>Ungana na dunia yako.</h1>
-  <p>Jifunze, shiriki mawazo, pata marafiki na jenga maisha bora kupitia jamii ya AYOFY.</p>
-  <button class="primary" onclick="document.getElementById('composer').scrollIntoView({behavior:'smooth'})">
-   Anza kushiriki →
-  </button>
- </div>
- <div class="hero-bottom" id="sceneLabel">🌄 Nature edition</div>
-</section>
+    <div class="service glass" onclick="showSection('Masomo')">
+      <div class="service-icon"><i class="fa-solid fa-book-open"></i></div>
+      <h3>Masomo</h3>
+    </div>
 
-<div class="section-head">
- <h2>Gundua huduma</h2>
- <small>Huduma za AYOFY ↗</small>
-</div>
+    <div class="service glass" onclick="showSection('Matukio')">
+      <div class="service-icon"><i class="fa-solid fa-calendar-days"></i></div>
+      <h3>Matukio</h3>
+    </div>
 
-<section class="services">
- <button class="service" onclick="showPage('Marafiki')">
-  <div class="service-icon">👥</div><strong>Marafiki</strong><small>Ungana</small>
- </button>
- <button class="service" onclick="showPage('Masomo')">
-  <div class="service-icon">📚</div><strong>Masomo</strong><small>Jifunze</small>
- </button>
- <button class="service" onclick="showPage('Jamii')">
-  <div class="service-icon">🌱</div><strong>Jamii</strong><small>Shirikiana</small>
- </button>
- <button class="service" onclick="showPage('Matukio')">
-  <div class="service-icon">📅</div><strong>Matukio</strong><small>Jiunge</small>
- </button>
- <button class="service" onclick="showPage('Video')">
-  <div class="service-icon">🎬</div><strong>Video</strong><small>Tazama</small>
- </button>
- <button class="service" onclick="showPage('Soko')">
-  <div class="service-icon">🛍️</div><strong>Soko</strong><small>Gundua</small>
- </button>
-</section>
+    <div class="service glass" onclick="showSection('Soko')">
+      <div class="service-icon"><i class="fa-solid fa-store"></i></div>
+      <h3>Soko</h3>
+    </div>
+  </section>
 
-<div class="section-head">
- <h2>Habari za jamii</h2>
- <small>Kwa sasa</small>
-</div>
-
-<section class="composer" id="composer">
- <div class="composer-row">
-  <div class="avatar">A</div>
-  <input placeholder="Una mawazo gani ya kushiriki?" onclick="openModal()">
- </div>
- <div class="composer-actions">
-  <button class="action" onclick="openModal()">📷 Picha</button>
-  <button class="action" onclick="openModal()">🎬 Video</button>
-  <button class="action" onclick="openModal()">✍️ Andika post</button>
- </div>
-</section>
-
-<div id="feed">
- <article class="post">
-  <div class="post-top">
-   <div class="avatar">A</div>
-   <div class="post-user"><strong>AYOFY Community</strong><small>Karibu kwenye jamii yetu · Dakika 5 zilizopita</small></div>
-   <span>•••</span>
+  <div class="section-heading">
+    <div>
+      <h2>Habari za jamii</h2>
+      <p>Angalia na shiriki yanayoendelea</p>
+    </div>
+    <span class="view-all">Latest posts</span>
   </div>
-  <p class="post-text">🌿 AYOFY ni sehemu ya kuungana, kujifunza na kushirikiana. Kila wazo lina nafasi. Karibu ujenge jamii yetu!</p>
-  <img class="post-image" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80" alt="Msitu wa kijani">
-  <div class="post-actions">
-   <button onclick="likePost(this)">♡ Penda <span>12</span></button>
-   <button onclick="commentPost()">💬 Maoni</button>
-   <button onclick="sharePost()">↗ Shiriki</button>
-  </div>
- </article>
 
- <article class="post">
-  <div class="post-top">
-   <div class="avatar">J</div>
-   <div class="post-user"><strong>Jumuiya ya AYOFY</strong><small>Jana · Community</small></div>
-   <span>•••</span>
-  </div>
-  <p class="post-text">📚 Elimu na ushirikiano ni msingi wa maendeleo. Tuendelee kusaidiana na kushirikishana maarifa.</p>
-  <div class="post-actions">
-   <button onclick="likePost(this)">♡ Penda <span>8</span></button>
-   <button onclick="commentPost()">💬 Maoni</button>
-   <button onclick="sharePost()">↗ Shiriki</button>
-  </div>
- </article>
-</div>
+  <div class="content-grid">
+    <section class="feed">
 
+      <div class="create-post glass">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Profile">
+        <button onclick="openModal()">Una mawazo gani leo? Shiriki hapa...</button>
+      </div>
+
+      <article class="post glass">
+        <div class="post-header">
+          <img class="post-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Profile">
+          <div class="post-user">
+            <h3>AYOFY Community</h3>
+            <p><i class="fa-solid fa-earth-africa"></i> Kwa kila mtu · Dakika 5 zilizopita</p>
+          </div>
+          <button class="more"><i class="fa-solid fa-ellipsis"></i></button>
+        </div>
+
+        <p class="post-text">
+          Karibu AYOFY! Hapa ni sehemu ya kuungana, kujifunza,
+          kushiriki mawazo na kujenga jamii yenye ubunifu.
+          🌿✨
+        </p>
+
+        <img class="post-image"
+          src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85"
+          alt="Nature landscape">
+
+        <div class="post-actions">
+          <button onclick="likePost(this)">
+            <i class="fa-regular fa-heart"></i> <span>Like</span>
+          </button>
+          <button onclick="alert('Sehemu ya maoni itaunganishwa na mfumo wa database.')">
+            <i class="fa-regular fa-comment"></i> Maoni
+          </button>
+          <button onclick="sharePost()">
+            <i class="fa-solid fa-share"></i> Shiriki
+          </button>
+        </div>
+      </article>
+
+      <article class="post glass">
+        <div class="post-header">
+          <img class="post-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="Profile">
+          <div class="post-user">
+            <h3>AYOFY Inspiration</h3>
+            <p><i class="fa-solid fa-earth-africa"></i> Kwa kila mtu · Saa 1 iliyopita</p>
+          </div>
+          <button class="more"><i class="fa-solid fa-ellipsis"></i></button>
+        </div>
+
+        <p class="post-text">
+          Kila wazo kubwa huanza na hatua ndogo.
+          Endelea kujifunza, kujaribu na kuamini uwezo wako. 🚀
+        </p>
+
+        <img class="post-image"
+          src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=85"
+          alt="People working together">
+
+        <div class="post-actions">
+          <button onclick="likePost(this)">
+            <i class="fa-regular fa-heart"></i> <span>Like</span>
+          </button>
+          <button onclick="alert('Sehemu ya maoni itaunganishwa na mfumo wa database.')">
+            <i class="fa-regular fa-comment"></i> Maoni
+          </button>
+          <button onclick="sharePost()">
+            <i class="fa-solid fa-share"></i> Shiriki
+          </button>
+        </div>
+      </article>
+
+    </section>
+
+    <aside class="sidebar">
+
+      <div class="side-card glass">
+        <h3><i class="fa-solid fa-user-group"></i> Watu wa kugundua</h3>
+
+        <div class="friend">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="">
+          <div class="friend-info">
+            <strong>Alex M.</strong>
+            <small>Mtumiaji wa AYOFY</small>
+          </div>
+          <button class="follow-btn" onclick="followUser(this)">Fuata</button>
+        </div>
+
+        <div class="friend">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100" alt="">
+          <div class="friend-info">
+            <strong>Sarah K.</strong>
+            <small>Mtumiaji wa AYOFY</small>
+          </div>
+          <button class="follow-btn" onclick="followUser(this)">Fuata</button>
+        </div>
+
+        <div class="friend">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="">
+          <div class="friend-info">
+            <strong>Daniel J.</strong>
+            <small>Mtumiaji wa AYOFY</small>
+          </div>
+          <button class="follow-btn" onclick="followUser(this)">Fuata</button>
+        </div>
+      </div>
+
+      <div class="side-card glass">
+        <h3><i class="fa-solid fa-calendar-star"></i> Matukio</h3>
+
+        <div class="event">
+          <small>AYOFY COMMUNITY</small>
+          <h4>Wiki ya Ubunifu na Teknolojia</h4>
+        </div>
+
+        <div class="event">
+          <small>JAMII</small>
+          <h4>Karibu kushiriki mawazo mapya</h4>
+        </div>
+      </div>
+
+      <div class="side-card glass">
+        <h3><i class="fa-solid fa-leaf"></i> Kuhusu AYOFY</h3>
+        <p style="font-size:12px;line-height:1.8;color:rgba(255,255,255,.78)">
+          AYOFY ni jukwaa la kijamii linalolenga kuunganisha watu,
+          mawazo na fursa katika sehemu moja.
+        </p>
+      </div>
+
+    </aside>
+  </div>
 </main>
 
-<!-- RIGHT SIDEBAR -->
-<aside class="rightbar">
- <div class="right-card">
-  <h3>🟢 Watu wa kuungana nao</h3>
-  <div class="friend">
-   <div class="avatar">M</div>
-   <div class="friend-info"><strong>Member One</strong><small><i class="online-dot"></i> Online</small></div>
-   <button class="follow" onclick="followUser(this)">Fuata</button>
-  </div>
-  <div class="friend">
-   <div class="avatar">J</div>
-   <div class="friend-info"><strong>Member Two</strong><small>AYOFY member</small></div>
-   <button class="follow" onclick="followUser(this)">Fuata</button>
-  </div>
-  <div class="friend">
-   <div class="avatar">S</div>
-   <div class="friend-info"><strong>Member Three</strong><small>AYOFY member</small></div>
-   <button class="follow" onclick="followUser(this)">Fuata</button>
-  </div>
- </div>
+<footer>
+  © 2026 AYOFY · Connect Your World · Built with vision.
+</footer>
 
- <div class="right-card">
-  <h3>🔥 Yanayovuma</h3>
-  <div class="trend">#AYOFYCommunity<small>Majadiliano ya jamii</small></div>
-  <div class="trend">#ElimuKwaWote<small>Maarifa na masomo</small></div>
-  <div class="trend">#TanzaniaYouth<small>Vijana na ubunifu</small></div>
- </div>
-
- <div class="right-card">
-  <h3>🌿 AYOFY Nature</h3>
-  <p style="font-size:12px;line-height:1.8;color:#718477">
-   Pamoja tunajifunza, tunakua na kujenga kesho bora.
-  </p>
- </div>
-</aside>
-
-</div>
-
-<footer>© 2026 AYOFY · Connect · Learn · Grow 🌿</footer>
-
+<!-- MOBILE NAVIGATION -->
 <nav class="mobile-nav">
- <button onclick="showPage('Nyumbani')"><span>⌂</span>Home</button>
- <button onclick="showPage('Marafiki')"><span>♧</span>Marafiki</button>
- <button onclick="openModal()"><span>＋</span>Post</button>
- <button onclick="showPage('Ujumbe')"><span>✉</span>Ujumbe</button>
- <button onclick="showPage('Wasifu')"><span>◎</span>Wasifu</button>
+  <button class="active" onclick="goHome(this)"><i class="fa-solid fa-house"></i></button>
+  <button onclick="showSection('Marafiki')"><i class="fa-solid fa-users"></i></button>
+  <button onclick="openModal()"><i class="fa-solid fa-plus-circle"></i></button>
+  <button onclick="showSection('Video')"><i class="fa-solid fa-play"></i></button>
+  <button onclick="showSection('Wasifu')"><i class="fa-solid fa-user"></i></button>
 </nav>
 
-</div>
-
-<!-- POST MODAL -->
+<!-- CREATE POST MODAL -->
 <div class="modal" id="postModal">
- <div class="modal-box">
-  <h2>Shiriki na AYOFY 🌿</h2>
-  <textarea id="postText" placeholder="Andika ujumbe wako hapa..."></textarea>
-  <div class="modal-buttons">
-   <button class="secondary" onclick="closeModal()">Funga</button>
-   <button class="send" onclick="publishPost()">Chapisha</button>
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2>Shiriki mawazo yako</h2>
+      <button class="close" onclick="closeModal()">&times;</button>
+    </div>
+
+    <textarea id="postText" placeholder="Una mawazo gani leo?"></textarea>
+    <button class="primary-btn" onclick="createPost()">Chapisha</button>
   </div>
- </div>
 </div>
 
 <script>
-// Nature scenes change automatically
-const scenes=[
- {name:"🌄 Asubuhi milimani",image:"photo-1472396961693-142e6e269027"},
- {name:"🌿 Msitu wa kijani",image:"photo-1441974231531-c6227db76b6e"},
- {name:"🏞️ Mandhari ya milima",image:"photo-1464822759023-fed622ff2c3b"},
- {name:"🌅 Machweo ya asili",image:"photo-1470252649378-9c29740c9fa8"}
-];
-
-let sceneIndex=0;
-function changeScene(){
- sceneIndex=(sceneIndex+1)%scenes.length;
- const scene=scenes[sceneIndex];
- document.getElementById("hero").style.backgroundImage=
- `linear-gradient(90deg,rgba(5,37,23,.90),rgba(8,55,33,.25)),url(https://images.unsplash.com/${scene.image}?auto=format&fit=crop&w=1500&q=85)`;
- document.getElementById("sceneLabel").textContent=scene.name;
-}
-setInterval(changeScene,9000);
-
-// Modal
-function openModal(){
- document.getElementById("postModal").classList.add("show");
-}
-function closeModal(){
- document.getElementById("postModal").classList.remove("show");
+function openModal() {
+  document.getElementById('postModal').classList.add('show');
 }
 
-// Local demo post publishing
-function publishPost(){
- const input=document.getElementById("postText");
- const value=input.value.trim();
- if(!value){alert("Andika ujumbe kwanza.");return;}
-
- const post=document.createElement("article");
- post.className="post";
- post.innerHTML=`
- <div class="post-top">
-  <div class="avatar">A</div>
-  <div class="post-user"><strong>Mtumiaji wa AYOFY</strong><small>Sasa hivi · Demo post</small></div>
- </div>
- <p class="post-text"></p>
- <div class="post-actions">
-  <button onclick="likePost(this)">♡ Penda <span>0</span></button>
-  <button onclick="commentPost()">💬 Maoni</button>
-  <button onclick="sharePost()">↗ Shiriki</button>
- </div>`;
- post.querySelector(".post-text").textContent=value;
- document.getElementById("feed").prepend(post);
- input.value="";
- closeModal();
+function closeModal() {
+  document.getElementById('postModal').classList.remove('show');
 }
 
-// Interactions
-function likePost(button){
- const count=button.querySelector("span");
- const liked=button.dataset.liked==="yes";
- button.dataset.liked=liked?"no":"yes";
- button.style.color=liked?"#718477":"#15934e";
- count.textContent=Number(count.textContent)+(liked?-1:1);
- button.firstChild.textContent=liked?"♡ Penda ":"♥ Umependa ";
-}
-function commentPost(){
- alert("Sehemu ya maoni itaunganishwa na mfumo wa database.");
-}
-function sharePost(){
- if(navigator.share){
-  navigator.share({title:"AYOFY",text:"Karibu AYOFY!"});
- }else{
-  alert("Karibu AYOFY! Nakili link ya tovuti yako ili kushiriki.");
- }
-}
-function followUser(button){
- button.textContent=button.textContent==="Fuata"?"Unafuata":"Fuata";
+function createPost() {
+  const text = document.getElementById('postText').value.trim();
+
+  if (!text) {
+    alert('Andika ujumbe kwanza.');
+    return;
+  }
+
+  const post = document.createElement('article');
+  post.className = 'post glass';
+
+  const header = document.createElement('div');
+  header.className = 'post-header';
+
+  const avatar = document.createElement('div');
+  avatar.className = 'post-avatar';
+  avatar.style.background = 'rgba(255,255,255,.2)';
+  avatar.style.display = 'grid';
+  avatar.style.placeItems = 'center';
+  avatar.innerHTML = '<i class="fa-solid fa-user"></i>';
+
+  const user = document.createElement('div');
+  user.className = 'post-user';
+
+  const name = document.createElement('h3');
+  name.textContent = 'Mtumiaji wa AYOFY';
+
+  const time = document.createElement('p');
+  time.textContent = 'Sasa hivi';
+
+  user.append(name, time);
+  header.append(avatar, user);
+
+  const paragraph = document.createElement('p');
+  paragraph.className = 'post-text';
+  paragraph.textContent = text;
+
+  const actions = document.createElement('div');
+  actions.className = 'post-actions';
+  actions.innerHTML = `
+    <button onclick="likePost(this)">
+      <i class="fa-regular fa-heart"></i> <span>Like</span>
+    </button>
+    <button onclick="alert('Maoni yataunganishwa na database.')">
+      <i class="fa-regular fa-comment"></i> Maoni
+    </button>
+    <button onclick="sharePost()">
+      <i class="fa-solid fa-share"></i> Shiriki
+    </button>
+  `;
+
+  post.append(header, paragraph, actions);
+  document.querySelector('.feed').insertBefore(
+    post,
+    document.querySelector('.create-post').nextSibling
+  );
+
+  document.getElementById('postText').value = '';
+  closeModal();
 }
 
-// Navigation demo
-function showPage(page,button){
- if(button){
-  document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
-  button.classList.add("active");
- }
- if(page==="Nyumbani"){
-  document.getElementById("mainContent").scrollIntoView({behavior:"smooth"});
-  return;
- }
- const main=document.getElementById("mainContent");
- main.innerHTML=`
- <section class="hero">
-  <div class="hero-content">
-   <div class="hero-tag">🌿 AYOFY COMMUNITY</div>
-   <h1>${page}</h1>
-   <p>Karibu kwenye sehemu ya ${page} ya AYOFY. Ungana, jifunze na shiriki.</p>
-   <button class="primary" onclick="showPage('Nyumbani')">Rudi Nyumbani →</button>
-  </div>
- </section>
- <div class="section-head"><h2>${page}</h2></div>
- <div class="post">
-  <h3>${page} inakuja hivi karibuni 🌱</h3>
-  <p class="post-text">Muonekano huu ni sehemu ya toleo jipya la AYOFY. Huduma hii inahitaji kuunganishwa na database ili taarifa halisi zihifadhiwe na kushirikishwa.</p>
- </div>`;
+function likePost(button) {
+  button.classList.toggle('liked');
+  const icon = button.querySelector('i');
+  const label = button.querySelector('span');
+
+  if (button.classList.contains('liked')) {
+    icon.className = 'fa-solid fa-heart';
+    if (label) label.textContent = 'Liked';
+  } else {
+    icon.className = 'fa-regular fa-heart';
+    if (label) label.textContent = 'Like';
+  }
 }
-function notifyUser(){
- alert("Karibu AYOFY! Mfumo wa taarifa utaunganishwa na database.");
+
+function followUser(button) {
+  if (button.textContent === 'Fuata') {
+    button.textContent = 'Unafuata';
+    button.style.background = 'rgba(150,255,190,.25)';
+  } else {
+    button.textContent = 'Fuata';
+    button.style.background = 'rgba(255,255,255,.15)';
+  }
 }
+
+function sharePost() {
+  if (navigator.share) {
+    navigator.share({
+      title: 'AYOFY',
+      text: 'Ungana nasi kwenye AYOFY!'
+    }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => alert('Link imenakiliwa!'))
+      .catch(() => alert('Imeshindikana kunakili link.'));
+  } else {
+    alert('AYOFY - Connect Your World');
+  }
+}
+
+function showSection(section, button) {
+  alert(section + ' itaunganishwa na ukurasa wake kamili katika hatua inayofuata.');
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  if (button) button.classList.add('active');
+}
+
+function goHome(button) {
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  if (button) button.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.getElementById('postModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
 </script>
+
 </body>
 </html>
