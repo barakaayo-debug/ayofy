@@ -1,1010 +1,481 @@
-```html
 <!DOCTYPE html>
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AYOFY | Social Network</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>AYOFY | Ocean Social Network</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 :root {
-  --glass: rgba(3,22,38,.34);
-  --border: rgba(255,255,255,.13);
-  --text: #edf8ff;
-  --muted: #9cb4c5;
-  --blue: #27c9f5;
-  --green: #36e0b0;
+  --cyan:#45eaff;
+  --blue:#159bd6;
+  --purple:#a78bfa;
+  --glass:rgba(5,25,48,.48);
+  --border:rgba(255,255,255,.17);
+  --muted:#a8c5d9;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  color: var(--text);
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Inter,sans-serif;
+  color:white;
+  min-height:100vh;
   background:
-    radial-gradient(ellipse at 12% 18%, #087b9c99, transparent 42%),
-    radial-gradient(ellipse at 88% 78%, #244f9c99, transparent 43%),
-    radial-gradient(ellipse at 50% 50%, #07506b55, transparent 60%),
-    linear-gradient(135deg,#020817,#063044 48%,#031323);
-  background-attachment: fixed;
-  min-height: 100vh;
-  overflow-x: hidden;
+    radial-gradient(ellipse at 20% 20%,#087f9b88,transparent 45%),
+    radial-gradient(ellipse at 80% 70%,#253a9988,transparent 50%),
+    linear-gradient(145deg,#020817,#063b58,#020817);
+  overflow:hidden;
 }
-
-/* OCEAN ANIMATION */
-#ocean {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  overflow: hidden;
-  pointer-events: none;
-  background: transparent;
+#ocean{
+  position:fixed;inset:0;pointer-events:none;
+  overflow:hidden;z-index:3;
 }
-
-.bubble {
-  position: absolute;
-  bottom: -60px;
-  left: var(--left);
-  width: var(--size);
-  height: var(--size);
-  border: 1px solid #c8f7ffbb;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#ffffff55,#61dfff12);
-  box-shadow: inset -3px -3px 9px #a5edff55,0 0 18px #48dfff44;
-  animation: rise var(--duration) linear infinite;
-  animation-delay: var(--delay);
+.bubble{
+  position:absolute;bottom:-60px;left:var(--x);
+  width:var(--s);height:var(--s);
+  border:1px solid #c9f8ff99;border-radius:50%;
+  background:linear-gradient(135deg,#ffffff55,#55dfff10);
+  box-shadow:inset 0 0 8px #fff8,0 0 15px #35dfff44;
+  animation:rise var(--t) linear infinite;
+  animation-delay:var(--d);
 }
-
-@keyframes rise {
-  0% {transform:translateY(0) translateX(0);opacity:0}
-  15% {opacity:.65}
-  85% {opacity:.35}
-  100% {transform:translateY(-115vh) translateX(35px);opacity:0}
+@keyframes rise{
+  0%{transform:translateY(0);opacity:0}
+  15%{opacity:.7}
+  85%{opacity:.45}
+  100%{transform:translateY(-115vh) translateX(35px);opacity:0}
 }
-
-.fish {
-  position: absolute;
-  left: -100px;
-  font-size: 27px;
-  opacity: 0;
-  filter: drop-shadow(0 0 10px #55dfff99);
-  animation: swim 25s linear infinite;
+.creature{
+  position:absolute;left:-150px;
+  font-size:var(--size,30px);
+  top:var(--y);
+  opacity:0;
+  filter:drop-shadow(0 0 12px #4beaff99);
+  animation:swim var(--speed) linear infinite;
+  animation-delay:var(--delay);
+  white-space:nowrap;
 }
-
-.fish.one {top:25%;animation-delay:3s}
-.fish.two {top:68%;font-size:21px;animation-delay:13s;animation-duration:29s}
-.fish.three {top:47%;font-size:23px;animation-delay:22s;animation-duration:27s}
-.fish.four {top:12%;font-size:19px;animation-delay:8s;animation-duration:34s}
-.fish.five {top:84%;font-size:25px;animation-delay:17s;animation-duration:31s}
-.fish.six {top:57%;font-size:18px;animation-delay:27s;animation-duration:36s}
-.fish.seven {top:36%;font-size:22px;animation-delay:11s;animation-duration:32s}
-.fish.eight {top:92%;font-size:18px;animation-delay:24s;animation-duration:35s}
-.fish.nine {top:8%;font-size:24px;animation-delay:5s;animation-duration:38s}
-.fish.ten {top:76%;font-size:20px;animation-delay:19s;animation-duration:33s}
-.fish.eleven {top:54%;font-size:26px;animation-delay:29s;animation-duration:40s}
-
-@keyframes swim {
-  0% {left:-100px;opacity:0;transform:translateY(0)}
-  10% {opacity:.8}
-  45% {transform:translateY(-16px)}
-  90% {opacity:.8}
-  100% {left:110%;opacity:0;transform:translateY(12px)}
+@keyframes swim{
+  0%{left:-150px;opacity:0;transform:translateY(0) rotate(0)}
+  10%{opacity:.85}
+  50%{transform:translateY(-20px) rotate(5deg)}
+  90%{opacity:.8}
+  100%{left:110%;opacity:0;transform:translateY(15px) rotate(-4deg)}
 }
-
-/* MAIN APP */
-.app {
-  position: relative;
-  z-index: 1;
-  width: min(1500px, 96%);
-  height: 94vh;
-  min-height: 620px;
-  margin: 3vh auto;
-  display: grid;
-  grid-template-columns: 76px 330px 1fr;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  overflow: hidden;
-  background: rgba(3,18,31,.18);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 20px 80px #0007;
+.light-ray{
+  position:absolute;top:-30%;left:var(--x);
+  width:100px;height:150%;
+  background:linear-gradient(180deg,#b4f7ff19,transparent);
+  transform:rotate(18deg);
+  filter:blur(15px);
+  animation:ray 9s ease-in-out infinite alternate;
 }
+@keyframes ray{from{opacity:.15}to{opacity:.65;transform:rotate(28deg) translateX(40px)}}
 
-.glass {
-  background: var(--glass);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+.app{
+  position:relative;z-index:1;
+  width:96%;height:94vh;min-height:580px;
+  margin:3vh auto;
+  display:grid;grid-template-columns:75px 310px 1fr;
+  border:1px solid var(--border);border-radius:25px;
+  overflow:hidden;background:rgba(1,13,29,.24);
+  backdrop-filter:blur(22px);
+  box-shadow:0 20px 80px #0008;
 }
-
-.sidebar {
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 20px 10px;
-  gap: 23px;
-  background: rgba(0,10,22,.20);
+.sidebar{
+  background:rgba(0,12,25,.45);
+  border-right:1px solid var(--border);
+  display:flex;align-items:center;flex-direction:column;
+  padding:20px 8px;gap:25px;
 }
-
-.logo {
-  width: 44px;
-  height: 44px;
-  border-radius: 15px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg,#20d9fa,#1684d9);
-  color: #001c2d;
-  font-weight: 900;
-  font-size: 21px;
-  box-shadow: 0 0 25px #20d9fa55;
+.logo{
+  width:45px;height:45px;border-radius:15px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--cyan),#2474d9);
+  color:#001d30;font-size:22px;font-weight:900;
+  box-shadow:0 0 25px #29dfff66;
 }
-
-.nav {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  width: 100%;
+.nav{display:flex;flex-direction:column;gap:12px;width:100%}
+.nav button,.settings{
+  width:47px;height:47px;margin:auto;
+  border:1px solid transparent;border-radius:15px;
+  background:transparent;color:#a8c5d9;
+  font-size:18px;cursor:pointer;
 }
-
-.nav button {
-  width: 46px;
-  height: 46px;
-  margin: auto;
-  border: 0;
-  border-radius: 15px;
-  color: #9bb5c7;
-  background: transparent;
-  cursor: pointer;
-  font-size: 18px;
-  transition: .2s;
+.nav button:hover,.nav button.active,.settings:hover{
+  background:#31cbed24;color:var(--cyan);
+  border-color:#50dfff44;
 }
-
-.nav button:hover,
-.nav button.active {
-  background: rgba(39,201,245,.17);
-  color: var(--blue);
+.settings{margin-top:auto}
+.chat-list{
+  border-right:1px solid var(--border);
+  background:rgba(1,15,29,.35);
+  display:flex;flex-direction:column;min-width:0;
 }
-
-.sidebar-bottom {margin-top:auto}
-
-/* CHAT LIST */
-.chat-list {
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  background: rgba(2,16,29,.16);
+.list-head{padding:23px 20px}
+.brand{font-size:25px;font-weight:800;letter-spacing:1px}
+.brand span{color:var(--cyan)}
+.tagline{font-size:10px;color:var(--muted);margin-top:5px;letter-spacing:2px}
+.head-row{display:flex;justify-content:space-between;align-items:center;margin-top:25px}
+.head-row h2{font-size:19px}
+.circle{
+  width:38px;height:38px;border:1px solid var(--border);
+  border-radius:13px;background:var(--glass);color:white;cursor:pointer;
 }
-
-.list-header {padding:23px 20px 15px}
-
-.brand {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 1px;
+.search{
+  margin:0 15px 14px;padding:12px;
+  display:flex;gap:10px;align-items:center;
+  background:#ffffff0c;border:1px solid var(--border);
+  border-radius:13px;color:var(--muted);
 }
-
-.brand span {color:var(--blue)}
-
-.subtitle {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 5px;
+.search input{background:none;border:0;outline:0;color:white;width:100%}
+.filters{display:flex;gap:8px;padding:0 15px 14px}
+.filters button{
+  border:1px solid var(--border);border-radius:20px;
+  padding:7px 12px;background:transparent;color:var(--muted);
+  cursor:pointer;font-size:11px;
 }
-
-.header-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 23px;
+.filters button.active{background:#20c8e52c;color:var(--cyan)}
+.chats{overflow:auto;flex:1}
+.chat-item{
+  display:flex;gap:12px;align-items:center;
+  padding:14px 16px;border-bottom:1px solid #ffffff0c;
+  cursor:pointer;
 }
-
-.header-actions h2 {font-size:20px}
-
-.circle-btn {
-  border: 1px solid var(--border);
-  background: var(--glass);
-  color: white;
-  width: 38px;
-  height: 38px;
-  border-radius: 13px;
-  cursor: pointer;
+.chat-item:hover,.chat-item.selected{background:#25c9ee20}
+.avatar{
+  width:46px;height:46px;border-radius:50%;
+  flex-shrink:0;display:grid;place-items:center;
+  background:linear-gradient(135deg,#1686a9,#343e83);
+  border:1px solid #ffffff33;font-weight:800;
 }
-
-.search {
-  margin: 0 16px 15px;
-  background: rgba(255,255,255,.07);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 12px;
-  display: flex;
-  gap: 10px;
-  color: var(--muted);
+.chat-info{min-width:0;flex:1}
+.chat-top{display:flex;justify-content:space-between;gap:5px}
+.chat-name{font-size:13px;font-weight:700}
+.chat-time{font-size:10px;color:var(--muted)}
+.preview{font-size:11px;color:var(--muted);margin-top:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.main{display:flex;flex-direction:column;min-width:0;position:relative}
+.welcome{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;padding:25px;
 }
-
-.search input {
-  background: none;
-  border: 0;
-  outline: none;
-  color: white;
-  width: 100%;
-  font-size: 13px;
+.welcome-icon{
+  width:95px;height:95px;border-radius:30px;
+  display:grid;place-items:center;font-size:38px;color:var(--cyan);
+  background:#27d4f31c;border:1px solid var(--border);
+  box-shadow:0 0 40px #1ecaff22;margin-bottom:22px;
 }
-
-.filters {
-  display: flex;
-  gap: 8px;
-  padding: 0 16px 15px;
+.welcome h1{font-size:29px}
+.welcome p{color:var(--muted);font-size:13px;line-height:1.8;max-width:370px;margin-top:12px}
+.chat-screen{display:none;flex:1;flex-direction:column;min-height:0}
+.chat-screen.open{display:flex}
+.chat-header{
+  min-height:72px;padding:12px 20px;
+  display:flex;align-items:center;gap:13px;
+  border-bottom:1px solid var(--border);
+  background:#061a2b55;
 }
-
-.filters button {
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 7px 13px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 11px;
-  cursor: pointer;
+.chat-header-info{flex:1}
+.chat-header-info strong{font-size:14px}
+.chat-header-info small{display:block;color:#58e7c1;font-size:10px;margin-top:5px}
+.chat-header i{color:var(--muted);padding:8px;cursor:pointer}
+.messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:13px}
+.date{align-self:center;border:1px solid var(--border);padding:7px 13px;border-radius:20px;color:var(--muted);font-size:10px}
+.message{
+  max-width:72%;padding:12px 15px;
+  background:#ffffff12;border:1px solid var(--border);
+  border-radius:5px 16px 16px 16px;font-size:13px;line-height:1.6;
+  overflow-wrap:anywhere;
 }
-
-.filters button.active {
-  background: #20bfe52c;
-  color: #55dfff;
-  border-color: #20bfe566;
+.message.mine{align-self:flex-end;background:#087fa477;border-radius:16px 5px 16px 16px}
+.message small{display:block;text-align:right;color:#b7ddeb;font-size:9px;margin-top:5px}
+.composer{
+  display:flex;gap:10px;padding:14px;
+  border-top:1px solid var(--border);background:#041b2c77;
 }
-
-.chats {
-  overflow-y: auto;
-  flex: 1;
+.composer input{
+  flex:1;min-width:0;padding:14px;
+  border:1px solid var(--border);border-radius:14px;
+  outline:0;background:#ffffff0d;color:white;
 }
-
-.chat-item {
-  padding: 14px 17px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  border-bottom: 1px solid #ffffff0b;
-  transition: .2s;
+.send{
+  width:46px;border:0;border-radius:14px;
+  background:linear-gradient(135deg,#43e8ed,#168ed7);
+  color:#002034;cursor:pointer;
 }
-
-.chat-item:hover,
-.chat-item.selected {
-  background: rgba(39,201,245,.12);
+.page{display:none;overflow:auto;flex:1;padding:30px}
+.page.active{display:block}
+.page h2{font-size:25px;margin-bottom:10px}
+.page p{color:var(--muted);font-size:13px;line-height:1.8}
+.card{
+  margin-top:20px;padding:20px;
+  border:1px solid var(--border);border-radius:19px;
+  background:var(--glass);backdrop-filter:blur(16px);
 }
-
-.avatar {
-  width: 47px;
-  height: 47px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  background: linear-gradient(135deg,#137ca0,#263e78);
-  border: 1px solid #ffffff35;
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px;margin-top:20px}
+.video-card{overflow:hidden;border-radius:17px;border:1px solid var(--border);background:#061a2d99}
+.video-card video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#001321}
+.video-card h3{font-size:13px;padding:12px}
+.video-card p{padding:0 12px 13px;font-size:11px}
+.upload-label{
+  display:inline-block;margin-top:15px;padding:11px 16px;
+  border-radius:12px;background:#20c6e8;color:#002031;
+  cursor:pointer;font-weight:700;font-size:12px;
 }
+.upload-label input{display:none}
+.mobile-nav{display:none}
 
-.chat-info {flex:1;min-width:0}
-
-.chat-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 5px;
+@media(max-width:850px){
+  .app{width:100%;height:100dvh;min-height:0;margin:0;border-radius:0;grid-template-columns:65px 270px 1fr}
 }
-
-.chat-name {
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.chat-time {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.chat-preview {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* CONVERSATION */
-.conversation {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  position: relative;
-}
-
-.welcome {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  padding: 25px;
-}
-
-.welcome-icon {
-  width: 95px;
-  height: 95px;
-  border-radius: 30px;
-  display: grid;
-  place-items: center;
-  background: rgba(39,201,245,.12);
-  color: var(--blue);
-  font-size: 39px;
-  border: 1px solid var(--border);
-  margin-bottom: 22px;
-}
-
-.welcome h1 {font-size:27px}
-
-.welcome p {
-  color: var(--muted);
-  font-size: 13px;
-  max-width: 350px;
-  line-height: 1.8;
-  margin-top: 12px;
-}
-
-.chat-screen {
-  display: none;
-  height: 100%;
-  flex-direction: column;
-}
-
-.chat-screen.open {display:flex}
-
-.chat-header {
-  height: 75px;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(0,10,20,.12);
-}
-
-.chat-header-info {flex:1}
-.chat-header-info strong {font-size:14px}
-
-.chat-header-info small {
-  display: block;
-  color: var(--green);
-  margin-top: 5px;
-  font-size: 10px;
-}
-
-.header-icon {
-  color: var(--muted);
-  font-size: 17px;
-  padding: 9px;
-  cursor: pointer;
-}
-
-.back-btn {display:none}
-
-.messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 25px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.date-label {
-  align-self: center;
-  background: #ffffff12;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  border-radius: 20px;
-  padding: 7px 14px;
-  font-size: 10px;
-}
-
-.message {
-  max-width: 70%;
-  padding: 12px 15px;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,.09);
-  border-radius: 5px 17px 17px 17px;
-  font-size: 13px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-.message.mine {
-  align-self: flex-end;
-  background: linear-gradient(135deg,#087ca0aa,#1362a4aa);
-  border-radius: 17px 5px 17px 17px;
-}
-
-.message small {
-  display: block;
-  text-align: right;
-  color: #c5e7f5;
-  font-size: 9px;
-  margin-top: 5px;
-}
-
-.composer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px 18px;
-  border-top: 1px solid var(--border);
-  background: rgba(0,10,20,.16);
-}
-
-.composer input {
-  flex: 1;
-  min-width: 0;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,.07);
-  padding: 14px 17px;
-  border-radius: 15px;
-  outline: none;
-  color: white;
-  font-size: 13px;
-}
-
-.composer button {
-  border: 0;
-  width: 45px;
-  height: 45px;
-  border-radius: 14px;
-  color: #002231;
-  background: linear-gradient(135deg,#39e0ed,#29a6e8);
-  cursor: pointer;
-  font-size: 16px;
-}
-
-/* OTHER SECTIONS */
-.other-page {
-  display: none;
-  padding: 35px;
-  overflow: auto;
-  flex: 1;
-}
-
-.other-page.active {display:block}
-
-.other-page h2 {
-  font-size: 25px;
-  margin-bottom: 12px;
-}
-
-.other-page p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.feature-card {
-  margin-top: 20px;
-  padding: 22px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--glass);
-}
-
-.feature-card i {
-  font-size: 24px;
-  color: var(--blue);
-  margin-bottom: 15px;
-}
-
-.mobile-nav {display:none}
-
-/* TABLET */
-@media(max-width:850px) {
-  .app {
-    width: 100%;
-    height: 100dvh;
-    min-height: 0;
-    margin: 0;
-    border-radius: 0;
-    grid-template-columns: 65px 290px 1fr;
-  }
-}
-
-/* MOBILE */
-@media(max-width:650px) {
-  .app {
-    display: block;
-    height: 100dvh;
-    min-height: 0;
-    border: 0;
-  }
-
-  .sidebar {display:none}
-  .chat-list {height:100%;border:0}
-  .conversation {display:none;height:100dvh}
-  .conversation.mobile-open {display:flex}
-  .chat-list.mobile-hidden {display:none}
-  .back-btn {display:block}
-
-  .mobile-nav {
-    display: flex;
-    justify-content: space-around;
-    padding: 12px 5px;
-    border-top: 1px solid var(--border);
-    background: rgba(0,10,22,.7);
-  }
-
-  .mobile-nav button {
-    background: none;
-    border: 0;
-    color: var(--muted);
-    font-size: 18px;
-    padding: 7px;
-  }
-
-  .mobile-nav button.active {color:var(--blue)}
-  .messages {padding:17px}
-  .other-page {height:100%;padding:25px}
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .bubble,.fish {animation:none}
+@media(max-width:650px){
+  body{overflow:hidden}
+  .app{display:block;height:100dvh}
+  .sidebar{display:none}
+  .chat-list{height:100%;border:0}
+  .main{display:none;height:100dvh}
+  .main.mobile-open{display:flex}
+  .chat-list.mobile-hidden{display:none}
+  .mobile-nav{display:flex;justify-content:space-around;padding:11px;border-top:1px solid var(--border);background:#031b2b}
+  .mobile-nav button{background:none;border:0;color:var(--muted);font-size:18px;padding:6px}
+  .mobile-nav button.active{color:var(--cyan)}
+  .back{display:inline-block!important}
+  .messages{padding:15px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- SAMAKI NA MAPOVU -->
-<div id="ocean" aria-hidden="true">
-  <span class="fish one">🐠</span>
-  <span class="fish two">🐟</span>
-  <span class="fish three">🐠</span>
-  <span class="fish four">🐟</span>
-  <span class="fish five">🐠</span>
-  <span class="fish six">🐟</span>
-  <span class="fish seven">🐠</span>
-  <span class="fish eight">🐟</span>
-  <span class="fish nine">🐠</span>
-  <span class="fish ten">🐟</span>
-  <span class="fish eleven">🐠</span>
+<div id="ocean">
+  <div class="light-ray" style="--x:10%"></div>
+  <div class="light-ray" style="--x:55%"></div>
+  <span class="creature" style="--y:15%;--speed:32s;--delay:1s;--size:30px">🐠</span>
+  <span class="creature" style="--y:35%;--speed:37s;--delay:8s;--size:25px">🐟</span>
+  <span class="creature" style="--y:68%;--speed:34s;--delay:13s;--size:29px">🐠</span>
+  <span class="creature" style="--y:82%;--speed:40s;--delay:4s;--size:24px">🐟</span>
+  <span class="creature" style="--y:50%;--speed:43s;--delay:18s;--size:35px">🐢</span>
+  <span class="creature" style="--y:25%;--speed:38s;--delay:22s;--size:36px">🪼</span>
+  <span class="creature" style="--y:75%;--speed:42s;--delay:10s;--size:31px">🪼</span>
+  <span class="creature" style="--y:60%;--speed:45s;--delay:25s;--size:26px">🐬</span>
+  <span class="creature" style="--y:45%;--speed:39s;--delay:15s;--size:25px">🦀</span>
+  <span class="creature" style="--y:90%;--speed:44s;--delay:20s;--size:23px">🐙</span>
 </div>
 
 <div class="app">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="logo">A</div>
-
     <div class="nav">
-      <button class="active" title="Chats" onclick="showPage('chats',this)">
-        <i class="fa-solid fa-comments"></i>
-      </button>
-      <button title="Status" onclick="showPage('status',this)">
-        <i class="fa-solid fa-circle-notch"></i>
-      </button>
-      <button title="Communities" onclick="showPage('communities',this)">
-        <i class="fa-solid fa-users"></i>
-      </button>
-      <button title="Calls" onclick="showPage('calls',this)">
-        <i class="fa-solid fa-phone"></i>
-      </button>
-      <button title="Explore" onclick="showPage('explore',this)">
-        <i class="fa-solid fa-compass"></i>
-      </button>
-      <button title="Profile" onclick="showPage('profile',this)">
-        <i class="fa-solid fa-user"></i>
-      </button>
+      <button class="active" onclick="showPage('chats',this)" title="Chats"><i class="fa-solid fa-comments"></i></button>
+      <button onclick="showPage('videos',this)" title="Videos"><i class="fa-solid fa-circle-play"></i></button>
+      <button onclick="showPage('status',this)" title="Status"><i class="fa-solid fa-circle-notch"></i></button>
+      <button onclick="showPage('communities',this)" title="Communities"><i class="fa-solid fa-users"></i></button>
+      <button onclick="showPage('explore',this)" title="Explore"><i class="fa-solid fa-compass"></i></button>
+      <button onclick="showPage('profile',this)" title="Profile"><i class="fa-solid fa-user"></i></button>
     </div>
-
-    <div class="sidebar-bottom">
-      <button class="circle-btn" title="Settings" onclick="showPage('settings',null)">
-        <i class="fa-solid fa-gear"></i>
-      </button>
-    </div>
+    <button class="settings" onclick="showPage('settings',this)"><i class="fa-solid fa-gear"></i></button>
   </aside>
 
-  <!-- CHAT LIST -->
   <section class="chat-list" id="chatList">
-
-    <header class="list-header">
+    <header class="list-head">
       <div class="brand">AYO<span>FY</span></div>
-      <div class="subtitle">CONNECT • SHARE • DISCOVER</div>
-
-      <div class="header-actions">
-        <h2>Messages</h2>
-        <button class="circle-btn" onclick="alert('New chat demo')">
-          <i class="fa-solid fa-pen"></i>
-        </button>
+      <div class="tagline">CONNECT • SHARE • DISCOVER</div>
+      <div class="head-row">
+        <h2 id="listTitle">Messages</h2>
+        <button class="circle" onclick="alert('New chat demo')"><i class="fa-solid fa-pen"></i></button>
       </div>
     </header>
 
-    <div class="search">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input id="searchInput" placeholder="Tafuta mazungumzo..." oninput="searchChats()">
-    </div>
-
+    <div class="search"><i class="fa-solid fa-search"></i><input id="search" placeholder="Tafuta..." oninput="searchChats()"></div>
     <div class="filters">
       <button class="active" onclick="filterChats('all',this)">Zote</button>
-      <button onclick="filterChats('unread',this)">Unread</button>
       <button onclick="filterChats('groups',this)">Groups</button>
     </div>
 
     <div class="chats" id="chats">
-
-      <div class="chat-item" data-name="ayofy community" data-group="yes"
-        onclick="openChat('AYOFY Community','A','Karibu kwenye jamii ya AYOFY',this)">
-        <div class="avatar">A</div>
-        <div class="chat-info">
-          <div class="chat-top">
-            <span class="chat-name">AYOFY Community</span>
-            <span class="chat-time">10:30</span>
-          </div>
-          <div class="chat-preview">Karibu kwenye jamii ya AYOFY</div>
-        </div>
+      <div class="chat-item" data-name="ayofy community" data-group="yes" onclick="openChat('AYOFY Community','A','Karibu kwenye jamii ya AYOFY',this)">
+        <div class="avatar">A</div><div class="chat-info"><div class="chat-top"><span class="chat-name">AYOFY Community</span><span class="chat-time">10:30</span></div><div class="preview">Karibu kwenye jamii ya AYOFY</div></div>
       </div>
-
-      <div class="chat-item" data-name="alex"
-        onclick="openChat('Alex','AL','Habari yako?',this)">
-        <div class="avatar">AL</div>
-        <div class="chat-info">
-          <div class="chat-top">
-            <span class="chat-name">Alex</span>
-            <span class="chat-time">09:45</span>
-          </div>
-          <div class="chat-preview">Habari yako?</div>
-        </div>
+      <div class="chat-item" data-name="alex" onclick="openChat('Alex','AL','Habari yako?',this)">
+        <div class="avatar">AL</div><div class="chat-info"><div class="chat-top"><span class="chat-name">Alex</span><span class="chat-time">09:45</span></div><div class="preview">Habari yako?</div></div>
       </div>
-
-      <div class="chat-item" data-name="sarah"
-        onclick="openChat('Sarah','S','Umeonaje wazo hili?',this)">
-        <div class="avatar">S</div>
-        <div class="chat-info">
-          <div class="chat-top">
-            <span class="chat-name">Sarah</span>
-            <span class="chat-time">Jana</span>
-          </div>
-          <div class="chat-preview">Umeonaje wazo hili?</div>
-        </div>
+      <div class="chat-item" data-name="sarah" onclick="openChat('Sarah','S','Umeonaje wazo hili?',this)">
+        <div class="avatar">S</div><div class="chat-info"><div class="chat-top"><span class="chat-name">Sarah</span><span class="chat-time">Jana</span></div><div class="preview">Umeonaje wazo hili?</div></div>
       </div>
-
-      <div class="chat-item" data-name="technology group" data-group="yes"
-        onclick="openChat('Technology Group','TG','Tujadili teknolojia',this)">
-        <div class="avatar">TG</div>
-        <div class="chat-info">
-          <div class="chat-top">
-            <span class="chat-name">Technology Group</span>
-            <span class="chat-time">Jana</span>
-          </div>
-          <div class="chat-preview">Tujadili teknolojia</div>
-        </div>
+      <div class="chat-item" data-name="technology group" data-group="yes" onclick="openChat('Technology Group','TG','Tujadili teknolojia',this)">
+        <div class="avatar">TG</div><div class="chat-info"><div class="chat-top"><span class="chat-name">Technology Group</span><span class="chat-time">Jana</span></div><div class="preview">Tujadili teknolojia</div></div>
       </div>
-
-      <div class="chat-item" data-name="amina"
-        onclick="openChat('Amina','AM','Nimekupata, asante!',this)">
-        <div class="avatar">AM</div>
-        <div class="chat-info">
-          <div class="chat-top">
-            <span class="chat-name">Amina</span>
-            <span class="chat-time">Jumatatu</span>
-          </div>
-          <div class="chat-preview">Nimekupata, asante!</div>
-        </div>
-      </div>
-
     </div>
 
-    <!-- MOBILE NAVIGATION -->
     <div class="mobile-nav">
-      <button class="active" onclick="showPage('chats',this)">
-        <i class="fa-solid fa-comments"></i>
-      </button>
-      <button onclick="showPage('status',this)">
-        <i class="fa-solid fa-circle-notch"></i>
-      </button>
-      <button onclick="showPage('communities',this)">
-        <i class="fa-solid fa-users"></i>
-      </button>
-      <button onclick="showPage('calls',this)">
-        <i class="fa-solid fa-phone"></i>
-      </button>
-      <button onclick="showPage('profile',this)">
-        <i class="fa-solid fa-user"></i>
-      </button>
+      <button class="active" onclick="showPage('chats',this)"><i class="fa-solid fa-comments"></i></button>
+      <button onclick="showPage('videos',this)"><i class="fa-solid fa-circle-play"></i></button>
+      <button onclick="showPage('status',this)"><i class="fa-solid fa-circle-notch"></i></button>
+      <button onclick="showPage('communities',this)"><i class="fa-solid fa-users"></i></button>
+      <button onclick="showPage('profile',this)"><i class="fa-solid fa-user"></i></button>
     </div>
-
   </section>
 
-  <!-- MAIN AREA -->
-  <main class="conversation" id="mainArea">
-
-    <div class="welcome" id="welcome">
-      <div class="welcome-icon">
-        <i class="fa-solid fa-comments"></i>
-      </div>
+  <main class="main" id="main">
+    <section class="welcome" id="welcome">
+      <div class="welcome-icon"><i class="fa-solid fa-water"></i></div>
       <h1>Karibu AYOFY</h1>
-      <p>
-        Ungana na marafiki, shiriki mawazo na endelea
-        kuwasiliana kupitia mtandao wako wa kijamii.
-      </p>
-    </div>
+      <p>Ulimwengu wako wa kijamii. Ungana, shiriki video na mawazo, na gundua uzoefu mpya ndani ya bahari ya teknolojia.</p>
+    </section>
 
-    <!-- CHAT SCREEN -->
     <section class="chat-screen" id="chatScreen">
-
       <header class="chat-header">
-        <i class="fa-solid fa-arrow-left header-icon back-btn"
-           onclick="backToChats()"></i>
-
+        <i class="fa-solid fa-arrow-left back" style="display:none" onclick="backToChats()"></i>
         <div class="avatar" id="currentAvatar">A</div>
-
-        <div class="chat-header-info">
-          <strong id="currentName">AYOFY</strong>
-          <small>Demo conversation</small>
-        </div>
-
-        <i class="fa-solid fa-phone header-icon" title="Call"></i>
-        <i class="fa-solid fa-video header-icon" title="Video"></i>
-        <i class="fa-solid fa-ellipsis-vertical header-icon"></i>
+        <div class="chat-header-info"><strong id="currentName">AYOFY</strong><small>Demo conversation</small></div>
+        <i class="fa-solid fa-phone"></i><i class="fa-solid fa-video"></i>
       </header>
-
-      <div class="messages" id="messages">
-        <div class="date-label">LEO</div>
-      </div>
-
+      <div class="messages" id="messages"><div class="date">LEO</div></div>
       <form class="composer" onsubmit="sendMessage(event)">
-        <input id="messageInput"
-               placeholder="Andika ujumbe..."
-               autocomplete="off">
-
-        <button type="button" onclick="alert('Attachment demo')">
-          <i class="fa-solid fa-paperclip"></i>
-        </button>
-
-        <button type="submit">
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
+        <input id="messageInput" placeholder="Andika ujumbe..." autocomplete="off">
+        <button class="send"><i class="fa-solid fa-paper-plane"></i></button>
       </form>
-
     </section>
 
-    <!-- OTHER PAGES -->
-    <section class="other-page" id="otherPage">
-      <h2 id="pageTitle">Status</h2>
-      <p id="pageDescription">Karibu kwenye AYOFY.</p>
-
-      <div class="feature-card">
-        <i id="pageIcon" class="fa-solid fa-circle-notch"></i>
-        <h3 id="featureTitle">AYOFY</h3>
-        <p id="featureDescription">
-          Sehemu hii itaboreshwa katika hatua zinazofuata.
-        </p>
-      </div>
+    <section class="page" id="page">
+      <h2 id="pageTitle">AYOFY</h2>
+      <p id="pageDesc">Karibu AYOFY.</p>
+      <div id="pageContent"></div>
     </section>
-
   </main>
 </div>
 
 <script>
-/* CREATE FLOATING BUBBLES */
-const ocean = document.getElementById("ocean");
-
-for (let i = 0; i < 50; i++) {
-  const bubble = document.createElement("span");
-  bubble.className = "bubble";
-
-  const size = Math.floor(Math.random() * 19) + 8;
-  const left = Math.random() * 100;
-  const duration = Math.floor(Math.random() * 14) + 13;
-  const delay = Math.random() * 18;
-
-  bubble.style.setProperty("--size", size + "px");
-  bubble.style.setProperty("--left", left + "%");
-  bubble.style.setProperty("--duration", duration + "s");
-  bubble.style.setProperty("--delay", "-" + delay + "s");
-
-  ocean.appendChild(bubble);
+/* BUBBLES */
+const ocean=document.getElementById('ocean');
+for(let i=0;i<55;i++){
+  const b=document.createElement('span');
+  b.className='bubble';
+  b.style.setProperty('--x',Math.random()*100+'%');
+  b.style.setProperty('--s',(Math.random()*18+7)+'px');
+  b.style.setProperty('--t',(Math.random()*15+12)+'s');
+  b.style.setProperty('--d',(-Math.random()*25)+'s');
+  ocean.appendChild(b);
 }
 
-/* OPEN CHAT */
-let activeChat = "";
-
-function openChat(name, initials, greeting, clickedItem) {
-  activeChat = name;
-
-  document.getElementById("welcome").style.display = "none";
-  document.getElementById("otherPage").classList.remove("active");
-  document.getElementById("chatScreen").classList.add("open");
-
-  document.getElementById("currentName").textContent = name;
-  document.getElementById("currentAvatar").textContent = initials;
-
-  const messages = document.getElementById("messages");
-  messages.innerHTML = '<div class="date-label">LEO</div>';
-
-  const msg = document.createElement("div");
-  msg.className = "message";
-  msg.textContent = greeting;
-
-  const time = document.createElement("small");
-  time.textContent = "Demo";
-
-  msg.appendChild(time);
-  messages.appendChild(msg);
-
-  document.querySelectorAll(".chat-item").forEach(el => {
-    el.classList.remove("selected");
-  });
-
-  if (clickedItem) {
-    clickedItem.classList.add("selected");
-  }
-
-  if (window.innerWidth <= 650) {
-    document.getElementById("chatList").classList.add("mobile-hidden");
-    document.getElementById("mainArea").classList.add("mobile-open");
+/* CHAT */
+function openChat(name,initials,greeting,item){
+  document.getElementById('welcome').style.display='none';
+  document.getElementById('page').classList.remove('active');
+  document.getElementById('chatScreen').classList.add('open');
+  document.getElementById('currentName').textContent=name;
+  document.getElementById('currentAvatar').textContent=initials;
+  const box=document.getElementById('messages');
+  box.innerHTML='<div class="date">LEO</div>';
+  const m=document.createElement('div');
+  m.className='message';
+  m.textContent=greeting;
+  box.appendChild(m);
+  document.querySelectorAll('.chat-item').forEach(x=>x.classList.remove('selected'));
+  if(item)item.classList.add('selected');
+  if(innerWidth<=650){
+    document.getElementById('chatList').classList.add('mobile-hidden');
+    document.getElementById('main').classList.add('mobile-open');
   }
 }
-
-/* BACK TO CHAT LIST */
-function backToChats() {
-  document.getElementById("chatList").classList.remove("mobile-hidden");
-  document.getElementById("mainArea").classList.remove("mobile-open");
+function backToChats(){
+  document.getElementById('chatList').classList.remove('mobile-hidden');
+  document.getElementById('main').classList.remove('mobile-open');
 }
-
-/* SEND DEMO MESSAGE */
-function sendMessage(e) {
+function sendMessage(e){
   e.preventDefault();
-
-  const input = document.getElementById("messageInput");
-  const value = input.value.trim();
-
-  if (!value) return;
-
-  const msg = document.createElement("div");
-  msg.className = "message mine";
-  msg.textContent = value;
-
-  const time = document.createElement("small");
-  time.textContent = "Sasa ✓";
-
-  msg.appendChild(time);
-
-  const messages = document.getElementById("messages");
-  messages.appendChild(msg);
-  messages.scrollTop = messages.scrollHeight;
-
-  input.value = "";
+  const input=document.getElementById('messageInput');
+  if(!input.value.trim())return;
+  const m=document.createElement('div');
+  m.className='message mine';
+  m.textContent=input.value.trim();
+  document.getElementById('messages').appendChild(m);
+  input.value='';
+  const box=document.getElementById('messages');
+  box.scrollTop=box.scrollHeight;
 }
-
-/* SEARCH CHATS */
-function searchChats() {
-  const q = document.getElementById("searchInput").value.toLowerCase();
-
-  document.querySelectorAll(".chat-item").forEach(item => {
-    item.style.display = item.dataset.name.includes(q) ? "flex" : "none";
+function searchChats(){
+  const q=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.chat-item').forEach(x=>{
+    x.style.display=x.dataset.name.includes(q)?'flex':'none';
+  });
+}
+function filterChats(type,btn){
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.chat-item').forEach(x=>{
+    x.style.display=type==='all'||x.dataset.group==='yes'?'flex':'none';
   });
 }
 
-/* FILTER CHATS */
-function filterChats(type, button) {
-  document.querySelectorAll(".filters button").forEach(b => {
-    b.classList.remove("active");
-  });
-
-  button.classList.add("active");
-
-  document.querySelectorAll(".chat-item").forEach(item => {
-    if (type === "all") {
-      item.style.display = "flex";
-    } else if (type === "groups") {
-      item.style.display = item.dataset.group === "yes" ? "flex" : "none";
-    } else {
-      item.style.display = "none";
-    }
+/* VIDEO FEATURE */
+function videoPage(){
+  return `
+    <div class="card">
+      <h3><i class="fa-solid fa-clapperboard"></i> AYOFY Videos</h3>
+      <p>Angalia video kutoka kwenye kifaa chako au ongeza video ya majaribio.</p>
+      <label class="upload-label">
+        <i class="fa-solid fa-upload"></i> Chagua video
+        <input type="file" accept="video/*" multiple onchange="previewVideos(event)">
+      </label>
+    </div>
+    <div class="video-grid" id="videoGrid"></div>
+  `;
+}
+function previewVideos(event){
+  const grid=document.getElementById('videoGrid');
+  [...event.target.files].forEach(file=>{
+    const url=URL.createObjectURL(file);
+    const card=document.createElement('div');
+    card.className='video-card';
+    const video=document.createElement('video');
+    video.src=url;
+    video.controls=true;
+    video.playsInline=true;
+    const title=document.createElement('h3');
+    title.textContent=file.name;
+    const desc=document.createElement('p');
+    desc.textContent='Video ya kifaa chako';
+    card.append(video,title,desc);
+    grid.appendChild(card);
   });
 }
 
 /* PAGES */
-const pages = {
-  status: [
-    "Status",
-    "Angalia masasisho ya marafiki.",
-    "fa-circle-notch",
-    "AYOFY Status",
-    "Hapa ndipo status zitakapoonekana."
-  ],
-
-  communities: [
-    "Communities",
-    "Ungana na watu wenye mawazo yanayofanana.",
-    "fa-users",
-    "Jamii za AYOFY",
-    "Sehemu ya communities itaboreshwa."
-  ],
-
-  calls: [
-    "Calls",
-    "Wasiliana na watu wako.",
-    "fa-phone",
-    "AYOFY Calls",
-    "Historia ya simu itaonekana hapa."
-  ],
-
-  explore: [
-    "Explore",
-    "Gundua mambo mapya ndani ya AYOFY.",
-    "fa-compass",
-    "Explore AYOFY",
-    "Gundua maudhui na watu wapya."
-  ],
-
-  profile: [
-    "Profile",
-    "Wasifu wako wa AYOFY.",
-    "fa-user",
-    "My Profile",
-    "Taarifa za akaunti yako zitaonekana hapa."
-  ],
-
-  settings: [
-    "Settings",
-    "Dhibiti mipangilio yako.",
-    "fa-gear",
-    "AYOFY Settings",
-    "Mipangilio ya akaunti itaongezwa hapa."
-  ]
+const pageInfo={
+  status:['Status','Shiriki masasisho na marafiki.','<div class="card">🌊 Status za AYOFY zitaonekana hapa.</div>'],
+  communities:['Communities','Ungana na jamii mbalimbali.','<div class="card">🐠 Karibu kwenye communities za AYOFY.</div>'],
+  explore:['Explore','Gundua maudhui mapya.','<div class="card">🪼 Karibu kwenye ulimwengu wa Explore.</div>'],
+  profile:['Profile','Wasifu wako wa AYOFY.','<div class="card">👤 Wasifu wako utaonekana hapa.</div>'],
+  settings:['Settings','Mipangilio ya AYOFY.','<div class="card">⚙️ Mipangilio ya akaunti.</div>']
 };
-
-/* OPEN OTHER PAGES */
-function showPage(page, button) {
-  document.getElementById("chatScreen").classList.remove("open");
-  document.getElementById("welcome").style.display = "none";
-
-  const other = document.getElementById("otherPage");
-  other.classList.add("active");
-
-  if (page === "chats") {
-    other.classList.remove("active");
-    document.getElementById("welcome").style.display = "flex";
-  } else {
-    const data = pages[page];
-
-    document.getElementById("pageTitle").textContent = data[0];
-    document.getElementById("pageDescription").textContent = data[1];
-    document.getElementById("pageIcon").className = "fa-solid " + data[2];
-    document.getElementById("featureTitle").textContent = data[3];
-    document.getElementById("featureDescription").textContent = data[4];
+function showPage(name,btn){
+  document.getElementById('chatScreen').classList.remove('open');
+  document.getElementById('welcome').style.display='none';
+  const page=document.getElementById('page');
+  page.classList.add('active');
+  if(name==='chats'){
+    page.classList.remove('active');
+    document.getElementById('welcome').style.display='flex';
+  }else if(name==='videos'){
+    document.getElementById('pageTitle').textContent='AYOFY Videos';
+    document.getElementById('pageDesc').textContent='Sehemu ya video za AYOFY.';
+    document.getElementById('pageContent').innerHTML=videoPage();
+  }else{
+    const d=pageInfo[name]||pageInfo.explore;
+    document.getElementById('pageTitle').textContent=d[0];
+    document.getElementById('pageDesc').textContent=d[1];
+    document.getElementById('pageContent').innerHTML=d[2];
   }
-
-  document.querySelectorAll(".nav button,.mobile-nav button").forEach(b => {
-    b.classList.remove("active");
-  });
-
-  if (button) {
-    button.classList.add("active");
-  }
-
-  if (window.innerWidth <= 650) {
-    document.getElementById("chatList").classList.add("mobile-hidden");
-    document.getElementById("mainArea").classList.add("mobile-open");
+  document.querySelectorAll('.nav button,.mobile-nav button').forEach(x=>x.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(innerWidth<=650){
+    document.getElementById('chatList').classList.add('mobile-hidden');
+    document.getElementById('main').classList.add('mobile-open');
   }
 }
 </script>
-
 </body>
 </html>
