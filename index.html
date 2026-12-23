@@ -1,481 +1,674 @@
+
 <!DOCTYPE html>
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AYOFY | Ocean Social Network</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta name="theme-color" content="#08080c">
+<title>AYONEX — Beyond Video</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --cyan:#45eaff;
-  --blue:#159bd6;
-  --purple:#a78bfa;
-  --glass:rgba(5,25,48,.48);
-  --border:rgba(255,255,255,.17);
-  --muted:#a8c5d9;
+:root{
+ --bg:#08080c;
+ --panel:#111116;
+ --glass:rgba(255,255,255,.055);
+ --line:rgba(255,255,255,.09);
+ --red:#ff1744;
+ --pink:#ff477e;
+ --muted:#9999a6;
+ --white:#fff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  font-family:Inter,sans-serif;
-  color:white;
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 20% 20%,#087f9b88,transparent 45%),
-    radial-gradient(ellipse at 80% 70%,#253a9988,transparent 50%),
-    linear-gradient(145deg,#020817,#063b58,#020817);
-  overflow:hidden;
+ background:var(--bg);
+ color:white;
+ font-family:Inter,Arial,sans-serif;
+ overflow-x:hidden;
 }
-#ocean{
-  position:fixed;inset:0;pointer-events:none;
-  overflow:hidden;z-index:3;
+button,input{font:inherit}
+button{cursor:pointer}
+#butterflies{
+ position:fixed;inset:0;pointer-events:none;
+ overflow:hidden;z-index:1;
 }
-.bubble{
-  position:absolute;bottom:-60px;left:var(--x);
-  width:var(--s);height:var(--s);
-  border:1px solid #c9f8ff99;border-radius:50%;
-  background:linear-gradient(135deg,#ffffff55,#55dfff10);
-  box-shadow:inset 0 0 8px #fff8,0 0 15px #35dfff44;
-  animation:rise var(--t) linear infinite;
-  animation-delay:var(--d);
+.butterfly{
+ position:absolute;left:-35px;
+ animation:fly linear infinite;
+ opacity:.65;
+ filter:drop-shadow(0 0 8px #ff1744);
 }
-@keyframes rise{
-  0%{transform:translateY(0);opacity:0}
-  15%{opacity:.7}
-  85%{opacity:.45}
-  100%{transform:translateY(-115vh) translateX(35px);opacity:0}
+@keyframes fly{
+ 0%{transform:translate(0,110vh) rotate(0)}
+ 50%{transform:translate(50vw,45vh) rotate(180deg)}
+ 100%{transform:translate(110vw,-10vh) rotate(360deg)}
 }
-.creature{
-  position:absolute;left:-150px;
-  font-size:var(--size,30px);
-  top:var(--y);
-  opacity:0;
-  filter:drop-shadow(0 0 12px #4beaff99);
-  animation:swim var(--speed) linear infinite;
-  animation-delay:var(--delay);
-  white-space:nowrap;
-}
-@keyframes swim{
-  0%{left:-150px;opacity:0;transform:translateY(0) rotate(0)}
-  10%{opacity:.85}
-  50%{transform:translateY(-20px) rotate(5deg)}
-  90%{opacity:.8}
-  100%{left:110%;opacity:0;transform:translateY(15px) rotate(-4deg)}
-}
-.light-ray{
-  position:absolute;top:-30%;left:var(--x);
-  width:100px;height:150%;
-  background:linear-gradient(180deg,#b4f7ff19,transparent);
-  transform:rotate(18deg);
-  filter:blur(15px);
-  animation:ray 9s ease-in-out infinite alternate;
-}
-@keyframes ray{from{opacity:.15}to{opacity:.65;transform:rotate(28deg) translateX(40px)}}
-
-.app{
-  position:relative;z-index:1;
-  width:96%;height:94vh;min-height:580px;
-  margin:3vh auto;
-  display:grid;grid-template-columns:75px 310px 1fr;
-  border:1px solid var(--border);border-radius:25px;
-  overflow:hidden;background:rgba(1,13,29,.24);
-  backdrop-filter:blur(22px);
-  box-shadow:0 20px 80px #0008;
-}
-.sidebar{
-  background:rgba(0,12,25,.45);
-  border-right:1px solid var(--border);
-  display:flex;align-items:center;flex-direction:column;
-  padding:20px 8px;gap:25px;
+header,.app,footer{position:relative;z-index:2}
+header{
+ height:75px;position:sticky;top:0;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 5%;
+ background:rgba(8,8,12,.82);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(25px);
+ z-index:20;
 }
 .logo{
-  width:45px;height:45px;border-radius:15px;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--cyan),#2474d9);
-  color:#001d30;font-size:22px;font-weight:900;
-  box-shadow:0 0 25px #29dfff66;
+ font-size:27px;font-weight:900;letter-spacing:2px;
 }
-.nav{display:flex;flex-direction:column;gap:12px;width:100%}
-.nav button,.settings{
-  width:47px;height:47px;margin:auto;
-  border:1px solid transparent;border-radius:15px;
-  background:transparent;color:#a8c5d9;
-  font-size:18px;cursor:pointer;
+.logo span{color:var(--red)}
+.nav{display:flex;gap:27px;align-items:center}
+.nav button{
+ background:none;border:0;color:#aaa;font-size:13px;
+ transition:.2s;
 }
-.nav button:hover,.nav button.active,.settings:hover{
-  background:#31cbed24;color:var(--cyan);
-  border-color:#50dfff44;
+.nav button:hover,.nav button.active{color:white}
+.nav button.active:after{
+ content:"";display:block;width:18px;height:2px;
+ background:var(--red);margin:6px auto 0;
 }
-.settings{margin-top:auto}
-.chat-list{
-  border-right:1px solid var(--border);
-  background:rgba(1,15,29,.35);
-  display:flex;flex-direction:column;min-width:0;
+.header-right{display:flex;gap:12px;align-items:center}
+.icon-btn{
+ width:40px;height:40px;border-radius:13px;
+ border:1px solid var(--line);
+ background:var(--glass);color:white;
 }
-.list-head{padding:23px 20px}
-.brand{font-size:25px;font-weight:800;letter-spacing:1px}
-.brand span{color:var(--cyan)}
-.tagline{font-size:10px;color:var(--muted);margin-top:5px;letter-spacing:2px}
-.head-row{display:flex;justify-content:space-between;align-items:center;margin-top:25px}
-.head-row h2{font-size:19px}
-.circle{
-  width:38px;height:38px;border:1px solid var(--border);
-  border-radius:13px;background:var(--glass);color:white;cursor:pointer;
+.profile{
+ width:38px;height:38px;border-radius:50%;
+ background:linear-gradient(135deg,var(--red),#7c1234);
+ display:grid;place-items:center;font-weight:800;
 }
-.search{
-  margin:0 15px 14px;padding:12px;
-  display:flex;gap:10px;align-items:center;
-  background:#ffffff0c;border:1px solid var(--border);
-  border-radius:13px;color:var(--muted);
+.app{
+ max-width:1450px;margin:auto;
+ padding:30px 5%;
 }
-.search input{background:none;border:0;outline:0;color:white;width:100%}
-.filters{display:flex;gap:8px;padding:0 15px 14px}
-.filters button{
-  border:1px solid var(--border);border-radius:20px;
-  padding:7px 12px;background:transparent;color:var(--muted);
-  cursor:pointer;font-size:11px;
+.hero{
+ min-height:340px;border-radius:28px;
+ padding:45px;
+ display:flex;flex-direction:column;
+ justify-content:center;
+ background:
+ radial-gradient(ellipse at 85% 20%,rgba(255,23,68,.3),transparent 45%),
+ linear-gradient(120deg,#191016,#101015 60%,#1a1016);
+ border:1px solid var(--line);
+ position:relative;overflow:hidden;
 }
-.filters button.active{background:#20c8e52c;color:var(--cyan)}
-.chats{overflow:auto;flex:1}
-.chat-item{
-  display:flex;gap:12px;align-items:center;
-  padding:14px 16px;border-bottom:1px solid #ffffff0c;
-  cursor:pointer;
+.hero:after{
+ content:"";position:absolute;
+ width:350px;height:350px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.07);
+ right:-100px;bottom:-180px;
+ box-shadow:0 0 0 35px rgba(255,255,255,.015),
+ 0 0 0 75px rgba(255,255,255,.012);
 }
-.chat-item:hover,.chat-item.selected{background:#25c9ee20}
-.avatar{
-  width:46px;height:46px;border-radius:50%;
-  flex-shrink:0;display:grid;place-items:center;
-  background:linear-gradient(135deg,#1686a9,#343e83);
-  border:1px solid #ffffff33;font-weight:800;
+.eyebrow{
+ color:#ff829d;font-size:11px;font-weight:800;
+ letter-spacing:3px;margin-bottom:18px;
 }
-.chat-info{min-width:0;flex:1}
-.chat-top{display:flex;justify-content:space-between;gap:5px}
-.chat-name{font-size:13px;font-weight:700}
-.chat-time{font-size:10px;color:var(--muted)}
-.preview{font-size:11px;color:var(--muted);margin-top:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.main{display:flex;flex-direction:column;min-width:0;position:relative}
-.welcome{
-  flex:1;display:flex;align-items:center;justify-content:center;
-  flex-direction:column;text-align:center;padding:25px;
+.hero h1{
+ font-size:clamp(38px,6vw,76px);
+ line-height:1.03;font-weight:900;
+ max-width:750px;
 }
-.welcome-icon{
-  width:95px;height:95px;border-radius:30px;
-  display:grid;place-items:center;font-size:38px;color:var(--cyan);
-  background:#27d4f31c;border:1px solid var(--border);
-  box-shadow:0 0 40px #1ecaff22;margin-bottom:22px;
+.hero h1 span{
+ color:transparent;
+ background:linear-gradient(90deg,#ff1744,#ff829d);
+ background-clip:text;
 }
-.welcome h1{font-size:29px}
-.welcome p{color:var(--muted);font-size:13px;line-height:1.8;max-width:370px;margin-top:12px}
-.chat-screen{display:none;flex:1;flex-direction:column;min-height:0}
-.chat-screen.open{display:flex}
-.chat-header{
-  min-height:72px;padding:12px 20px;
-  display:flex;align-items:center;gap:13px;
-  border-bottom:1px solid var(--border);
-  background:#061a2b55;
+.hero p{
+ color:#b1adb7;margin-top:18px;
+ max-width:550px;line-height:1.8;font-size:14px;
 }
-.chat-header-info{flex:1}
-.chat-header-info strong{font-size:14px}
-.chat-header-info small{display:block;color:#58e7c1;font-size:10px;margin-top:5px}
-.chat-header i{color:var(--muted);padding:8px;cursor:pointer}
-.messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:13px}
-.date{align-self:center;border:1px solid var(--border);padding:7px 13px;border-radius:20px;color:var(--muted);font-size:10px}
-.message{
-  max-width:72%;padding:12px 15px;
-  background:#ffffff12;border:1px solid var(--border);
-  border-radius:5px 16px 16px 16px;font-size:13px;line-height:1.6;
-  overflow-wrap:anywhere;
+.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.primary{
+ background:linear-gradient(100deg,#ff1744,#d80036);
+ border:0;color:white;padding:14px 23px;
+ border-radius:12px;font-weight:800;
+ box-shadow:0 8px 30px rgba(255,23,68,.2);
 }
-.message.mine{align-self:flex-end;background:#087fa477;border-radius:16px 5px 16px 16px}
-.message small{display:block;text-align:right;color:#b7ddeb;font-size:9px;margin-top:5px}
-.composer{
-  display:flex;gap:10px;padding:14px;
-  border-top:1px solid var(--border);background:#041b2c77;
+.secondary{
+ border:1px solid var(--line);color:white;
+ background:rgba(255,255,255,.06);
+ padding:14px 23px;border-radius:12px;
 }
-.composer input{
-  flex:1;min-width:0;padding:14px;
-  border:1px solid var(--border);border-radius:14px;
-  outline:0;background:#ffffff0d;color:white;
+.search-area{
+ display:flex;gap:10px;margin:30px 0;
 }
-.send{
-  width:46px;border:0;border-radius:14px;
-  background:linear-gradient(135deg,#43e8ed,#168ed7);
-  color:#002034;cursor:pointer;
+.search-area input{
+ flex:1;min-width:0;background:#131318;
+ border:1px solid var(--line);border-radius:13px;
+ padding:15px;color:white;outline:none;
 }
-.page{display:none;overflow:auto;flex:1;padding:30px}
-.page.active{display:block}
-.page h2{font-size:25px;margin-bottom:10px}
-.page p{color:var(--muted);font-size:13px;line-height:1.8}
+.search-area input:focus{border-color:var(--red)}
+.section{margin-top:38px}
+.section-head{
+ display:flex;align-items:center;
+ justify-content:space-between;margin-bottom:18px;
+}
+.section-head h2{font-size:21px;font-weight:800}
+.section-head small{color:var(--muted)}
+.section-head h2 span{color:var(--red)}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+ gap:18px;
+}
 .card{
-  margin-top:20px;padding:20px;
-  border:1px solid var(--border);border-radius:19px;
-  background:var(--glass);backdrop-filter:blur(16px);
+ background:rgba(255,255,255,.045);
+ border:1px solid var(--line);
+ border-radius:17px;overflow:hidden;
+ transition:.25s;cursor:pointer;
 }
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px;margin-top:20px}
-.video-card{overflow:hidden;border-radius:17px;border:1px solid var(--border);background:#061a2d99}
-.video-card video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#001321}
-.video-card h3{font-size:13px;padding:12px}
-.video-card p{padding:0 12px 13px;font-size:11px}
-.upload-label{
-  display:inline-block;margin-top:15px;padding:11px 16px;
-  border-radius:12px;background:#20c6e8;color:#002031;
-  cursor:pointer;font-weight:700;font-size:12px;
+.card:hover{
+ transform:translateY(-5px);
+ border-color:rgba(255,23,68,.55);
+ box-shadow:0 15px 35px rgba(0,0,0,.3);
 }
-.upload-label input{display:none}
-.mobile-nav{display:none}
-
-@media(max-width:850px){
-  .app{width:100%;height:100dvh;min-height:0;margin:0;border-radius:0;grid-template-columns:65px 270px 1fr}
+.thumb{position:relative;overflow:hidden}
+.thumb img{
+ width:100%;aspect-ratio:16/9;object-fit:cover;
+ display:block;transition:.4s;
 }
-@media(max-width:650px){
-  body{overflow:hidden}
-  .app{display:block;height:100dvh}
-  .sidebar{display:none}
-  .chat-list{height:100%;border:0}
-  .main{display:none;height:100dvh}
-  .main.mobile-open{display:flex}
-  .chat-list.mobile-hidden{display:none}
-  .mobile-nav{display:flex;justify-content:space-around;padding:11px;border-top:1px solid var(--border);background:#031b2b}
-  .mobile-nav button{background:none;border:0;color:var(--muted);font-size:18px;padding:6px}
-  .mobile-nav button.active{color:var(--cyan)}
-  .back{display:inline-block!important}
-  .messages{padding:15px}
+.card:hover img{transform:scale(1.045)}
+.play-overlay{
+ position:absolute;inset:0;display:grid;
+ place-items:center;background:rgba(0,0,0,.15);
+ opacity:0;transition:.2s;
+}
+.card:hover .play-overlay{opacity:1}
+.play-circle{
+ width:48px;height:48px;border-radius:50%;
+ background:var(--red);display:grid;place-items:center;
+ font-size:18px;
+}
+.card-info{padding:13px}
+.card-info h3{
+ font-size:13px;line-height:1.55;
+ display:-webkit-box;-webkit-line-clamp:2;
+ -webkit-box-orient:vertical;overflow:hidden;
+}
+.card-info p{color:var(--muted);font-size:11px;margin-top:8px}
+.tag{
+ display:inline-block;color:#ff7895;
+ font-size:9px;letter-spacing:1px;
+ font-weight:800;margin-bottom:7px;
+}
+.page{display:none}
+.page.active{display:block}
+.categories{
+ display:flex;gap:10px;overflow-x:auto;
+ padding:5px 0 18px;scrollbar-width:none;
+}
+.categories button{
+ white-space:nowrap;border:1px solid var(--line);
+ background:var(--glass);color:#bbb;
+ border-radius:30px;padding:10px 17px;font-size:12px;
+}
+.categories button.selected{
+ background:var(--red);border-color:var(--red);color:white;
+}
+.shorts-layout{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+ gap:18px;
+}
+.short-card{
+ height:430px;position:relative;overflow:hidden;
+ border-radius:20px;background:#16161b;
+ border:1px solid var(--line);
+}
+.short-card img{
+ width:100%;height:100%;object-fit:cover;
+}
+.short-gradient{
+ position:absolute;inset:35% 0 0;
+ background:linear-gradient(transparent,rgba(0,0,0,.9));
+}
+.short-caption{
+ position:absolute;bottom:15px;left:15px;right:58px;
+}
+.short-caption h3{font-size:13px;line-height:1.5}
+.short-caption p{font-size:11px;color:#ccc;margin-top:8px}
+.short-actions{
+ position:absolute;right:12px;bottom:18px;
+ display:flex;flex-direction:column;gap:15px;
+}
+.short-actions button{
+ background:rgba(0,0,0,.55);border:1px solid #ffffff30;
+ color:white;border-radius:50%;width:39px;height:39px;
+ backdrop-filter:blur(10px);
+}
+.player-box{
+ background:#111116;border:1px solid var(--line);
+ border-radius:20px;padding:17px;
+}
+.player-box iframe{
+ width:100%;aspect-ratio:16/9;border:0;
+ border-radius:13px;background:black;
+}
+.player-box h2{font-size:20px;margin:17px 0 8px}
+.player-box p{color:var(--muted);font-size:13px}
+.player-actions{display:flex;gap:10px;margin-top:17px;flex-wrap:wrap}
+.player-actions button{
+ background:#24242c;border:1px solid var(--line);
+ color:white;padding:11px 16px;border-radius:10px;
+}
+.empty{
+ grid-column:1/-1;text-align:center;padding:45px 15px;
+ border:1px dashed #393943;border-radius:17px;color:#999;
+}
+.load-more{
+ display:block;margin:28px auto 0;
+ padding:13px 24px;border-radius:12px;
+ background:#211017;color:white;border:1px solid #652033;
+}
+footer{
+ border-top:1px solid var(--line);
+ padding:35px 5%;text-align:center;
+ color:#777;font-size:12px;margin-top:60px;
+}
+.mobile-bottom{display:none}
+@media(max-width:760px){
+ header{height:65px;padding:0 4%}
+ .nav{display:none}
+ .app{padding:20px 4%}
+ .hero{padding:28px 21px;min-height:300px}
+ .hero h1{font-size:42px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .card-info{padding:10px}
+ .card-info h3{font-size:11px}
+ .shorts-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .short-card{height:350px}
+ .mobile-bottom{
+  display:flex;position:fixed;z-index:30;
+  bottom:10px;left:4%;right:4%;
+  justify-content:space-around;
+  padding:13px 5px;
+  border:1px solid #ffffff20;
+  border-radius:17px;
+  background:rgba(15,15,20,.92);
+  backdrop-filter:blur(20px);
+ }
+ .mobile-bottom button{
+  background:none;border:0;color:#aaa;font-size:11px;
+ }
+ .mobile-bottom button span{display:block;font-size:19px;margin-bottom:4px}
+ footer{padding-bottom:100px}
 }
 </style>
 </head>
 
 <body>
+<div id="butterflies"></div>
 
-<div id="ocean">
-  <div class="light-ray" style="--x:10%"></div>
-  <div class="light-ray" style="--x:55%"></div>
-  <span class="creature" style="--y:15%;--speed:32s;--delay:1s;--size:30px">🐠</span>
-  <span class="creature" style="--y:35%;--speed:37s;--delay:8s;--size:25px">🐟</span>
-  <span class="creature" style="--y:68%;--speed:34s;--delay:13s;--size:29px">🐠</span>
-  <span class="creature" style="--y:82%;--speed:40s;--delay:4s;--size:24px">🐟</span>
-  <span class="creature" style="--y:50%;--speed:43s;--delay:18s;--size:35px">🐢</span>
-  <span class="creature" style="--y:25%;--speed:38s;--delay:22s;--size:36px">🪼</span>
-  <span class="creature" style="--y:75%;--speed:42s;--delay:10s;--size:31px">🪼</span>
-  <span class="creature" style="--y:60%;--speed:45s;--delay:25s;--size:26px">🐬</span>
-  <span class="creature" style="--y:45%;--speed:39s;--delay:15s;--size:25px">🦀</span>
-  <span class="creature" style="--y:90%;--speed:44s;--delay:20s;--size:23px">🐙</span>
+<header>
+ <div class="logo">AYO<span>NEX</span></div>
+ <nav class="nav">
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('explore',this)">Explore</button>
+  <button onclick="showPage('shorts',this)">Shorts</button>
+  <button onclick="showPage('saved',this)">Saved</button>
+ </nav>
+ <div class="header-right">
+  <button class="icon-btn" onclick="document.getElementById('searchInput').focus()">⌕</button>
+  <div class="profile">A</div>
+ </div>
+</header>
+
+<main class="app">
+
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="eyebrow">THE FUTURE OF ENTERTAINMENT</div>
+  <h1>Watch Beyond<br><span>Everything.</span></h1>
+  <p>Discover the world's most exciting videos, trending creators and short-form entertainment — all in one place.</p>
+  <div class="hero-actions">
+   <button class="primary" onclick="showPage('explore')">Explore videos →</button>
+   <button class="secondary" onclick="showPage('shorts')">▶ Watch Shorts</button>
+  </div>
+ </div>
+
+ <div class="search-area">
+  <input id="searchInput" placeholder="Search videos, creators, topics...">
+  <button class="primary" onclick="searchVideos()">Search</button>
+ </div>
+
+ <div class="section">
+  <div class="section-head">
+   <h2>🔥 <span>Trending</span> Now</h2>
+   <small id="trendStatus">Loading...</small>
+  </div>
+  <div class="categories">
+   <button class="selected" onclick="categorySearch('trending videos',this)">For You</button>
+   <button onclick="categorySearch('music videos',this)">Music</button>
+   <button onclick="categorySearch('sports highlights',this)">Sports</button>
+   <button onclick="categorySearch('technology videos',this)">Technology</button>
+   <button onclick="categorySearch('gaming videos',this)">Gaming</button>
+   <button onclick="categorySearch('entertainment',this)">Entertainment</button>
+  </div>
+  <div class="grid" id="trendingGrid">
+   <div class="empty">Inatafuta video zinazotrend...</div>
+  </div>
+  <button class="load-more" onclick="loadMore()">Load more videos ↓</button>
+ </div>
+</section>
+
+<section id="explore" class="page">
+ <div class="section-head">
+  <h2>Discover <span>Videos</span></h2>
+  <small>Explore the world</small>
+ </div>
+ <div class="search-area">
+  <input id="exploreInput" placeholder="What do you want to watch?">
+  <button class="primary" onclick="searchExplore()">Search</button>
+ </div>
+ <div class="grid" id="exploreGrid">
+  <div class="empty">Tafuta video unazopenda.</div>
+ </div>
+</section>
+
+<section id="shorts" class="page">
+ <div class="section-head">
+  <h2>⚡ AYONEX <span>Shorts</span></h2>
+  <small>Quick entertainment</small>
+ </div>
+ <div class="shorts-layout" id="shortsGrid">
+  <div class="empty">Inapakia Shorts...</div>
+ </div>
+ <button class="load-more" onclick="loadShorts()">More Shorts ↓</button>
+</section>
+
+<section id="saved" class="page">
+ <div class="section-head">
+  <h2>♡ Saved <span>Videos</span></h2>
+ </div>
+ <div class="grid" id="savedGrid"></div>
+</section>
+
+<section id="watch" class="page">
+ <button class="secondary" onclick="showPage('home')">← Back</button>
+ <div class="player-box" style="margin-top:18px">
+  <div id="player"></div>
+  <h2 id="watchTitle"></h2>
+  <p id="watchChannel"></p>
+  <div class="player-actions">
+   <button onclick="likeCurrent()">♡ Like</button>
+   <button onclick="saveCurrent()">☆ Save</button>
+   <button onclick="shareCurrent()">↗ Share</button>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<div class="mobile-bottom">
+ <button onclick="showPage('home')"><span>⌂</span>Home</button>
+ <button onclick="showPage('explore')"><span>⌕</span>Explore</button>
+ <button onclick="showPage('shorts')"><span>▣</span>Shorts</button>
+ <button onclick="showPage('saved')"><span>♡</span>Saved</button>
 </div>
 
-<div class="app">
-
-  <aside class="sidebar">
-    <div class="logo">A</div>
-    <div class="nav">
-      <button class="active" onclick="showPage('chats',this)" title="Chats"><i class="fa-solid fa-comments"></i></button>
-      <button onclick="showPage('videos',this)" title="Videos"><i class="fa-solid fa-circle-play"></i></button>
-      <button onclick="showPage('status',this)" title="Status"><i class="fa-solid fa-circle-notch"></i></button>
-      <button onclick="showPage('communities',this)" title="Communities"><i class="fa-solid fa-users"></i></button>
-      <button onclick="showPage('explore',this)" title="Explore"><i class="fa-solid fa-compass"></i></button>
-      <button onclick="showPage('profile',this)" title="Profile"><i class="fa-solid fa-user"></i></button>
-    </div>
-    <button class="settings" onclick="showPage('settings',this)"><i class="fa-solid fa-gear"></i></button>
-  </aside>
-
-  <section class="chat-list" id="chatList">
-    <header class="list-head">
-      <div class="brand">AYO<span>FY</span></div>
-      <div class="tagline">CONNECT • SHARE • DISCOVER</div>
-      <div class="head-row">
-        <h2 id="listTitle">Messages</h2>
-        <button class="circle" onclick="alert('New chat demo')"><i class="fa-solid fa-pen"></i></button>
-      </div>
-    </header>
-
-    <div class="search"><i class="fa-solid fa-search"></i><input id="search" placeholder="Tafuta..." oninput="searchChats()"></div>
-    <div class="filters">
-      <button class="active" onclick="filterChats('all',this)">Zote</button>
-      <button onclick="filterChats('groups',this)">Groups</button>
-    </div>
-
-    <div class="chats" id="chats">
-      <div class="chat-item" data-name="ayofy community" data-group="yes" onclick="openChat('AYOFY Community','A','Karibu kwenye jamii ya AYOFY',this)">
-        <div class="avatar">A</div><div class="chat-info"><div class="chat-top"><span class="chat-name">AYOFY Community</span><span class="chat-time">10:30</span></div><div class="preview">Karibu kwenye jamii ya AYOFY</div></div>
-      </div>
-      <div class="chat-item" data-name="alex" onclick="openChat('Alex','AL','Habari yako?',this)">
-        <div class="avatar">AL</div><div class="chat-info"><div class="chat-top"><span class="chat-name">Alex</span><span class="chat-time">09:45</span></div><div class="preview">Habari yako?</div></div>
-      </div>
-      <div class="chat-item" data-name="sarah" onclick="openChat('Sarah','S','Umeonaje wazo hili?',this)">
-        <div class="avatar">S</div><div class="chat-info"><div class="chat-top"><span class="chat-name">Sarah</span><span class="chat-time">Jana</span></div><div class="preview">Umeonaje wazo hili?</div></div>
-      </div>
-      <div class="chat-item" data-name="technology group" data-group="yes" onclick="openChat('Technology Group','TG','Tujadili teknolojia',this)">
-        <div class="avatar">TG</div><div class="chat-info"><div class="chat-top"><span class="chat-name">Technology Group</span><span class="chat-time">Jana</span></div><div class="preview">Tujadili teknolojia</div></div>
-      </div>
-    </div>
-
-    <div class="mobile-nav">
-      <button class="active" onclick="showPage('chats',this)"><i class="fa-solid fa-comments"></i></button>
-      <button onclick="showPage('videos',this)"><i class="fa-solid fa-circle-play"></i></button>
-      <button onclick="showPage('status',this)"><i class="fa-solid fa-circle-notch"></i></button>
-      <button onclick="showPage('communities',this)"><i class="fa-solid fa-users"></i></button>
-      <button onclick="showPage('profile',this)"><i class="fa-solid fa-user"></i></button>
-    </div>
-  </section>
-
-  <main class="main" id="main">
-    <section class="welcome" id="welcome">
-      <div class="welcome-icon"><i class="fa-solid fa-water"></i></div>
-      <h1>Karibu AYOFY</h1>
-      <p>Ulimwengu wako wa kijamii. Ungana, shiriki video na mawazo, na gundua uzoefu mpya ndani ya bahari ya teknolojia.</p>
-    </section>
-
-    <section class="chat-screen" id="chatScreen">
-      <header class="chat-header">
-        <i class="fa-solid fa-arrow-left back" style="display:none" onclick="backToChats()"></i>
-        <div class="avatar" id="currentAvatar">A</div>
-        <div class="chat-header-info"><strong id="currentName">AYOFY</strong><small>Demo conversation</small></div>
-        <i class="fa-solid fa-phone"></i><i class="fa-solid fa-video"></i>
-      </header>
-      <div class="messages" id="messages"><div class="date">LEO</div></div>
-      <form class="composer" onsubmit="sendMessage(event)">
-        <input id="messageInput" placeholder="Andika ujumbe..." autocomplete="off">
-        <button class="send"><i class="fa-solid fa-paper-plane"></i></button>
-      </form>
-    </section>
-
-    <section class="page" id="page">
-      <h2 id="pageTitle">AYOFY</h2>
-      <p id="pageDesc">Karibu AYOFY.</p>
-      <div id="pageContent"></div>
-    </section>
-  </main>
-</div>
+<footer>© 2026 AYONEX · Beyond Video · Built for the next generation.</footer>
 
 <script>
-/* BUBBLES */
-const ocean=document.getElementById('ocean');
-for(let i=0;i<55;i++){
-  const b=document.createElement('span');
-  b.className='bubble';
-  b.style.setProperty('--x',Math.random()*100+'%');
-  b.style.setProperty('--s',(Math.random()*18+7)+'px');
-  b.style.setProperty('--t',(Math.random()*15+12)+'s');
-  b.style.setProperty('--d',(-Math.random()*25)+'s');
-  ocean.appendChild(b);
+// ====================================
+// AYONEX API CONFIGURATION
+// BACKEND URL YAKO
+// ====================================
+const API_BASE = "https://ayonex-api.onrender.com";
+
+// API KEY HAWEKWI HAPA.
+// WEKA KEY KWENYE RENDER ENVIRONMENT VARIABLES.
+
+let trendingVideos=[];
+let exploreVideos=[];
+let shortVideos=[];
+let currentVideo=null;
+let searchPage=0;
+let currentQuery="trending videos";
+
+function showPage(name,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(name).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(name==="saved")renderSaved();
+ if(name==="shorts" && !shortVideos.length)loadShorts();
 }
 
-/* CHAT */
-function openChat(name,initials,greeting,item){
-  document.getElementById('welcome').style.display='none';
-  document.getElementById('page').classList.remove('active');
-  document.getElementById('chatScreen').classList.add('open');
-  document.getElementById('currentName').textContent=name;
-  document.getElementById('currentAvatar').textContent=initials;
-  const box=document.getElementById('messages');
-  box.innerHTML='<div class="date">LEO</div>';
-  const m=document.createElement('div');
-  m.className='message';
-  m.textContent=greeting;
-  box.appendChild(m);
-  document.querySelectorAll('.chat-item').forEach(x=>x.classList.remove('selected'));
-  if(item)item.classList.add('selected');
-  if(innerWidth<=650){
-    document.getElementById('chatList').classList.add('mobile-hidden');
-    document.getElementById('main').classList.add('mobile-open');
-  }
-}
-function backToChats(){
-  document.getElementById('chatList').classList.remove('mobile-hidden');
-  document.getElementById('main').classList.remove('mobile-open');
-}
-function sendMessage(e){
-  e.preventDefault();
-  const input=document.getElementById('messageInput');
-  if(!input.value.trim())return;
-  const m=document.createElement('div');
-  m.className='message mine';
-  m.textContent=input.value.trim();
-  document.getElementById('messages').appendChild(m);
-  input.value='';
-  const box=document.getElementById('messages');
-  box.scrollTop=box.scrollHeight;
-}
-function searchChats(){
-  const q=document.getElementById('search').value.toLowerCase();
-  document.querySelectorAll('.chat-item').forEach(x=>{
-    x.style.display=x.dataset.name.includes(q)?'flex':'none';
-  });
-}
-function filterChats(type,btn){
-  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.chat-item').forEach(x=>{
-    x.style.display=type==='all'||x.dataset.group==='yes'?'flex':'none';
-  });
+async function getVideos(query){
+ const response=await fetch(API_BASE+"/api/videos?q="+encodeURIComponent(query));
+ let data;
+ try{data=await response.json()}catch(e){throw new Error("Server response si sahihi")}
+ if(!response.ok)throw new Error(data.error||"Video hazijapatikana");
+ return data.videos||[];
 }
 
-/* VIDEO FEATURE */
-function videoPage(){
-  return `
-    <div class="card">
-      <h3><i class="fa-solid fa-clapperboard"></i> AYOFY Videos</h3>
-      <p>Angalia video kutoka kwenye kifaa chako au ongeza video ya majaribio.</p>
-      <label class="upload-label">
-        <i class="fa-solid fa-upload"></i> Chagua video
-        <input type="file" accept="video/*" multiple onchange="previewVideos(event)">
-      </label>
-    </div>
-    <div class="video-grid" id="videoGrid"></div>
-  `;
-}
-function previewVideos(event){
-  const grid=document.getElementById('videoGrid');
-  [...event.target.files].forEach(file=>{
-    const url=URL.createObjectURL(file);
-    const card=document.createElement('div');
-    card.className='video-card';
-    const video=document.createElement('video');
-    video.src=url;
-    video.controls=true;
-    video.playsInline=true;
-    const title=document.createElement('h3');
-    title.textContent=file.name;
-    const desc=document.createElement('p');
-    desc.textContent='Video ya kifaa chako';
-    card.append(video,title,desc);
-    grid.appendChild(card);
-  });
+function safe(value){
+ return String(value||"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-/* PAGES */
-const pageInfo={
-  status:['Status','Shiriki masasisho na marafiki.','<div class="card">🌊 Status za AYOFY zitaonekana hapa.</div>'],
-  communities:['Communities','Ungana na jamii mbalimbali.','<div class="card">🐠 Karibu kwenye communities za AYOFY.</div>'],
-  explore:['Explore','Gundua maudhui mapya.','<div class="card">🪼 Karibu kwenye ulimwengu wa Explore.</div>'],
-  profile:['Profile','Wasifu wako wa AYOFY.','<div class="card">👤 Wasifu wako utaonekana hapa.</div>'],
-  settings:['Settings','Mipangilio ya AYOFY.','<div class="card">⚙️ Mipangilio ya akaunti.</div>']
-};
-function showPage(name,btn){
-  document.getElementById('chatScreen').classList.remove('open');
-  document.getElementById('welcome').style.display='none';
-  const page=document.getElementById('page');
-  page.classList.add('active');
-  if(name==='chats'){
-    page.classList.remove('active');
-    document.getElementById('welcome').style.display='flex';
-  }else if(name==='videos'){
-    document.getElementById('pageTitle').textContent='AYOFY Videos';
-    document.getElementById('pageDesc').textContent='Sehemu ya video za AYOFY.';
-    document.getElementById('pageContent').innerHTML=videoPage();
-  }else{
-    const d=pageInfo[name]||pageInfo.explore;
-    document.getElementById('pageTitle').textContent=d[0];
-    document.getElementById('pageDesc').textContent=d[1];
-    document.getElementById('pageContent').innerHTML=d[2];
-  }
-  document.querySelectorAll('.nav button,.mobile-nav button').forEach(x=>x.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  if(innerWidth<=650){
-    document.getElementById('chatList').classList.add('mobile-hidden');
-    document.getElementById('main').classList.add('mobile-open');
-  }
+function cardHTML(video,index){
+ return `
+ <article class="card" onclick="playVideo('${safe(video.id)}')">
+  <div class="thumb">
+   <img src="${safe(video.thumbnail)}" loading="lazy" alt="">
+   <div class="play-overlay"><div class="play-circle">▶</div></div>
+  </div>
+  <div class="card-info">
+   <div class="tag">AYONEX VIDEO</div>
+   <h3>${safe(video.title)}</h3>
+   <p>${safe(video.channel)}</p>
+  </div>
+ </article>`;
 }
+
+function renderGrid(id,list){
+ const grid=document.getElementById(id);
+ if(!list.length){
+  grid.innerHTML='<div class="empty">Hakuna video zilizopatikana.</div>';
+  return;
+ }
+ grid.innerHTML=list.map(cardHTML).join("");
+}
+
+async function loadTrending(){
+ const status=document.getElementById("trendStatus");
+ status.textContent="Loading...";
+ try{
+  currentQuery="trending videos";
+  trendingVideos=await getVideos(currentQuery);
+  renderGrid("trendingGrid",trendingVideos);
+  status.textContent="Live discovery";
+  if(!shortVideos.length){
+   shortVideos=trendingVideos;
+   renderShorts();
+  }
+ }catch(error){
+  status.textContent="Connection issue";
+  document.getElementById("trendingGrid").innerHTML=
+   '<div class="empty">Imeshindwa kupata trending. Hakikisha backend yako iko hewani na API imewekwa.</div>';
+ }
+}
+
+async function categorySearch(query,button){
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+ currentQuery=query;
+ try{
+  trendingVideos=await getVideos(query);
+  renderGrid("trendingGrid",trendingVideos);
+ }catch(e){
+  document.getElementById("trendingGrid").innerHTML='<div class="empty">Imeshindwa kupakia video.</div>';
+ }
+}
+
+async function searchVideos(){
+ const query=document.getElementById("searchInput").value.trim();
+ if(!query)return;
+ currentQuery=query;
+ showPage("explore");
+ document.getElementById("exploreInput").value=query;
+ await searchExplore();
+}
+
+async function searchExplore(){
+ const query=document.getElementById("exploreInput").value.trim();
+ if(!query)return;
+ document.getElementById("exploreGrid").innerHTML='<div class="empty">Searching...</div>';
+ try{
+  exploreVideos=await getVideos(query);
+  renderGrid("exploreGrid",exploreVideos);
+ }catch(e){
+  document.getElementById("exploreGrid").innerHTML='<div class="empty">Imeshindwa kutafuta video.</div>';
+ }
+}
+
+async function loadMore(){
+ try{
+  searchPage++;
+  const extra=await getVideos(currentQuery);
+  trendingVideos=[...trendingVideos,...extra];
+  renderGrid("trendingGrid",trendingVideos);
+ }catch(e){}
+}
+
+async function loadShorts(){
+ document.getElementById("shortsGrid").innerHTML='<div class="empty">Inatafuta video...</div>';
+ try{
+  shortVideos=await getVideos("popular youtube shorts vertical videos");
+  renderShorts();
+ }catch(e){
+  document.getElementById("shortsGrid").innerHTML='<div class="empty">Shorts hazijapatikana.</div>';
+ }
+}
+
+function renderShorts(){
+ const grid=document.getElementById("shortsGrid");
+ if(!shortVideos.length){
+  grid.innerHTML='<div class="empty">Hakuna Shorts kwa sasa.</div>';return;
+ }
+ grid.innerHTML=shortVideos.map((v,i)=>`
+ <article class="short-card">
+  <img src="${safe(v.thumbnail)}" loading="lazy" alt=""
+   onclick="playVideo('${safe(v.id)}')">
+  <div class="short-gradient"></div>
+  <div class="short-caption">
+   <h3>${safe(v.title)}</h3>
+   <p>${safe(v.channel)}</p>
+  </div>
+  <div class="short-actions">
+   <button onclick="likeShort('${safe(v.id)}')">♡</button>
+   <button onclick="saveShort('${safe(v.id)}')">☆</button>
+   <button onclick="shareShort('${safe(v.id)}')">↗</button>
+   <button onclick="playVideo('${safe(v.id)}')">▶</button>
+  </div>
+ </article>`).join("");
+}
+
+function findVideo(id){
+ return [...trendingVideos,...exploreVideos,...shortVideos].find(v=>v.id===id);
+}
+
+function playVideo(id){
+ const video=findVideo(id);
+ if(!video)return;
+ currentVideo=video;
+ showPage("watch");
+ document.getElementById("player").innerHTML=`
+ <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1"
+ allow="autoplay; encrypted-media; picture-in-picture"
+ allowfullscreen></iframe>`;
+ document.getElementById("watchTitle").textContent=video.title;
+ document.getElementById("watchChannel").textContent=video.channel;
+}
+
+function savedList(){
+ try{return JSON.parse(localStorage.getItem("ayonex_saved")||"[]")}
+ catch(e){return []}
+}
+
+function saveVideo(video){
+ if(!video)return;
+ let list=savedList();
+ if(list.some(v=>v.id===video.id))return;
+ list.push(video);
+ localStorage.setItem("ayonex_saved",JSON.stringify(list));
+}
+
+function saveCurrent(){
+ saveVideo(currentVideo);
+ alert("Video imehifadhiwa!");
+}
+
+function saveShort(id){
+ saveVideo(findVideo(id));
+ alert("Video imehifadhiwa!");
+}
+
+function renderSaved(){
+ renderGrid("savedGrid",savedList());
+}
+
+function likeCurrent(){
+ if(!currentVideo)return;
+ let likes=JSON.parse(localStorage.getItem("ayonex_likes")||"[]");
+ if(!likes.includes(currentVideo.id))likes.push(currentVideo.id);
+ localStorage.setItem("ayonex_likes",JSON.stringify(likes));
+ alert("Umeipenda video!");
+}
+
+function likeShort(id){
+ let likes=JSON.parse(localStorage.getItem("ayonex_likes")||"[]");
+ if(!likes.includes(id))likes.push(id);
+ localStorage.setItem("ayonex_likes",JSON.stringify(likes));
+}
+
+async function shareCurrent(){
+ if(!currentVideo)return;
+ shareVideo(currentVideo);
+}
+
+async function shareShort(id){
+ shareVideo(findVideo(id));
+}
+
+async function shareVideo(video){
+ if(!video)return;
+ const url="https://www.youtube.com/watch?v="+video.id;
+ try{
+  if(navigator.share)await navigator.share({title:video.title,url});
+  else{
+   await navigator.clipboard.writeText(url);
+   alert("Link imenakiliwa!");
+  }
+ }catch(e){}
+}
+
+// Butterflies
+function createButterflies(){
+ const layer=document.getElementById("butterflies");
+ const symbols=["🦋","🦋","🦋","🦋","🦋"];
+ for(let i=0;i<35;i++){
+  const b=document.createElement("span");
+  b.className="butterfly";
+  b.textContent=symbols[i%symbols.length];
+  b.style.top=Math.random()*100+"%";
+  b.style.fontSize=(10+Math.random()*10)+"px";
+  b.style.animationDuration=(18+Math.random()*25)+"s";
+  b.style.animationDelay=(-Math.random()*35)+"s";
+  layer.appendChild(b);
+ }
+}
+
+createButterflies();
+
+// Automatically load trending on entry
+loadTrending();
 </script>
 </body>
 </html>
